@@ -1,7 +1,7 @@
 # Simulation EUR
 
 {
-  "date": "2026-12-20T21:10:24.627947+00:00",
+  "date": "2026-12-20T21:26:22.354749+00:00",
   "event": "surveillance",
   "capital": 300,
   "cash": 300,
