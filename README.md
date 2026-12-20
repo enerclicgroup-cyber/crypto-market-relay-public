@@ -26,12 +26,12 @@ gh workflow run engine.yml --ref main
 gh workflow run watchdog.yml --ref main
 ```
 
-Le lancement manuel publie sur la branche choisie. Le groupe de concurrence est commun. GitHub peut remplacer une exécution en attente, décaler ou omettre un passage. La collecte est à :27, le moteur à :33 (privé) ou toutes les cinq minutes à partir de :03 (public, 288 contrôles prévus par jour). Entrée uniquement si l'heure réelle du contrôle est à :33. Un retard peut donc supprimer l'entrée. Veille à :17 toutes les deux heures. Après l'échéance, le moteur publie une fois le bilan avec les dernières valorisations connues, sans liquidation ni prix postérieur, puis les workflows planifiés se désactivent à leur prochain passage. Réactiver manuellement en cas de nouveau calendrier. GitHub décide de la distribution des e-mails selon les préférences et abonnements aux issues. Aucun e-mail indépendant.
+Le lancement manuel publie sur la branche choisie. Le groupe de concurrence est commun. GitHub peut remplacer une exécution en attente, décaler ou omettre un passage. La collecte est à :27, le moteur à :33 (privé) ou toutes les cinq minutes à partir de :03 (public, 288 contrôles prévus par jour). Entrée uniquement si l'heure réelle du contrôle est à :33. Un retard peut donc supprimer l'entrée. Veille toutes les 15 minutes. Si l’état a plus de 15 minutes, elle signale le retard et demande un contrôle supplémentaire si le registre est valide et sans passage récent ou en attente. Le secours dépend lui aussi de GitHub Actions. Un événement workflow_dispatch ne prouve jamais le fonctionnement du calendrier. Le journal conserve trigger, cron et run_id. Après l'échéance, le moteur publie une fois le bilan avec les dernières valorisations connues, sans liquidation ni prix postérieur, puis les workflows planifiés se désactivent à leur prochain passage. Réactiver manuellement en cas de nouveau calendrier. GitHub décide de la distribution des e-mails selon les préférences et abonnements aux issues. Aucun e-mail indépendant.
 
 |30 jours Linux standard|Collecte|Moteur|Veille|Total estimé|Plafond théorique des jobs|
 |---|---:|---:|---:|---:|---:|
 |Privé|720|720|360|1 800 min|3 960 min|
-|Public|720|8 640|360|9 720 min|19 800 min|
+|Public|720|8 640|2 880|12 240 min|22 320 min|
 
 Estimation à une minute facturée par job exécuté, hors relances, autres workflows et stockage. Timeouts respectifs 3, 2 et 1 min. Runners standards publics normalement gratuits. En privé la franchise peut être insuffisante, laisser désactivé si doute. Le blocage budgétaire peut arrêter le service. Un dépôt public expose historique, portefeuille fictif, stratégie, décisions, contextes, horodatages, logs et issues. Ne jamais y déposer de données personnelles ou secrets.
 

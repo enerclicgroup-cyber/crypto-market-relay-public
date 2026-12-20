@@ -49,5 +49,22 @@ def sync(bad):
             gh('issue','close',str(i['number']))
 
 
+def recover(t,bad):
+    """One dispatch for a stale heartbeat, never on a corrupt ledger."""
+    if t >= END or 'moteur' not in bad or 'comptabilité' in bad:
+        return False
+    runs = json.loads(gh('run','list','--workflow','engine.yml','--branch','main',
+                         '--limit','50','--json','status,createdAt,conclusion'))
+    for run in runs:
+        if run['status'] != 'completed' or fresh(run,'createdAt',t,C['heartbeat']):
+            return False
+    gh('workflow','run','engine.yml','--ref','main')
+    return True
+
+
 if __name__=='__main__':
-    sync(problems(datetime.now(UTC)))
+    now = datetime.now(UTC)
+    bad = problems(now)
+    sync(bad)
+    if recover(now,bad):
+        print('Contrôle de secours demandé sur main')

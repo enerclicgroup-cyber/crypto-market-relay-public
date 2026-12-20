@@ -7,6 +7,6 @@
   "bear":-3, "bearSize":0.5, "minVolume":0, "legacyVolume":1000000, "volumeFactor":10, "scanPause":0.2, "maxSpread":0.003,
   "pump":0.25, "depth":10, "band":0.005, "levels":50,
   "fees":{"realiste":0.004,"optimiste":0.001}, "slip":0.0005,
-  "fresh":2, "context":3, "heartbeat":3, "minute":33, "publicInterval":5,
-  "watchHours":2, "collectMinute":27, "pairs":30, "pause":1.1
+  "fresh":2, "context":3, "heartbeat":0.25, "minute":33, "publicInterval":5,
+  "watchMinutes":15, "collectMinute":27, "pairs":30, "pause":1.1
 }

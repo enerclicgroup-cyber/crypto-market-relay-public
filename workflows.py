@@ -10,7 +10,7 @@ def render(name):
     # Keep one trigger, phase-aligned with the permitted entry minute.
     cron = {'collect':f"{C['collectMinute']} * * * *",
             'engine':f'{minute % interval}-59/{interval} * * * *',
-            'watchdog':f"17 */{C['watchHours']} * * *"}[name]
+            'watchdog':f"1-59/{C['watchMinutes']} * * * *"}[name]
     schedule = f"    - cron: '{cron}'"
     gate = "github.event.repository.visibility == 'public' && vars.RELAY_ENGINE_ENABLED != 'false'"
     permissions = 'contents: read\n  issues: write' if name=='watchdog' else 'contents: write'

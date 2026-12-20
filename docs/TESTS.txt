@@ -52,8 +52,14 @@ test_uptrend_with_breakout_and_volume (test_scan.ScoreTests.test_uptrend_with_br
 test_valid_json_and_header_in_first_ten_lines (test_scan.SerializeTests.test_valid_json_and_header_in_first_ten_lines) ... ok
 test_filters (test_scan.UniverseTests.test_filters) ... ok
 test_select_includes_btc_eth_and_caps (test_scan.UniverseTests.test_select_includes_btc_eth_and_caps) ... ok
+test_block_duplicate (test_schedule.RecoveryTests.test_block_duplicate) ... ok
+test_idle_only (test_schedule.RecoveryTests.test_idle_only) ... ok
+test_no_recovery (test_schedule.RecoveryTests.test_no_recovery) ... ok
+test_invalid_interval (test_schedule.ScheduleTests.test_invalid_interval) ... ok
+test_one_hour (test_schedule.ScheduleTests.test_one_hour) ... ok
+test_public_only (test_schedule.ScheduleTests.test_public_only) ... ok
 
 ----------------------------------------------------------------------
-Ran 54 tests in 0.050s
+Ran 60 tests in 0.131s
 
 OK

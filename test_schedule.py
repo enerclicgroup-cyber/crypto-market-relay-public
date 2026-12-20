@@ -32,3 +32,33 @@ class ScheduleTests(unittest.TestCase):
             self.assertIn("vars.RELAY_ENGINE_ENABLED != 'false'",body)
             self.assertIn("group: crypto-market-relay",body)
             self.assertIn("cancel-in-progress: false",body)
+
+
+class RecoveryTests(unittest.TestCase):
+    def setUp(self):
+        import watchdog
+        from datetime import timedelta
+        self.t = watchdog.END-timedelta(hours=2)
+        self.recover = watchdog.recover
+
+    @patch('watchdog.gh')
+    def test_idle_only(self,gh):
+        gh.return_value = '[]'
+        self.assertTrue(self.recover(self.t,['moteur']))
+        gh.assert_called_with('workflow','run','engine.yml','--ref','main')
+
+    @patch('watchdog.gh')
+    def test_block_duplicate(self,gh):
+        import json
+        for status in ('queued','in_progress','completed'):
+            gh.return_value = json.dumps([dict(status=status,createdAt=self.t.isoformat())])
+            self.assertFalse(self.recover(self.t,['moteur']))
+        self.assertEqual(gh.call_count,3)
+
+    @patch('watchdog.gh')
+    def test_no_recovery(self,gh):
+        from engine import END
+        self.assertFalse(self.recover(self.t,[]))
+        self.assertFalse(self.recover(self.t,['comptabilité','moteur']))
+        self.assertFalse(self.recover(END,['moteur']))
+        gh.assert_not_called()
