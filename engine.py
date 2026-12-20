@@ -358,6 +358,10 @@ def execute(dry=False,replay=None,scheduled=False):
         elif str(exc) in ('LIQUIDITE','DONNEE_PERIMEE'):
             code = str(exc)
         event = dict(date=t.isoformat(),decision='abstention',code=code,error=type(exc).__name__,best=None)
+    if not dry and not replay:
+        import os
+        event.update(trigger=os.getenv('GITHUB_EVENT_NAME','local'),
+                     run_id=os.getenv('GITHUB_RUN_ID'), cron=os.getenv('RELAY_CRON') or None)
     event['duration_s'] = round(time.monotonic()-start,4)
     print(dump(event))
     if not dry and not replay:

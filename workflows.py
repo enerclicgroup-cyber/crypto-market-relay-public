@@ -4,14 +4,15 @@ from common import C,publish
 
 def render(name):
     minute = C['minute']
-    extra = ','.join(str(i) for i in range(minute%C['publicInterval'],60,C['publicInterval']) if i!=minute)
-    cron = {'collect':f"{C['collectMinute']} * * * *",'engine':f'{minute} * * * *',
+    interval = C['publicInterval']
+    if not 0 <= minute < 60 or interval < 5 or 60 % interval:
+        raise ValueError("Invalid minute or interval")
+    # Keep one trigger, phase-aligned with the permitted entry minute.
+    cron = {'collect':f"{C['collectMinute']} * * * *",
+            'engine':f'{minute % interval}-59/{interval} * * * *',
             'watchdog':f"17 */{C['watchHours']} * * *"}[name]
     schedule = f"    - cron: '{cron}'"
     gate = "github.event.repository.visibility == 'public' && vars.RELAY_ENGINE_ENABLED != 'false'"
-    if name=='engine' and extra:
-        schedule += f"\n    - cron: '{extra} * * * *'"
-        gate += f" && (!github.event.repository.private || github.event.schedule != '{extra} * * * *')"
     permissions = 'contents: read\n  issues: write' if name=='watchdog' else 'contents: write'
     body = f"""name: relay-{name}
 on:
@@ -57,6 +58,8 @@ jobs:
     else:
         body += """      - id: simulate
         continue-on-error: true
+        env:
+          RELAY_CRON: ${{ github.event.schedule }}
         run: python3 engine.py --scheduled
 """
     paths = 'data/latest.json data/scan.json' if name=='collect' else 'data state/portfolio.json docs'
