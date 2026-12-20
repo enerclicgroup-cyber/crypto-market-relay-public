@@ -1,0 +1,53 @@
+name: relay-engine
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '33 * * * *'
+    - cron: '3,8,13,18,23,28,38,43,48,53,58 * * * *'
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency:
+  group: crypto-market-relay
+  cancel-in-progress: false
+jobs:
+  engine:
+    if: github.event.repository.visibility == 'public' && vars.RELAY_ENGINE_ENABLED != 'false' && (!github.event.repository.private || github.event.schedule != '3,8,13,18,23,28,38,43,48,53,58 * * * *')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.ref_name }}
+      - id: window
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python3 -c 'from engine import *; exit(int(datetime.now(UTC)<END))'; then
+            echo "ended=true" >> "$GITHUB_OUTPUT"
+            if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "engine" != engine ]; then
+              gh workflow disable engine.yml
+            fi
+          fi
+      - id: simulate
+        continue-on-error: true
+        run: python3 engine.py --scheduled
+      - name: Publish on current branch only
+        run: |
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data state/portfolio.json docs
+          git diff --cached --quiet && exit 0
+          git commit -m "Relay engine $GITHUB_RUN_ID"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+      - if: steps.simulate.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -c 'from watchdog import sync; sync(["Erreur moteur ou comptabilité"])'
+          exit 1
+      - if: steps.window.outputs.ended == 'true' && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow disable engine.yml

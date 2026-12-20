@@ -1,0 +1,259 @@
+import os
+import unittest
+import tempfile
+import json
+from pathlib import Path
+from unittest.mock import patch,Mock
+from datetime import timedelta
+import engine as e
+import scan
+import metrics
+import backtest
+import watchdog
+import workflows
+from common import C,read,dump,publish,stamp
+
+ROOT = Path(__file__).parent.resolve()
+T = stamp('2026-12-21T01:33:00Z')
+
+
+def empty():
+    return dict(version='V43',date=(T-timedelta(hours=1)).isoformat(),capital_initial_eur=300,
+                cash_eur=300,capital_actuel_eur=300,positions_ouvertes=[],positions_fermees=[],
+                transactions=[],compteur_abstentions={},frais_cumules_eur=0,pnl_realise_eur=0,
+                pnl_latent_eur=0,performance_pct=0,risque_engage_eur=0,perte_quotidienne_eur=0)
+
+
+def quote(bid=100,spread=.001,n=100):
+    return {'bids':[[bid,n]],'asks':[[bid*(1+spread),n]]}
+
+
+def packet(score=6):
+    a = dict(symbol='BTC',score_code=score,bid=100,volume_eur_24h=2e6,excluded_pump=False,
+             key='XBTEUR',close=100,ema50=99,change_24h_pct=0,ordermin=.001,costmin=.5,lot_decimals=6,atr14=1)
+    return dict(collected_end=T.isoformat(),source='kraken_public',candidates=[a])
+
+
+def candles(n):
+    return [[int(T.timestamp())+3600*i,100,102,98,100,100,500] for i in range(n)]
+
+
+class Engine(unittest.TestCase):
+    def setUp(self):
+        self.s = empty()
+        self.data = packet()
+        self.a = self.data['candidates'][0]
+
+    def run_at(self,t=T,raw=None,allow=True,ctx=None):
+        return e.decide(self.s,t,self.data,ctx or {},lambda p:e.levels(raw or quote()),allow)
+
+    def test_trial_and_retry(self):
+        self.run_at()
+        p = self.s[e.OPEN][0]
+        self.assertLessEqual(p['risk'],.5)
+        self.assertLessEqual(p['q']*p['entry'],25)
+        self.assertEqual(self.s['version'],'V44')
+        self.assertEqual(self.s['precedente'],'V43')
+        self.assertIsNone(self.run_at())
+        self.assertEqual(len(self.s['transactions']),1)
+
+    def test_context(self):
+        self.a['score_code']=3
+        self.assertEqual(self.run_at(ctx={'contexte':{'BTC':1},'genere_a':(T-timedelta(hours=3)).isoformat()})['code'],'SCORE_INSUFFISANT')
+        self.run_at(T+timedelta(minutes=1),ctx={'contexte':{'BTC':1},'genere_a':T.isoformat()})
+        self.assertEqual(self.s[e.OPEN][0]['score'],4)
+
+    def test_spread(self):
+        self.assertEqual(self.run_at(raw=quote(spread=.01))['code'],'SPREAD')
+
+    def test_depth(self):
+        self.assertEqual(self.run_at(raw=quote(n=.01))['code'],'LIQUIDITE')
+
+    def test_minimum(self):
+        self.a['ordermin']=10
+        self.assertEqual(self.run_at()['code'],'MINIMUM_ORDRE')
+
+    def test_bear(self):
+        self.a.update(close=90,change_24h_pct=-4)
+        self.run_at()
+        self.assertLessEqual(self.s[e.OPEN][0]['risk'],.25)
+
+    def test_stop_gap_cooldown(self):
+        self.run_at()
+        result = self.run_at(T+timedelta(hours=1),quote(90))
+        self.assertEqual(result['code'],e.LIMIT)
+        self.assertLess(result['operations'][0]['price'],90)
+        self.assertEqual(self.s[e.CLOSED][0]['reason'],'stop')
+
+    def test_breakeven(self):
+        self.run_at()
+        self.run_at(T+timedelta(minutes=10),quote(102),False)
+        p = self.s[e.OPEN][0]
+        self.assertEqual(p['entry'],p['stop'])
+
+    def test_time(self):
+        self.run_at()
+        t = T+timedelta(hours=48)
+        self.data['collected_end']=t.isoformat()
+        self.run_at(t,allow=False)
+        self.assertEqual(self.s[e.CLOSED][0]['reason'],'temps')
+
+    def test_exit_and_final(self):
+        self.run_at()
+        self.run_at(T+timedelta(minutes=10),quote(105),False)
+        self.assertEqual(self.s[e.CLOSED][0]['reason'],'objectif')
+        event = self.run_at(e.END)
+        with patch('metrics.previous',return_value=''):
+            m = json.loads(metrics.reports(self.s,event,event['btc'])['data/metrics.json'])
+            self.assertEqual(m['realiste']['trades'],1)
+            self.assertEqual(m['event'],'bilan')
+
+    def test_deadline(self):
+        self.assertEqual(self.run_at(e.END)['decision'],'bilan')
+        self.assertIsNone(self.run_at(e.END+timedelta(hours=1)))
+
+    def test_walk(self):
+        self.assertEqual(e.walk([(1,1),(3,2)],2),2)
+        with self.assertRaises(ValueError):
+            e.walk([(1,1)],2)
+
+    def test_nonfinite(self):
+        with self.assertRaises(ValueError):
+            self.run_at(raw=quote(float('nan')))
+
+    def test_accounting(self):
+        self.run_at()
+        self.s['frais_cumules_eur']+=1
+        with self.assertRaises(ValueError):
+            e.audit(self.s)
+
+    def test_stale(self):
+        with self.assertRaisesRegex(ValueError,'DONNEE_PERIMEE'):
+            self.run_at(T+timedelta(hours=3))
+
+    def test_same_bar(self):
+        self.run_at()
+        e.manage(self.s,self.s[e.OPEN][0],T,e.levels(quote()),bar=(90,110,100))
+        self.assertEqual(self.s[e.CLOSED][0]['reason'],'stop')
+
+    def test_backtest(self):
+        rows = candles(80)
+        pool = [dict(self.a,rows=rows,spread=.001,platform='kraken_public')]
+        frames = backtest.prepare(pool,rows[-1][0]+3600)
+        rows[60][4]=101
+        changed = backtest.prepare(pool,rows[-1][0]+3600)
+        self.assertEqual(frames[0][1][0]['score'],changed[0][1][0]['score'])
+        self.assertEqual(backtest.simulate(frames,e.REAL)['net'],0)
+
+    def test_verdict(self):
+        for n,r,v in [(29,1,'non concluant'),(30,-1,'non viable'),(30,1,'viable')]:
+            self.assertEqual(backtest.verdict(dict(trades=n,R=r,net=1)),v)
+
+    def test_ci(self):
+        result = metrics.stats([dict(results={e.REAL:1},risk=1)]*10,[300,270,310],e.REAL)
+        self.assertEqual(result['IC95'],[1,1])
+        self.assertAlmostEqual(result['drawdown_pct'],10)
+
+    @patch('scan.fetch_result',side_effect=OSError)
+    @patch('scan.coin')
+    def test_coinbase(self,coin,fetch):
+        product = dict(id='BTC-EUR',base_currency='BTC',quote_currency='EUR',status='online',
+                       base_increment='0.0001',min_market_funds='1')
+        with patch('scan.now',return_value=(T+timedelta(hours=60)).replace(minute=0)):
+            # Use UTC-aligned candles.
+            coin.side_effect = [[product],{'BTC-EUR':{'stats_24hour':dict(volume=20000,last=100)}},quote(),
+                                [[r[0]-1980,98,102,100,100,500] for r in reversed(candles(60))]]
+            self.assertEqual(scan.collect(0)['source'],'coinbase_fallback')
+
+    def test_missing_candle(self):
+        rows = candles(61)
+        rows.pop(30)
+        with self.assertRaises(ValueError):
+            scan.parse_candles(rows,rows[-1][0]+3600)
+
+    @patch('watchdog.gh')
+    def test_issue(self,gh):
+        gh.return_value='[{"number":7}]'
+        watchdog.sync(['scan'])
+        self.assertEqual(gh.call_count,1)
+        watchdog.sync([])
+        gh.assert_called_with('issue','close','7')
+
+    def test_workflows(self):
+        for name in ('engine','watchdog','collect'):
+            body = workflows.render(name)
+            self.assertEqual(body,(ROOT/'.github/workflows'/f'{name}.yml').read_text())
+            self.assertIn("timeout-minutes:",body)
+
+
+class Disk(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.chdir,os.getcwd())
+        os.chdir(tmp.name)
+        publish({e.STATE:dump(empty()),'data/scan.json':dump(packet()),'data/latest.json':dump(packet())})
+        clock = patch('engine.datetime')
+        clock.start().now.return_value=T
+        self.addCleanup(clock.stop)
+        mute = patch('builtins.print')
+        mute.start()
+        self.addCleanup(mute.stop)
+
+    def test_invalid_json(self):
+        publish({e.STATE:'{'})
+        self.assertFalse(e.execute())
+        self.assertEqual(Path(e.STATE).read_text(),'{')
+        self.assertIn('comptabilité',watchdog.problems(T))
+
+    def test_no_write_failure(self):
+        with patch('engine.book',side_effect=OSError):
+            self.assertFalse(e.execute())
+        self.assertEqual(read(e.STATE),empty())
+        self.assertIn('journal',watchdog.problems(T))
+
+    def test_replay(self):
+        self.assertTrue(e.execute(replay=dict(date=T.isoformat(),state=empty(),scan=packet(),books={'XBTEUR':quote()})))
+        self.assertEqual(read(e.STATE),empty())
+        self.assertFalse(Path('data/journal.jsonl').exists())
+
+    @patch('engine.book',return_value=quote())
+    def test_publish_once(self,book):
+        self.assertTrue(e.execute(dry=True))
+        self.assertEqual(read(e.STATE),empty())
+        self.assertTrue(e.execute())
+        self.assertTrue(e.execute())
+        self.assertEqual(len(Path('data/journal.jsonl').read_text().splitlines()),1)
+        self.assertEqual(watchdog.problems(T),[])
+        self.assertEqual(read('data/metrics.json')['open'],1)
+
+
+class BroadMarket(unittest.TestCase):
+    def test_all_eligible_pairs(self):
+        names = ['BTC']+['ALT'+str(i) for i in range(19)]
+        pairs = {k:dict(quote='EUR',wsname=k+'/EUR') for k in names}
+        ticker = dict(a=[100.1],b=[100],c=[100],p=[0,100],v=[0,10],o=100)
+        t = T.replace(minute=0)
+        rows = candles(60)
+        for row in rows:
+            row[0]-=1980
+        def fetch(url):
+            if url.endswith('AssetPairs'):
+                return pairs
+            if url.endswith('Ticker'):
+                return {k:ticker for k in names}
+            return {'pair':rows}
+        with patch('scan.fetch_result',side_effect=fetch), patch('scan.now',return_value=t+timedelta(hours=60)):
+            result = scan.kraken(0)
+        self.assertEqual(result['pairs_scored'],20)
+        self.assertEqual({a['symbol'] for a in result['candidates']},set(names))
+
+    def test_next_pair_after_refusal(self):
+        s = empty()
+        data = packet(7)
+        data['candidates'][0]['volume_eur_24h']=2
+        data['candidates'].append(dict(data['candidates'][0],symbol='ALT',key='ALTEUR',
+                                       volume_eur_24h=5000,score_code=6))
+        result = e.decide(s,T,data,{},lambda p:e.levels(quote()),True)
+        self.assertEqual(result['refus'],[['BTC','LIQUIDITE']])
+        self.assertEqual(s[e.OPEN][0]['symbol'],'ALT')

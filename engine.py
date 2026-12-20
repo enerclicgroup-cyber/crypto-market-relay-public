@@ -1,0 +1,375 @@
+"""Public quotes only. All executions are simulated."""
+import argparse
+import copy
+import math
+import re
+import time
+from datetime import datetime
+from zoneinfo import ZoneInfo
+import scan
+from common import C, UTC, dump, finite, publish, read, stamp
+
+STATE = 'state/portfolio.json'
+OPEN, CLOSED, CASH, NAV = 'positions_ouvertes','positions_fermees','cash_eur','capital_actuel_eur'
+REAL, OPT = 'realiste','optimiste'
+END = stamp(C['deadline'])
+LIMIT = 'LIMITE_RISQUE'
+
+
+def require(condition):
+    if not condition:
+        raise ValueError('controle comptable')
+
+
+def day(t):
+    return t.astimezone(ZoneInfo('Europe/Paris')).date()
+
+
+def mark(s,t):
+    s[NAV] = s[CASH] + sum(p['bid']*p['q'] for p in s[OPEN])
+    s['risque_engage_eur'] = sum(p['risk'] for p in s[OPEN])
+    s['pnl_realise_eur'] = sum(p['net'] for p in s[CLOSED])
+    s['pnl_latent_eur'] = s[NAV]-C['capital']-s['pnl_realise_eur']
+    s['performance_pct'] = 100*(s[NAV]/C['capital']-1)
+    s['perte_quotidienne_eur'] = sum(max(0,-p['net']) for p in s[CLOSED] if day(stamp(p['exit']))==day(t))
+
+
+def audit(s):
+    dump(s)
+    require(s['capital_initial_eur']==C['capital'] and s[CASH]>=0 and len(s[OPEN])<=C['positions'])
+    tx = s['transactions']
+    require(len({x['id'] for x in tx})==len(tx)==len(s[OPEN])+2*len(s[CLOSED]))
+    def equal(a,b):
+        require(abs(finite(a)-finite(b)) < 1e-7)
+    equal(s['frais_cumules_eur'],sum(x['fee'] for x in tx))
+    equal(s[CASH],C['capital']+sum(x['flow'] for x in tx))
+    for x in tx:
+        require(x['side'] in ('buy','sell') and x['q']>0 and x['price']>0 and x['fee']>=0)
+        equal(x['flow'],x['price']*x['q']*(-1 if x['side']=='buy' else 1)-x['fee'])
+        equal(x['fee'],x['price']*x['q']*x['rate'])
+    require(len({p['symbol'] for p in s[OPEN]})==len(s[OPEN]))
+    require(len({p['id'] for p in s[OPEN]+s[CLOSED]})==len(s[OPEN])+len(s[CLOSED]))
+    require(len({p['sell'] for p in s[CLOSED]})==len(s[CLOSED]))
+    ledger = {x['id']:x for x in tx}
+    for p in s[OPEN]+s[CLOSED]:
+        require(p['q']>0 and p['bid']>0 and 0<p['risk']<=C['risk']+1e-8)
+        buy = ledger[p['id']]
+        equal(p['flow'],buy['flow'])
+        require(p['platform'] in ('kraken_public','coinbase_fallback'))
+        require(('exit' in p)==(p in s[CLOSED]))
+        equal(p['q'],buy['q'])
+        equal(p['entry'],buy['price'])
+        require(buy['side']=='buy' and p['symbol']==buy['symbol'] and 0<p['stop']<=p['entry']<p['target'])
+        if 'exit' in p:
+            sell = ledger[p['sell']]
+            require(sell['side']=='sell' and sell['symbol']==p['symbol'])
+            equal(p['q'],sell['q'])
+            equal(p['net'],buy['flow']+sell['flow'])
+    expected = copy.deepcopy(s)
+    mark(expected,stamp(s['date']))
+    for k in (NAV,'risque_engage_eur','pnl_realise_eur','pnl_latent_eur','performance_pct','perte_quotidienne_eur'):
+        equal(s[k],expected[k])
+    require(s['risque_engage_eur']<=C['riskCap']+1e-8)
+
+
+def book(p):
+    key = p['key']
+    require(re.fullmatch('[A-Za-z0-9._-]+',key))
+    if p['platform']=='coinbase_fallback':
+        return scan.coin('/'+key+'/book?level=2')
+    require(p['platform']=='kraken_public')
+    return next(iter(scan.fetch_result(f"{scan.KRAKEN}Depth?pair={key}&count={C['levels']}").values()))
+
+
+def levels(raw):
+    result = []
+    for side in ('bids','asks'):
+        rows = [(finite(r[0]),finite(r[1])) for r in raw[side][:C['levels']]]
+        if not rows or any(min(r)<=0 for r in rows) or rows!=sorted(rows,key=lambda r:r[0],reverse=side=='bids'):
+            raise ValueError('book')
+        result.append(rows)
+    require(result[0][0][0]<result[1][0][0])
+    return result
+
+
+def walk(rows,q):
+    left = q
+    total = 0
+    for price,qty in rows:
+        take = min(qty,left)
+        total += take*price
+        left -= take
+        if left<=0:
+            return total/q
+    raise ValueError('LIQUIDITE')
+
+
+def trade(s,p,t,side,rows,mid,mode):
+    sign = 1 if side=='buy' else -1
+    q = p['q']
+    prices = {REAL:walk(rows,q)*(1+sign*C['slip']),OPT:rows[0][0]}
+    costs = {k:q*((v-mid)*sign+v*C['fees'][k]) for k,v in prices.items()}
+    price = prices[mode]
+    fee = price*q*C['fees'][mode]
+    flow = -sign*q*price-fee
+    x = dict(id=s['decision_id']+'-'+str(len(s['transactions'])),symbol=p['symbol'],
+             date=t.isoformat(),side=side,q=q,price=price,rate=C['fees'][mode],fee=fee,flow=flow,costs=costs)
+    s['transactions'].append(x)
+    s[CASH] += flow
+    s['frais_cumules_eur'] += fee
+    return x
+
+
+def enter(s,a,t,get,mode=REAL):
+    score = a['score']
+    trial = not s['transactions']
+    if score < (C['validation'] if trial else C['half']):
+        return 'SCORE_INSUFFISANT'
+    if (t>=END or s[NAV]<=C['floor'] or len(s[OPEN])>=C['positions']
+        or s['perte_quotidienne_eur']>=C['dailyLoss']
+        or any(p['symbol']==a['symbol'] for p in s[OPEN])
+        or sum(x['side']=='buy' and day(stamp(x['date']))==day(t) for x in s['transactions'])>=C['daily']
+        or any(p['symbol']==a['symbol'] and p['reason']=='stop' and
+               (t-stamp(p['exit'])).total_seconds()<3600*C['cooldown'] for p in s[CLOSED])):
+        return LIMIT
+    bids,asks = get(a)
+    bid,ask = bids[0][0],asks[0][0]
+    spread = ask/bid-1
+    if spread>C['maxSpread']:
+        return 'SPREAD'
+    risk = C['trialRisk'] if trial else C['risk' if score>=C['full'] else 'small']
+    risk = min(risk,C['riskCap']-s['risque_engage_eur'],C['dailyLoss']-s['perte_quotidienne_eur']-s['risque_engage_eur'])
+    if risk<=0:
+        return LIMIT
+    fee = C['fees'][mode]
+    slip = C['slip'] if mode==REAL else 0
+    atr = finite(a['atr14'])
+    require(atr>=0)
+    def distance(price):
+        return min(C['maxStop'],max(C['minStop'],C['atr']*atr/price))
+    # Bound entry VWAP within the depth band, then refine at actual size.
+    budget = min(C['weight']*s[NAV],s[CASH]/(1+fee),C['trial'] if trial else s[NAV])
+    scale = C['bearSize'] if a['bear'] else 1
+    require(0<=int(a['lot_decimals'])<=18 and finite(a['ordermin'])>0 and finite(a['costmin'])>=0)
+    unit = 10**int(a['lot_decimals'])
+    price = ask*(1+slip)
+    def size(price):
+        cost = distance(price)+spread+2*(fee+slip)+max(0,price/ask-1-slip)
+        return math.floor(min(budget,risk/cost)*scale/price*unit)/unit
+    q = size(price)
+    if not q:
+        return 'MINIMUM_ORDRE'
+    if finite(a['volume_eur_24h']) < C['volumeFactor']*q*price:
+        return 'LIQUIDITE'
+    for side in (asks,bids):
+        if sum(v*n for v,n in side if abs(v/side[0][0]-1)<=C['band'])<C['depth']*q*price:
+            return 'LIQUIDITE'
+    if mode==REAL:
+        price = walk(asks,q)*(1+slip)
+        q = min(q,size(price))
+    if not q or q<finite(a['ordermin']) or q*ask<finite(a['costmin']):
+        return 'MINIMUM_ORDRE'
+    p = dict(symbol=a['symbol'],platform=a['platform'],key=a['key'],q=q,bid=bid,
+             date=t.isoformat(),score=score,type='validation' if trial else 'standard')
+    x = trade(s,p,t,'buy',asks,(ask+bid)/2,mode)
+    price = x['price']
+    d = price*distance(price)
+    used = q*(d+price*(spread+2*(fee+slip)+max(0,price/ask-1-slip)))
+    require(used<=risk+1e-7 and price*q<=budget+1e-7)
+    p.update(id=x['id'],entry=price,stop=price-d,target=price+C['target']*d,
+             distance=d,risk=used,flow=x['flow'],costs=x['costs'])
+    s[OPEN].append(p)
+    mark(s,t)
+    return 'entree'
+
+
+def manage(s,p,t,quotes,mode=REAL,bar=None):
+    bids,asks = quotes
+    bid = bids[0][0]
+    low,high,close = bar or (bid,bid,bid)
+    p['bid'] = close
+    p['observed'] = t.isoformat()
+    reason = None
+    if bid<=p['stop'] or low<=p['stop']:
+        reason = 'stop'
+        bid = min(bid,p['stop'])
+    elif high>=p['target']:
+        reason = 'objectif'
+        bid = max(bid,p['target'])
+    elif (t-stamp(p['date'])).total_seconds()>=3600*C['hours']:
+        reason = 'temps'
+    elif high>=p['entry']+C['breakEven']*p['distance']:
+        p['stop'] = p['entry']
+    if reason:
+        if bar:
+            asks = [(bid*asks[0][0]/bids[0][0],p['q'])]
+            bids = [(bid,p['q'])]
+        x = trade(s,p,t,'sell',bids,(bid+asks[0][0])/2,mode)
+        net = p['flow']+x['flow']
+        costs = {k:p['costs'][k]+x['costs'][k] for k in C['fees']}
+        p.update(exit=t.isoformat(),sell=x['id'],reason=reason,net=net,
+                 results={k:net+costs[mode]-v for k,v in costs.items()})
+        s[OPEN].remove(p)
+        s[CLOSED].append(p)
+    mark(s,t)
+
+
+def optional(path):
+    try:
+        return read(path)
+    except (OSError,ValueError):
+        return {}
+
+
+def fresh(obj,key,t,hours):
+    try:
+        return 0<=(t-stamp(obj[key])).total_seconds()<=hours*3600
+    except (ValueError,TypeError,KeyError,AttributeError):
+        return False
+
+
+def decide(s,t,packet,ctx,get,allow,refresh=None):
+    audit(s)
+    require(int(s['version'][1:])>=43)
+    slot = t.replace(second=0,microsecond=0).isoformat()
+    if s.get('slot')==slot or s.get('final') or (t<END and
+            s.get('run_id') and s.get('run_id')==getattr(get,'run_id',None)):
+        return None
+    require(t>stamp(s['date']))
+    require(s['version'].startswith('V') and s['version'][1:].isdigit())
+    version = 'V'+str(int(s['version'][1:])+1)
+    s.update(precedente=s['version'],version=version,date=t.isoformat(),slot=slot,
+             decision_id=t.strftime('D-%Y%m%d-%H%M%S-')+version,controle_comptable='valide',
+             echeance=C['deadline'])
+    s['run_id'] = getattr(get,'run_id',None)
+    s.pop('note',None)
+    before = len(s['transactions'])
+    mark(s,t)
+    if t<END:
+        for p in list(s[OPEN]):
+            manage(s,p,t,get(p))
+    result = dict(date=s['date'],id=s['decision_id'],best=None,btc=None,code=None)
+    if t>=END:
+        s['final'] = True
+        result['btc'] = s.get('last_btc')
+        result['valorisation'] = s.get('last_market_date')
+        result['decision'] = 'bilan'
+    else:
+        if not fresh(packet,'collected_end',t,C['fresh']):
+            if refresh:
+                packet = refresh()
+                require(fresh(packet,'collected_end',datetime.now(UTC),C['fresh']))
+            else:
+                raise ValueError('DONNEE_PERIMEE')
+        items = packet['candidates']
+        btc = next(a for a in items if a['symbol']=='BTC')
+        result['btc'] = finite(btc['bid'])
+        require(result['btc']>0)
+        s['last_btc'] = result['btc']
+        s['last_market_date'] = packet['collected_end']
+        bear = btc['close']<btc['ema50'] and btc['change_24h_pct']<C['bear']
+        context = ctx['contexte'] if (fresh(ctx,'genere_a',t,C['context']) and
+                  (t-stamp(ctx['genere_a'])).total_seconds()<3600*C['context']
+                  and isinstance(ctx.get('contexte'),dict)) else {}
+        ranked = []
+        for a in items:
+            require(0<=a['score_code']<=9 and a['volume_eur_24h']>=C['minVolume'])
+            if a['excluded_pump']:
+                continue
+            score = a['score_code']+int(context.get(a['symbol'])==1)
+            ranked.append(dict(a,platform=packet['source'],score=score,bear=bear))
+        ranked.sort(key=lambda a:(-a['score'],-a['volume_eur_24h']))
+        if ranked:
+            result['best'] = [ranked[0]['symbol'],ranked[0]['score']]
+        status = 'surveillance'
+        if allow:
+            status = 'SCORE_INSUFFISANT'
+            for i,a in enumerate(ranked):
+                attempt = enter(s,a,t,get)
+                if attempt!='entree':
+                    result.setdefault('refus',[]).append([a['symbol'],attempt])
+                if i==0 or attempt=='entree':
+                    status = attempt
+                if attempt in ('entree','SCORE_INSUFFISANT'):
+                    break
+            if status!='entree':
+                counts = s['compteur_abstentions']
+                counts[status] = counts.get(status,0)+1
+                result['code'] = status
+                status = 'abstention'
+        result['decision'] = status
+    result['operations'] = s['transactions'][before:]
+    if result['operations'] and result['decision']!='entree':
+        result['decision'] = 'sortie'
+    s['evenement'] = result['decision']
+    s['sources_valorisation'] = [dict(symbol=p['symbol'],platform=p['platform'],bid=p['bid'],
+                                        date=p.get('observed',s['date'])) for p in s[OPEN]]
+    audit(s)
+    return result
+
+
+def execute(dry=False,replay=None,scheduled=False):
+    import json
+    from metrics import reports,previous
+    start = time.monotonic()
+    t = datetime.now(UTC)
+    log = 'data/journal.jsonl'
+    files = {}
+    code = 'ETAT_ILLISIBLE'
+    failed = False
+    try:
+        if replay:
+            t = stamp(replay['date'])
+            s = copy.deepcopy(replay['state'])
+            packet,ctx = replay['scan'],replay.get('context',{})
+            get = lambda p: levels(replay['books'][p['key']])
+        else:
+            s = read(STATE)
+            packet,ctx = optional('data/scan.json'),optional('data/context.json')
+            def get(p):
+                quotes = levels(book(p))
+                if t<END<=datetime.now(UTC):
+                    raise ValueError('DONNEE_PERIMEE')
+                return quotes
+            import os
+            get.run_id = os.environ.get('GITHUB_RUN_ID')
+        audit(s)
+        code = 'SOURCE_INDISPONIBLE'
+        def refresh():
+            packet = scan.collect()
+            files['data/scan.json'] = scan.serialize(packet)
+            return packet
+        allow = t.minute==C['minute'] or (dry and not scheduled and not replay)
+        event = decide(s,t,packet,ctx,get,allow,None if replay else refresh)
+        if not event:
+            print('déjà traité')
+            return True
+        latest = replay.get('latest',{}) if replay else optional('data/latest.json')
+        event['latest_fresh'] = fresh(latest,'collected_end',t,C['fresh'])
+        event['positions'] = s[OPEN]
+        if not dry and not replay:
+            files.update(reports(s,event,event['btc']))
+            files[STATE] = dump(s)
+    except Exception as exc:
+        failed = True
+        files = {}
+        if str(exc)=='controle comptable':
+            code = 'ETAT_ILLISIBLE'
+        elif str(exc) in ('LIQUIDITE','DONNEE_PERIMEE'):
+            code = str(exc)
+        event = dict(date=t.isoformat(),decision='abstention',code=code,error=type(exc).__name__,best=None)
+    event['duration_s'] = round(time.monotonic()-start,4)
+    print(dump(event))
+    if not dry and not replay:
+        line = json.dumps(event,allow_nan=False,ensure_ascii=False)+'\n'
+        publish({log:previous(log)+line,**files})
+    return not failed
+
+
+if __name__=='__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--dry-run',action='store_true')
+    parser.add_argument('--scheduled',action='store_true')
+    parser.add_argument('--replay')
+    args = parser.parse_args()
+    raise SystemExit(0 if execute(args.dry_run,read(args.replay) if args.replay else None,args.scheduled) else 1)

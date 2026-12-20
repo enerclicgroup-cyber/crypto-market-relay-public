@@ -1,0 +1,12 @@
+{
+  "capital":300, "deadline":"2027-01-05T15:49:00+01:00",
+  "full":7, "half":5, "validation":4, "risk":1.5, "small":0.75,
+  "trial":25, "trialRisk":0.5, "atr":1.5, "minStop":0.015, "maxStop":0.04,
+  "target":2, "breakEven":1, "hours":48, "riskCap":3, "dailyLoss":6,
+  "floor":285, "positions":2, "weight":0.4, "daily":3, "cooldown":4,
+  "bear":-3, "bearSize":0.5, "minVolume":0, "legacyVolume":1000000, "volumeFactor":10, "scanPause":0.2, "maxSpread":0.003,
+  "pump":0.25, "depth":10, "band":0.005, "levels":50,
+  "fees":{"realiste":0.004,"optimiste":0.001}, "slip":0.0005,
+  "fresh":2, "context":3, "heartbeat":3, "minute":33, "publicInterval":5,
+  "watchHours":2, "collectMinute":27, "pairs":30, "pause":1.1
+}
