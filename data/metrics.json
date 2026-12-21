@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-21T19:30:45.988678+00:00",
+  "date": "2026-12-21T20:38:08.207565+00:00",
   "event": "abstention",
-  "capital": 299.37933189611596,
+  "capital": 299.34798028111595,
   "cash": 284.80366028411595,
   "open": 2,
-  "heures_investies": 5.014728984722222,
+  "heures_investies": 6.137567564444445,
   "frais": 0.13201370048092959,
   "abstentions": {
-    "LIMITE_RISQUE": 2
+    "LIMITE_RISQUE": 3
   },
-  "BTC": 286.1139681788393,
-  "ecart": 13.26536371727667,
+  "BTC": 284.7049533969271,
+  "ecart": 14.643026884188828,
   "realiste": {
     "trades": 1,
     "win_pct": 0.0,
@@ -19,9 +19,9 @@
     "R": -1.0794151067371414,
     "IC95": null,
     "profit_factor": 0.0,
-    "drawdown_pct": 0.20688936796134927,
-    "net": -0.6206681038840429,
-    "net_pct": -0.20688936796134927,
+    "drawdown_pct": 0.21733990629467792,
+    "net": -0.6520197188840484,
+    "net_pct": -0.21733990629467792,
     "prudence": "échantillon insuffisant, aucune conclusion"
   },
   "optimiste": {
@@ -32,9 +32,9 @@
     "R": -0.8061737484680304,
     "IC95": null,
     "profit_factor": 0.0,
-    "drawdown_pct": 0.1667731624035773,
-    "net": -0.5003194872107315,
-    "net_pct": -0.1667731624035773,
+    "drawdown_pct": 0.17722370073691707,
+    "net": -0.531671102210737,
+    "net_pct": -0.17722370073691707,
     "prudence": "échantillon insuffisant, aucune conclusion"
   }
 }

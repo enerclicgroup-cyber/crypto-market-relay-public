@@ -1,11 +1,11 @@
 {
-  "version": "V55",
-  "precedente": "V54",
-  "date": "2026-12-21T19:30:45.988678+00:00",
-  "decision_id": "D-20261221-193045-V55",
+  "version": "V56",
+  "precedente": "V55",
+  "date": "2026-12-21T20:38:08.207565+00:00",
+  "decision_id": "D-20261221-203807-V56",
   "evenement": "abstention",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 299.37933189611596,
+  "capital_actuel_eur": 299.34798028111595,
   "cash_eur": 284.80366028411595,
   "autres_devises": {},
   "positions_ouvertes": [
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "PROSEUR",
       "q": 11.39739,
-      "bid": 0.6272,
+      "bid": 0.6241,
       "date": "2026-12-21T14:39:25.490765+00:00",
       "score": 6,
       "type": "standard",
@@ -29,14 +29,14 @@
         "realiste": 0.042804249875454004,
         "optimiste": 0.017487015477000135
       },
-      "observed": "2026-12-21T19:30:45.820406+00:00"
+      "observed": "2026-12-21T20:38:08.090421+00:00"
     },
     {
       "symbol": "SAPIEN",
       "platform": "kraken_public",
       "key": "SAPIENEUR",
       "q": 199.0147,
-      "bid": 0.03732,
+      "bid": 0.03734,
       "date": "2026-12-21T15:30:39.309525+00:00",
       "score": 5,
       "type": "standard",
@@ -51,7 +51,7 @@
         "realiste": 0.03932663413819524,
         "optimiste": 0.012605591097999453
       },
-      "observed": "2026-12-21T19:30:45.988678+00:00"
+      "observed": "2026-12-21T20:38:08.207565+00:00"
     }
   ],
   "positions_fermees": [
@@ -150,26 +150,26 @@
   ],
   "frais_cumules_eur": 0.13201370048092959,
   "pnl_realise_eur": -0.2698537753703807,
-  "pnl_latent_eur": -0.35081432851366223,
-  "performance_pct": -0.20688936796134927,
+  "pnl_latent_eur": -0.3821659435136677,
+  "performance_pct": -0.21733990629467792,
   "risque_engage_eur": 0.7499999379865394,
   "perte_quotidienne_eur": 0.2698537753703807,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 2
+    "LIMITE_RISQUE": 3
   },
   "sources_valorisation": [
     {
       "symbol": "PROS",
       "platform": "kraken_public",
-      "bid": 0.6272,
-      "date": "2026-12-21T19:30:45.820406+00:00"
+      "bid": 0.6241,
+      "date": "2026-12-21T20:38:08.090421+00:00"
     },
     {
       "symbol": "SAPIEN",
       "platform": "kraken_public",
-      "bid": 0.03732,
-      "date": "2026-12-21T19:30:45.988678+00:00"
+      "bid": 0.03734,
+      "date": "2026-12-21T20:38:08.207565+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -178,8 +178,8 @@
   "objectif_eur": 350,
   "echeance": "2027-01-05T15:49:00+01:00",
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-21T19:30:00+00:00",
-  "run_id": "50881104641",
-  "last_btc": 41911.5,
-  "last_market_date": "2026-12-21T18:07:24.419675+00:00"
+  "slot": "2026-12-21T20:38:00+00:00",
+  "run_id": "50893707742",
+  "last_btc": 41705.1,
+  "last_market_date": "2026-12-21T20:37:54.122431+00:00"
 }
