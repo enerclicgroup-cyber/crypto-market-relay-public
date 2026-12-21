@@ -1,7 +1,7 @@
 # Simulation EUR
 
 {
-  "date": "2026-12-20T21:26:22.354749+00:00",
+  "date": "2026-12-21T00:25:24.102424+00:00",
   "event": "surveillance",
   "capital": 300,
   "cash": 300,
@@ -9,8 +9,8 @@
   "heures_investies": 0.0,
   "frais": 0,
   "abstentions": {},
-  "BTC": 299.13097101871404,
-  "ecart": 0.8690289812859646
+  "BTC": 295.3442437923251,
+  "ecart": 4.655756207674926
 }
 
 ## realiste
