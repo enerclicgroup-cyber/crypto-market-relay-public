@@ -30,6 +30,14 @@ class ScheduleTests(unittest.TestCase):
         self.assertNotIn('workflow_run:',render('watchdog'))
         self.assertNotIn('workflow_run:',render('collect'))
 
+    def test_heartbeat_wakes_only_watchdog(self):
+        for name in ('engine','collect'):
+            self.assertNotIn('ops/heartbeat.json',render(name).split('permissions:')[0])
+        body=render('watchdog')
+        self.assertIn('push:',body)
+        self.assertIn('paths: ["ops/heartbeat.json"]',body)
+        self.assertIn("github.ref_name == 'main'",body)
+
     def test_invalid_interval(self):
         for value in (0,1,7,61):
             with patch.dict(C,publicInterval=value):
@@ -52,19 +60,52 @@ class RecoveryTests(unittest.TestCase):
         self.t = watchdog.END-timedelta(hours=2)
         self.recover = watchdog.recover
 
+    def fake_gh(self,engine=None,collect=None,active=True):
+        import json
+        def call(*args):
+            if args[0]=='api':
+                return 'active' if active else 'disabled_manually'
+            if args[0]=='run':
+                return json.dumps(engine or [] if args[3]=='engine.yml' else collect or [])
+            return ''
+        return call
+
     @patch('watchdog.gh')
     def test_idle_only(self,gh):
-        gh.return_value = '[]'
-        self.assertTrue(self.recover(self.t,['moteur']))
+        gh.side_effect=self.fake_gh()
+        self.assertEqual(self.recover(self.t,['moteur']),'engine')
         gh.assert_called_with('workflow','run','engine.yml','--ref','main')
 
     @patch('watchdog.gh')
+    def test_stale_data_collect_then_engine_event(self,gh):
+        gh.side_effect=self.fake_gh()
+        self.assertEqual(self.recover(self.t,['moteur','data/scan.json']),'collect')
+        gh.assert_called_with('workflow','run','collect.yml','--ref','main')
+
+    @patch('watchdog.gh')
+    def test_failed_collect_fallback(self,gh):
+        from datetime import timedelta
+        old=(self.t-timedelta(hours=2)).isoformat()
+        gh.side_effect=self.fake_gh(collect=[dict(status='completed',createdAt=old,updatedAt=old,conclusion='failure')])
+        self.assertEqual(self.recover(self.t,['moteur','data/scan.json']),'engine')
+
+    @patch('watchdog.gh')
     def test_block_duplicate(self,gh):
-        import json
+        from datetime import timedelta
+        old=(self.t-timedelta(hours=2)).isoformat()
         for status in ('queued','in_progress','completed'):
-            gh.return_value = json.dumps([dict(status=status,createdAt=self.t.isoformat())])
-            self.assertFalse(self.recover(self.t,['moteur']))
-        self.assertEqual(gh.call_count,3)
+            run=dict(status=status,createdAt=old,updatedAt=self.t.isoformat())
+            for which in ('engine','collect'):
+                gh.reset_mock()
+                gh.side_effect=self.fake_gh(**{which:[run]})
+                self.assertFalse(self.recover(self.t,['moteur']))
+                self.assertFalse(any(c.args[:2]==('workflow','run') for c in gh.call_args_list))
+
+    @patch('watchdog.gh')
+    def test_disabled_workflow_not_recovered(self,gh):
+        gh.side_effect=self.fake_gh(active=False)
+        self.assertFalse(self.recover(self.t,['moteur']))
+        self.assertFalse(any(c.args[:2]==('workflow','run') for c in gh.call_args_list))
 
     @patch('watchdog.gh')
     def test_no_recovery(self,gh):

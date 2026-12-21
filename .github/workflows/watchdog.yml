@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '1-59/15 * * * *'
+  push:
+    branches: [main]
+    paths: ["ops/heartbeat.json"]
 permissions:
   contents: read
   issues: write
@@ -12,9 +15,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   watchdog:
-    if: github.event.repository.visibility == 'public' && vars.RELAY_ENGINE_ENABLED != 'false'
+    if: github.event.repository.visibility == 'public' && vars.RELAY_ENGINE_ENABLED != 'false' && github.ref_name == 'main'
     runs-on: ubuntu-latest
-    timeout-minutes: 1
+    timeout-minutes: 2
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:

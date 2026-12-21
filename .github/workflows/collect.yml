@@ -11,9 +11,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collect:
-    if: github.event.repository.visibility == 'public' && vars.RELAY_ENGINE_ENABLED != 'false'
+    if: github.event.repository.visibility == 'public' && vars.RELAY_ENGINE_ENABLED != 'false' && github.ref_name == 'main'
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -37,4 +37,11 @@ jobs:
           git add data/latest.json data/scan.json
           git diff --cached --quiet && exit 0
           git commit -m "Relay collect $GITHUB_RUN_ID"
-          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          if ! git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then
+            # One non-forced retry if a concurrent wake-up was the only change.
+            git fetch origin "$GITHUB_REF_NAME"
+            git diff --name-only HEAD^ FETCH_HEAD > /tmp/relay_changed_paths
+            if grep -Fxv 'ops/heartbeat.json' /tmp/relay_changed_paths; then exit 1; fi
+            git rebase FETCH_HEAD
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          fi

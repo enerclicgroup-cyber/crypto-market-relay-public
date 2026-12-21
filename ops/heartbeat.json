@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "requested_at_utc": "2026-12-21T14:24:22.152Z",
+  "request_id": "maintenance-2026-12-21T14:24:22.152Z",
+  "observed_version": "V50",
+  "observed_decision_id": "D-20261221-055927-V50",
+  "reason": "watchdog_wakeup_after_verified_stale_ledger_and_workflows"
+}

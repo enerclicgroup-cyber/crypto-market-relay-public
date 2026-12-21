@@ -18,7 +18,7 @@ jobs:
   engine:
     if: github.event.repository.visibility == 'public' && vars.RELAY_ENGINE_ENABLED != 'false' && github.ref_name == 'main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main'))
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -33,6 +33,8 @@ jobs:
               gh workflow disable engine.yml
             fi
           fi
+      - name: Validate code
+        run: python3 -m unittest -q
       - id: simulate
         continue-on-error: true
         env:
@@ -45,7 +47,14 @@ jobs:
           git add data state/portfolio.json docs
           git diff --cached --quiet && exit 0
           git commit -m "Relay engine $GITHUB_RUN_ID"
-          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          if ! git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then
+            # One non-forced retry if a concurrent wake-up was the only change.
+            git fetch origin "$GITHUB_REF_NAME"
+            git diff --name-only HEAD^ FETCH_HEAD > /tmp/relay_changed_paths
+            if grep -Fxv 'ops/heartbeat.json' /tmp/relay_changed_paths; then exit 1; fi
+            git rebase FETCH_HEAD
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          fi
       - if: steps.simulate.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}

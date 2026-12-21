@@ -246,6 +246,15 @@ class Disk(unittest.TestCase):
         self.assertEqual(read(e.STATE),before)
         e.audit(before)
 
+    @patch('engine.book',return_value=quote())
+    def test_watchdog_blocks_journal_divergence(self,book):
+        self.assertTrue(e.execute(scheduled=True))
+        path=Path('data/journal.jsonl')
+        row=json.loads(path.read_text().splitlines()[-1])
+        row['id']='D-incorrect'
+        path.write_text(json.dumps(row)+'\n')
+        self.assertIn('comptabilité',watchdog.problems(T))
+
     def test_replay(self):
         self.assertTrue(e.execute(replay=dict(date=T.isoformat(),state=empty(),scan=packet(),books={'XBTEUR':quote()})))
         self.assertEqual(read(e.STATE),empty())

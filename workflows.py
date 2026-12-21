@@ -7,15 +7,19 @@ def render(name):
     interval = C['publicInterval']
     if not 0 <= minute < 60 or interval < 5 or 60 % interval:
         raise ValueError("Invalid minute or interval")
-    # Keep one trigger, phase-aligned with the permitted entry minute.
+    # Keep one cron per workflow; entry is permitted at actual run time.
     cron = {'collect':f"{C['collectMinute']} * * * *",
             'engine':f'{minute % interval}-59/{interval} * * * *',
             'watchdog':f"1-59/{C['watchMinutes']} * * * *"}[name]
     schedule = f"    - cron: '{cron}'"
-    gate = "github.event.repository.visibility == 'public' && vars.RELAY_ENGINE_ENABLED != 'false'"
+    gate = "github.event.repository.visibility == 'public' && vars.RELAY_ENGINE_ENABLED != 'false' && github.ref_name == 'main'"
     if name=='engine':
         schedule += '\n  workflow_run:\n    workflows: ["relay-collect"]\n    types: [completed]\n    branches: [main]'
-        gate += " && github.ref_name == 'main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main'))"
+        gate += " && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main'))"
+    if name=='watchdog':
+        # The external monitor may wake only this workflow, never the engine
+        # directly. No data/state/metrics commit matches this path.
+        schedule += '\n  push:\n    branches: [main]\n    paths: ["ops/heartbeat.json"]'
     permissions = 'contents: read\n  issues: write' if name=='watchdog' else 'contents: write'
     body = f"""name: relay-{name}
 on:
@@ -32,7 +36,7 @@ jobs:
   {name}:
     if: {gate}
     runs-on: ubuntu-latest
-    timeout-minutes: {dict(collect=3,engine=2,watchdog=1)[name]}
+    timeout-minutes: {dict(collect=4,engine=4,watchdog=2)[name]}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -59,7 +63,9 @@ jobs:
         if: steps.window.outputs.ended != 'true'
 """
     else:
-        body += """      - id: simulate
+        body += """      - name: Validate code
+        run: python3 -m unittest -q
+      - id: simulate
         continue-on-error: true
         env:
           RELAY_CRON: ${{ github.event.schedule }}
@@ -73,7 +79,14 @@ jobs:
           git add {paths}
           git diff --cached --quiet && exit 0
           git commit -m "Relay {name} $GITHUB_RUN_ID"
-          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          if ! git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then
+            # One non-forced retry if a concurrent wake-up was the only change.
+            git fetch origin "$GITHUB_REF_NAME"
+            git diff --name-only HEAD^ FETCH_HEAD > /tmp/relay_changed_paths
+            if grep -Fxv 'ops/heartbeat.json' /tmp/relay_changed_paths; then exit 1; fi
+            git rebase FETCH_HEAD
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          fi
 """
     if name=='engine':
         body += """      - if: steps.simulate.outcome == 'failure'
