@@ -1,8 +1,8 @@
 {
-  "version": "V49",
-  "precedente": "V48",
-  "date": "2026-12-21T00:25:24.102424+00:00",
-  "decision_id": "D-20261221-002524-V49",
+  "version": "V50",
+  "precedente": "V49",
+  "date": "2026-12-21T05:59:27.584545+00:00",
+  "decision_id": "D-20261221-055927-V50",
   "evenement": "surveillance",
   "capital_initial_eur": 300,
   "capital_actuel_eur": 300,
@@ -26,8 +26,8 @@
   "objectif_eur": 350,
   "echeance": "2027-01-05T15:49:00+01:00",
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-21T00:25:00+00:00",
-  "run_id": "50700697479",
-  "last_btc": 43263.6,
-  "last_market_date": "2026-12-21T00:26:05.082434+00:00"
+  "slot": "2026-12-21T05:59:00+00:00",
+  "run_id": "50739345173",
+  "last_btc": 42774.0,
+  "last_market_date": "2026-12-21T06:00:10.585286+00:00"
 }
