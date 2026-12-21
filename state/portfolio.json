@@ -1,20 +1,65 @@
 {
-  "version": "V52",
-  "precedente": "V51",
-  "date": "2026-12-21T14:39:25.490765+00:00",
-  "decision_id": "D-20261221-143925-V52",
+  "version": "V53",
+  "precedente": "V52",
+  "date": "2026-12-21T15:30:39.309525+00:00",
+  "decision_id": "D-20261221-153038-V53",
   "evenement": "entree",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 299.83358264864916,
-  "cash_eur": 283.5345637945492,
+  "capital_actuel_eur": 299.59631067411595,
+  "cash_eur": 284.80366028411595,
   "autres_devises": {},
   "positions_ouvertes": [
+    {
+      "symbol": "PROS",
+      "platform": "kraken_public",
+      "key": "PROSEUR",
+      "q": 11.39739,
+      "bid": 0.6293,
+      "date": "2026-12-21T14:39:25.490765+00:00",
+      "score": 6,
+      "type": "standard",
+      "id": "D-20261221-143925-V52-1",
+      "entry": 0.63461715,
+      "stop": 0.609232464,
+      "target": 0.6853865219999999,
+      "distance": 0.025384686,
+      "risk": 0.37499995111356305,
+      "flow": -7.261911075875453,
+      "costs": {
+        "realiste": 0.042804249875454004,
+        "optimiste": 0.017487015477000135
+      },
+      "observed": "2026-12-21T15:30:39.015009+00:00"
+    },
+    {
+      "symbol": "SAPIEN",
+      "platform": "kraken_public",
+      "key": "SAPIENEUR",
+      "q": 199.0147,
+      "bid": 0.03829,
+      "date": "2026-12-21T15:30:39.309525+00:00",
+      "score": 5,
+      "type": "standard",
+      "id": "D-20261221-153038-V53-3",
+      "entry": 0.03835917,
+      "stop": 0.03687021,
+      "target": 0.04133709,
+      "distance": 0.00148896,
+      "risk": 0.3749999868729763,
+      "flow": -7.664574864638196,
+      "costs": {
+        "realiste": 0.03932663413819524,
+        "optimiste": 0.012605591097999453
+      }
+    }
+  ],
+  "positions_fermees": [
     {
       "symbol": "SXT",
       "platform": "kraken_public",
       "key": "SXTEUR",
       "q": 1567.5409,
-      "bid": 0.005799,
+      "bid": 0.005728,
       "date": "2026-12-21T14:29:52.964333+00:00",
       "score": 6,
       "type": "validation",
@@ -29,31 +74,17 @@
         "realiste": 0.04595119177537093,
         "optimiste": 0.013864899260500625
       },
-      "observed": "2026-12-21T14:39:25.275244+00:00"
-    },
-    {
-      "symbol": "PROS",
-      "platform": "kraken_public",
-      "key": "PROSEUR",
-      "q": 11.39739,
-      "bid": 0.6325,
-      "date": "2026-12-21T14:39:25.490765+00:00",
-      "score": 6,
-      "type": "standard",
-      "id": "D-20261221-143925-V52-1",
-      "entry": 0.63461715,
-      "stop": 0.609232464,
-      "target": 0.6853865219999999,
-      "distance": 0.025384686,
-      "risk": 0.37499995111356305,
-      "flow": -7.261911075875453,
-      "costs": {
-        "realiste": 0.042804249875454004,
-        "optimiste": 0.017487015477000135
+      "observed": "2026-12-21T15:30:38.715232+00:00",
+      "exit": "2026-12-21T15:30:38.715232+00:00",
+      "sell": "D-20261221-153038-V53-2",
+      "reason": "stop",
+      "net": -0.2698537753703807,
+      "results": {
+        "realiste": -0.2698537753703807,
+        "optimiste": -0.20154343613570258
       }
     }
   ],
-  "positions_fermees": [],
   "transactions": [
     {
       "id": "D-20261221-142952-V51-0",
@@ -84,28 +115,58 @@
         "realiste": 0.042804249875454004,
         "optimiste": 0.017487015477000135
       }
+    },
+    {
+      "id": "D-20261221-153038-V53-2",
+      "symbol": "SXT",
+      "date": "2026-12-21T15:30:38.715232+00:00",
+      "side": "sell",
+      "q": 1567.5409,
+      "price": 0.005722051368748752,
+      "rate": 0.004,
+      "fee": 0.0358781982096586,
+      "flow": 8.933671354204991,
+      "costs": {
+        "realiste": 0.05539193684500848,
+        "optimiste": 0.019167890125200673
+      }
+    },
+    {
+      "id": "D-20261221-153038-V53-3",
+      "symbol": "SAPIEN",
+      "date": "2026-12-21T15:30:39.309525+00:00",
+      "side": "buy",
+      "q": 199.0147,
+      "price": 0.03835917,
+      "rate": 0.004,
+      "fee": 0.030536154839195997,
+      "flow": -7.664574864638196,
+      "costs": {
+        "realiste": 0.03932663413819524,
+        "optimiste": 0.012605591097999453
+      }
     }
   ],
-  "frais_cumules_eur": 0.06559934743207499,
-  "pnl_realise_eur": 0,
-  "pnl_latent_eur": -0.16641735135084446,
-  "performance_pct": -0.05547245045027793,
-  "risque_engage_eur": 0.6249999498963255,
-  "perte_quotidienne_eur": 0,
+  "frais_cumules_eur": 0.13201370048092959,
+  "pnl_realise_eur": -0.2698537753703807,
+  "pnl_latent_eur": -0.13383555051366436,
+  "performance_pct": -0.13456310862801635,
+  "risque_engage_eur": 0.7499999379865394,
+  "perte_quotidienne_eur": 0.2698537753703807,
   "decisions_en_attente": [],
   "compteur_abstentions": {},
   "sources_valorisation": [
     {
-      "symbol": "SXT",
-      "platform": "kraken_public",
-      "bid": 0.005799,
-      "date": "2026-12-21T14:39:25.275244+00:00"
-    },
-    {
       "symbol": "PROS",
       "platform": "kraken_public",
-      "bid": 0.6325,
-      "date": "2026-12-21T14:39:25.490765+00:00"
+      "bid": 0.6293,
+      "date": "2026-12-21T15:30:39.015009+00:00"
+    },
+    {
+      "symbol": "SAPIEN",
+      "platform": "kraken_public",
+      "bid": 0.03829,
+      "date": "2026-12-21T15:30:39.309525+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -114,8 +175,8 @@
   "objectif_eur": 350,
   "echeance": "2027-01-05T15:49:00+01:00",
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-21T14:39:00+00:00",
-  "run_id": "50824483327",
+  "slot": "2026-12-21T15:30:00+00:00",
+  "run_id": "50834626334",
   "last_btc": 42071.9,
   "last_market_date": "2026-12-21T14:27:23.993231+00:00"
 }
