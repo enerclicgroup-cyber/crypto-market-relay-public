@@ -13,6 +13,9 @@ def render(name):
             'watchdog':f"1-59/{C['watchMinutes']} * * * *"}[name]
     schedule = f"    - cron: '{cron}'"
     gate = "github.event.repository.visibility == 'public' && vars.RELAY_ENGINE_ENABLED != 'false'"
+    if name=='engine':
+        schedule += '\n  workflow_run:\n    workflows: ["relay-collect"]\n    types: [completed]\n    branches: [main]'
+        gate += " && github.ref_name == 'main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main'))"
     permissions = 'contents: read\n  issues: write' if name=='watchdog' else 'contents: write'
     body = f"""name: relay-{name}
 on:

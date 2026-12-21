@@ -19,6 +19,17 @@ class ScheduleTests(unittest.TestCase):
         self.assertEqual(minutes[0]+60-minutes[-1],5)
         self.assertIn('github.event.schedule',body)
 
+    def test_collect_success_wakes_single_main_engine(self):
+        body=render('engine')
+        self.assertIn('workflows: ["relay-collect"]',body)
+        self.assertIn('types: [completed]',body)
+        self.assertIn('branches: [main]',body)
+        self.assertIn("github.event.workflow_run.conclusion == 'success'",body)
+        self.assertIn("github.event.workflow_run.head_repository.full_name == github.repository",body)
+        self.assertIn("github.event.workflow_run.head_branch == 'main'",body)
+        self.assertNotIn('workflow_run:',render('watchdog'))
+        self.assertNotIn('workflow_run:',render('collect'))
+
     def test_invalid_interval(self):
         for value in (0,1,7,61):
             with patch.dict(C,publicInterval=value):
