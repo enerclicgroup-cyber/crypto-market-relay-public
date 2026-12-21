@@ -188,6 +188,13 @@ class Engine(unittest.TestCase):
 
 class Disk(unittest.TestCase):
     def setUp(self):
+        # The CI runner exports a real GITHUB_RUN_ID. Isolate that process
+        # metadata so distinct synthetic passes do not share its identity.
+        env = patch.dict(os.environ, {}, clear=False)
+        env.start()
+        self.addCleanup(env.stop)
+        for key in ('GITHUB_RUN_ID','GITHUB_EVENT_NAME','RELAY_CRON'):
+            os.environ.pop(key,None)
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.addCleanup(os.chdir,os.getcwd())
@@ -254,6 +261,18 @@ class Disk(unittest.TestCase):
         row['id']='D-incorrect'
         path.write_text(json.dumps(row)+'\n')
         self.assertIn('comptabilité',watchdog.problems(T))
+
+    @patch('engine.book',return_value=quote())
+    def test_same_run_id_across_minutes_deduplicates(self,book):
+        with patch.dict(os.environ, GITHUB_RUN_ID='synthetic-A'):
+            self.assertTrue(e.execute(scheduled=True))
+            before=read(e.STATE)
+            e.datetime.now.return_value=T+timedelta(minutes=5)
+            self.assertTrue(e.execute(scheduled=True))
+            self.assertEqual(read(e.STATE),before)
+        with patch.dict(os.environ, GITHUB_RUN_ID='synthetic-B'):
+            self.assertTrue(e.execute(scheduled=True))
+            self.assertNotEqual(read(e.STATE)['version'],before['version'])
 
     def test_replay(self):
         self.assertTrue(e.execute(replay=dict(date=T.isoformat(),state=empty(),scan=packet(),books={'XBTEUR':quote()})))
