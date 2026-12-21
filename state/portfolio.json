@@ -1,33 +1,78 @@
 {
-  "version": "V50",
-  "precedente": "V49",
-  "date": "2026-12-21T05:59:27.584545+00:00",
-  "decision_id": "D-20261221-055927-V50",
-  "evenement": "surveillance",
+  "version": "V51",
+  "precedente": "V50",
+  "date": "2026-12-21T14:29:52.964333+00:00",
+  "decision_id": "D-20261221-142952-V51",
+  "evenement": "entree",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 300,
-  "cash_eur": 300,
+  "capital_actuel_eur": 299.94934618552463,
+  "cash_eur": 290.7964748704246,
   "autres_devises": {},
-  "positions_ouvertes": [],
+  "positions_ouvertes": [
+    {
+      "symbol": "SXT",
+      "platform": "kraken_public",
+      "key": "SXTEUR",
+      "q": 1567.5409,
+      "bid": 0.005839,
+      "date": "2026-12-21T14:29:52.964333+00:00",
+      "score": 6,
+      "type": "validation",
+      "id": "D-20261221-142952-V51-0",
+      "entry": 0.0058479225,
+      "stop": 0.0057470774999999995,
+      "target": 0.0060496125,
+      "distance": 0.00010084500000000001,
+      "risk": 0.24999999878276238,
+      "flow": -9.203525129575372,
+      "costs": {
+        "realiste": 0.04595119177537093,
+        "optimiste": 0.013864899260500625
+      }
+    }
+  ],
   "positions_fermees": [],
-  "transactions": [],
-  "frais_cumules_eur": 0,
+  "transactions": [
+    {
+      "id": "D-20261221-142952-V51-0",
+      "symbol": "SXT",
+      "date": "2026-12-21T14:29:52.964333+00:00",
+      "side": "buy",
+      "q": 1567.5409,
+      "price": 0.0058479225,
+      "rate": 0.004,
+      "fee": 0.036667430795121,
+      "flow": -9.203525129575372,
+      "costs": {
+        "realiste": 0.04595119177537093,
+        "optimiste": 0.013864899260500625
+      }
+    }
+  ],
+  "frais_cumules_eur": 0.036667430795121,
   "pnl_realise_eur": 0,
-  "pnl_latent_eur": 0,
-  "performance_pct": 0.0,
-  "risque_engage_eur": 0,
+  "pnl_latent_eur": -0.05065381447536765,
+  "performance_pct": -0.01688460482511811,
+  "risque_engage_eur": 0.24999999878276238,
   "perte_quotidienne_eur": 0,
   "decisions_en_attente": [],
   "compteur_abstentions": {},
-  "sources_valorisation": [],
+  "sources_valorisation": [
+    {
+      "symbol": "SXT",
+      "platform": "kraken_public",
+      "bid": 0.005839,
+      "date": "2026-12-21T14:29:52.964333+00:00"
+    }
+  ],
   "controle_comptable": "valide",
   "historique_anterieur": "conserve",
   "reinitialisation": false,
   "objectif_eur": 350,
   "echeance": "2027-01-05T15:49:00+01:00",
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-21T05:59:00+00:00",
-  "run_id": "50739345173",
-  "last_btc": 42774.0,
-  "last_market_date": "2026-12-21T06:00:10.585286+00:00"
+  "slot": "2026-12-21T14:29:00+00:00",
+  "run_id": "50822620147",
+  "last_btc": 42071.9,
+  "last_market_date": "2026-12-21T14:27:23.993231+00:00"
 }
