@@ -45,3 +45,8 @@ jobs:
             git rebase FETCH_HEAD
             git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           fi
+      - name: Wake engine after successful publication
+        if: steps.window.outputs.ended != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -c 'from watchdog import wake_after_collect; wake_after_collect()'

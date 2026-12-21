@@ -21,14 +21,13 @@ class ScheduleTests(unittest.TestCase):
 
     def test_collect_success_wakes_single_main_engine(self):
         body=render('engine')
-        self.assertIn('workflows: ["relay-collect"]',body)
-        self.assertIn('types: [completed]',body)
-        self.assertIn('branches: [main]',body)
-        self.assertIn("github.event.workflow_run.conclusion == 'success'",body)
-        self.assertIn("github.event.workflow_run.head_repository.full_name == github.repository",body)
-        self.assertIn("github.event.workflow_run.head_branch == 'main'",body)
-        self.assertNotIn('workflow_run:',render('watchdog'))
-        self.assertNotIn('workflow_run:',render('collect'))
+        self.assertIn('paths: [".github/workflows/engine.yml"]',body)
+        self.assertNotIn('workflow_run:',body)
+        collect=render('collect')
+        self.assertIn('Wake engine after successful publication',collect)
+        self.assertIn('from watchdog import wake_after_collect; wake_after_collect()',collect)
+        self.assertGreater(collect.index('Wake engine after successful publication'),collect.index('git push origin'))
+        self.assertNotIn('wake_after_collect',render('watchdog'))
 
     def test_heartbeat_wakes_only_watchdog(self):
         for name in ('engine','collect'):
@@ -113,4 +112,23 @@ class RecoveryTests(unittest.TestCase):
         self.assertFalse(self.recover(self.t,[]))
         self.assertFalse(self.recover(self.t,['comptabilité','moteur']))
         self.assertFalse(self.recover(END,['moteur']))
+        gh.assert_not_called()
+
+    @patch('watchdog.problems',return_value=[])
+    @patch('watchdog.gh')
+    def test_collect_dispatch_single_engine(self,gh,problems):
+        from watchdog import wake_after_collect
+        gh.side_effect=self.fake_gh()
+        self.assertTrue(wake_after_collect(self.t))
+        gh.assert_called_with('workflow','run','engine.yml','--ref','main')
+        gh.reset_mock()
+        gh.side_effect=self.fake_gh(engine=[dict(status='queued')])
+        self.assertFalse(wake_after_collect(self.t))
+        self.assertFalse(any(c.args[:2]==('workflow','run') for c in gh.call_args_list))
+
+    @patch('watchdog.problems',return_value=['comptabilité'])
+    @patch('watchdog.gh')
+    def test_collect_no_dispatch_on_divergence(self,gh,problems):
+        from watchdog import wake_after_collect
+        self.assertFalse(wake_after_collect(self.t))
         gh.assert_not_called()

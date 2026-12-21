@@ -80,7 +80,7 @@ def recover(t,bad):
             if run['status'] != 'completed' or fresh(run,'createdAt',t,C['heartbeat']) or fresh(run,'updatedAt',t,C['heartbeat']):
                 return False
     # Prefer a complete new collection when observations are stale. A
-    # successful collect triggers the unique engine via workflow_run; if
+    # successful collect explicitly dispatches the unique engine; if
     # collection has failed previously, the engine can refresh scan directly.
     target = 'engine'
     if any(path in bad for path in ('data/latest.json','data/scan.json')):
@@ -89,6 +89,24 @@ def recover(t,bad):
             target = 'collect'
     gh('workflow','run',target+'.yml','--ref','main')
     return target
+
+
+def wake_after_collect(t=None):
+    """Called only after a successful collect/publish, using its job token."""
+    t=t or datetime.now(UTC)
+    if t>=END or 'comptabilité' in problems(t):
+        print('Collecte : démarrage moteur non autorisé')
+        return False
+    if gh('api','repos/{owner}/{repo}/actions/workflows/engine.yml','--jq','.state').strip()!='active':
+        return False
+    runs=json.loads(gh('run','list','--workflow','engine.yml','--branch','main',
+                       '--limit','50','--json','status,createdAt,updatedAt,conclusion'))
+    if any(r['status']!='completed' or fresh(r,'updatedAt',t,1/60) for r in runs):
+        print('Collecte : moteur déjà en cours, en attente ou récemment terminé')
+        return False
+    gh('workflow','run','engine.yml','--ref','main')
+    print('Collecte publiée : lancement moteur demandé sur main')
+    return True
 
 
 if __name__=='__main__':

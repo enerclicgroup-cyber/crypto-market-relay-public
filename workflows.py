@@ -14,8 +14,9 @@ def render(name):
     schedule = f"    - cron: '{cron}'"
     gate = "github.event.repository.visibility == 'public' && vars.RELAY_ENGINE_ENABLED != 'false' && github.ref_name == 'main'"
     if name=='engine':
-        schedule += '\n  workflow_run:\n    workflows: ["relay-collect"]\n    types: [completed]\n    branches: [main]'
-        gate += " && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main'))"
+        # A deployment of the engine workflow triggers one real validation
+        # run; ordinary portfolio/data commits never match this path.
+        schedule += '\n  push:\n    branches: [main]\n    paths: [".github/workflows/engine.yml"]'
     if name=='watchdog':
         # The external monitor may wake only this workflow, never the engine
         # directly. No data/state/metrics commit matches this path.
@@ -87,6 +88,13 @@ jobs:
             git rebase FETCH_HEAD
             git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           fi
+"""
+    if name=='collect':
+        body += """      - name: Wake engine after successful publication
+        if: steps.window.outputs.ended != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -c 'from watchdog import wake_after_collect; wake_after_collect()'
 """
     if name=='engine':
         body += """      - if: steps.simulate.outcome == 'failure'
