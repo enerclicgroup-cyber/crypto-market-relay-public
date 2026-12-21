@@ -118,8 +118,8 @@ class Engine(unittest.TestCase):
             e.walk([(1,1)],2)
 
     def test_nonfinite(self):
-        with self.assertRaises(ValueError):
-            self.run_at(raw=quote(float('nan')))
+        self.assertEqual(self.run_at(raw=quote(float('nan')))['code'],'SOURCE_INDISPONIBLE')
+        self.assertEqual(self.s['transactions'],[])
 
     def test_accounting(self):
         self.run_at()
@@ -206,11 +206,45 @@ class Disk(unittest.TestCase):
         self.assertEqual(Path(e.STATE).read_text(),'{')
         self.assertIn('comptabilité',watchdog.problems(T))
 
-    def test_no_write_failure(self):
+    def test_book_failure_rejects_entry_without_transaction(self):
         with patch('engine.book',side_effect=OSError):
-            self.assertFalse(e.execute())
-        self.assertEqual(read(e.STATE),empty())
-        self.assertIn('journal',watchdog.problems(T))
+            self.assertTrue(e.execute())
+        s=read(e.STATE)
+        self.assertEqual(s['transactions'],[])
+        self.assertEqual(s[e.CASH],300)
+        self.assertEqual(s['compteur_abstentions'],{'SOURCE_INDISPONIBLE':1})
+        e.audit(s)
+
+    @patch('engine.book',return_value=quote())
+    def test_delayed_scheduled_pass_can_enter(self,book):
+        delayed=T.replace(minute=59)
+        e.datetime.now.return_value=delayed
+        self.assertTrue(e.execute(scheduled=True))
+        s=read(e.STATE)
+        self.assertEqual(len(s['transactions']),1)
+        self.assertEqual(s['positions_ouvertes'][0]['type'],'validation')
+        self.assertLessEqual(s['risque_engage_eur'],.5)
+        e.audit(s)
+        self.assertTrue(e.execute(scheduled=True))
+        self.assertEqual(len(read(e.STATE)['transactions']),1)
+
+    @patch('engine.book',return_value=quote())
+    def test_delayed_but_low_score_still_abstains(self,book):
+        e.datetime.now.return_value=T.replace(minute=59)
+        publish({'data/scan.json':dump(packet(3))})
+        self.assertTrue(e.execute(scheduled=True))
+        self.assertEqual(read(e.STATE)['transactions'],[])
+        book.assert_not_called()
+
+    @patch('engine.book',return_value=quote())
+    def test_position_outage_does_not_mutate_portfolio(self,book):
+        self.assertTrue(e.execute(scheduled=True))
+        before=read(e.STATE)
+        e.datetime.now.return_value=T+timedelta(minutes=5)
+        book.side_effect=OSError
+        self.assertFalse(e.execute(scheduled=True))
+        self.assertEqual(read(e.STATE),before)
+        e.audit(before)
 
     def test_replay(self):
         self.assertTrue(e.execute(replay=dict(date=T.isoformat(),state=empty(),scan=packet(),books={'XBTEUR':quote()})))
@@ -226,6 +260,35 @@ class Disk(unittest.TestCase):
         self.assertEqual(len(Path('data/journal.jsonl').read_text().splitlines()),1)
         self.assertEqual(watchdog.problems(T),[])
         self.assertEqual(read('data/metrics.json')['open'],1)
+
+
+class BookFreshness(unittest.TestCase):
+    @patch('engine.datetime')
+    @patch('scan.fetch_result')
+    def test_kraken_fresh_and_stale(self,fetch,clock):
+        clock.now.return_value=T
+        a=dict(symbol='BTC',platform='kraken_public',key='XBTEUR')
+        for age in (10,61,-1):
+            raw=quote()
+            for side in raw.values():
+                for row in side: row.append(T.timestamp()-age)
+            fetch.return_value={'pair':raw}
+            if age==10:
+                self.assertEqual(e.book(a)['_relay_observation']['age_s'],10)
+            else:
+                with self.assertRaisesRegex(ValueError,'DONNEE_PERIMEE'):
+                    e.book(a)
+
+    @patch('engine.datetime')
+    @patch('scan.coin')
+    def test_coinbase_requires_own_book_time(self,coin,clock):
+        clock.now.return_value=T
+        a=dict(symbol='BTC',platform='coinbase_fallback',key='BTC-EUR')
+        coin.return_value=quote()
+        with self.assertRaisesRegex(ValueError,'DONNEE_PERIMEE'):
+            e.book(a)
+        coin.return_value=dict(quote(),time=T.isoformat())
+        self.assertEqual(e.book(a)['_relay_observation']['semantics'],'book_timestamp')
 
 
 class BroadMarket(unittest.TestCase):
@@ -257,3 +320,16 @@ class BroadMarket(unittest.TestCase):
         result = e.decide(s,T,data,{},lambda p:e.levels(quote()),True)
         self.assertEqual(result['refus'],[['BTC','LIQUIDITE']])
         self.assertEqual(s[e.OPEN][0]['symbol'],'ALT')
+
+    def test_next_pair_after_failed_book(self):
+        state=empty()
+        data=packet(7)
+        data['candidates'].append(dict(data['candidates'][0],symbol='ALT',key='ALTEUR',score_code=6))
+        def get(a):
+            if a['symbol']=='BTC':
+                raise ValueError('DONNEE_PERIMEE')
+            return e.levels(quote())
+        result=e.decide(state,T,data,{},get,True)
+        self.assertEqual(result['refus'],[['BTC','DONNEE_PERIMEE']])
+        self.assertEqual(state[e.OPEN][0]['symbol'],'ALT')
+        e.audit(state)

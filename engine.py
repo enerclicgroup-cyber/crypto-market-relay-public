@@ -76,9 +76,31 @@ def book(p):
     key = p['key']
     require(re.fullmatch('[A-Za-z0-9._-]+',key))
     if p['platform']=='coinbase_fallback':
-        return scan.coin('/'+key+'/book?level=2')
-    require(p['platform']=='kraken_public')
-    return next(iter(scan.fetch_result(f"{scan.KRAKEN}Depth?pair={key}&count={C['levels']}").values()))
+        raw = scan.coin('/'+key+'/book?level=2')
+    else:
+        require(p['platform']=='kraken_public')
+        raw = next(iter(scan.fetch_result(f"{scan.KRAKEN}Depth?pair={key}&count={C['levels']}").values()))
+    observed = datetime.now(UTC)
+    # A Kraken level update is a freshness proxy, never a snapshot timestamp.
+    # This is the explicitly permitted Kraken heuristic; timestamps from a
+    # Coinbase ticker do not certify its order book.
+    try:
+        if p['platform']=='kraken_public':
+            latest = max(finite(row[2]) for side in ('bids','asks') for row in raw[side][:C['levels']])
+            age = observed.timestamp()-latest
+            limit = 60
+            semantics = 'latest_level_update_proxy'
+        else:
+            latest = stamp(raw['time']).timestamp()
+            age = observed.timestamp()-latest
+            limit = 900
+            semantics = 'book_timestamp'
+        if not 0 <= age <= limit:
+            raise ValueError('DONNEE_PERIMEE')
+    except (KeyError,IndexError,TypeError,ValueError,AttributeError) as exc:
+        raise ValueError('DONNEE_PERIMEE') from exc
+    return dict(raw,_relay_observation=dict(symbol=p['symbol'],platform=p['platform'],
+                observed_at=observed.isoformat(),timestamp=latest,age_s=age,semantics=semantics))
 
 
 def levels(raw):
@@ -132,7 +154,19 @@ def enter(s,a,t,get,mode=REAL):
         or any(p['symbol']==a['symbol'] and p['reason']=='stop' and
                (t-stamp(p['exit'])).total_seconds()<3600*C['cooldown'] for p in s[CLOSED])):
         return LIMIT
-    bids,asks = get(a)
+    try:
+        bids,asks = get(a)
+    except (OSError,ValueError,TypeError,KeyError,IndexError,StopIteration) as exc:
+        # A failed market-data read rejects this candidate, not the next one.
+        return 'DONNEE_PERIMEE' if str(exc)=='DONNEE_PERIMEE' else 'SOURCE_INDISPONIBLE'
+    observed = getattr(get,'observed_at',None)
+    if observed is not None:
+        t = observed
+        if t>=END:
+            return LIMIT
+        mark(s,t)
+        if s['perte_quotidienne_eur']>=C['dailyLoss']:
+            return LIMIT
     bid,ask = bids[0][0],asks[0][0]
     spread = ask/bid-1
     if spread>C['maxSpread']:
@@ -247,7 +281,8 @@ def decide(s,t,packet,ctx,get,allow,refresh=None):
     mark(s,t)
     if t<END:
         for p in list(s[OPEN]):
-            manage(s,p,t,get(p))
+            quotes = get(p)
+            manage(s,p,getattr(get,'observed_at',None) or t,quotes)
     result = dict(date=s['date'],id=s['decision_id'],best=None,btc=None,code=None)
     if t>=END:
         s['final'] = True
@@ -301,6 +336,10 @@ def decide(s,t,packet,ctx,get,allow,refresh=None):
     result['operations'] = s['transactions'][before:]
     if result['operations'] and result['decision']!='entree':
         result['decision'] = 'sortie'
+    observed = getattr(get,'observed_at',None)
+    if observed is not None and observed>t:
+        s['date'] = result['date'] = observed.isoformat()
+        mark(s,observed)
     s['evenement'] = result['decision']
     s['sources_valorisation'] = [dict(symbol=p['symbol'],platform=p['platform'],bid=p['bid'],
                                         date=p.get('observed',s['date'])) for p in s[OPEN]]
@@ -326,10 +365,16 @@ def execute(dry=False,replay=None,scheduled=False):
         else:
             s = read(STATE)
             packet,ctx = optional('data/scan.json'),optional('data/context.json')
+            observations = []
             def get(p):
-                quotes = levels(book(p))
+                raw = book(p)
+                quotes = levels(raw)
                 if t<END<=datetime.now(UTC):
                     raise ValueError('DONNEE_PERIMEE')
+                if '_relay_observation' in raw:
+                    meta = raw['_relay_observation']
+                    observations.append(meta)
+                    get.observed_at = stamp(meta['observed_at'])
                 return quotes
             import os
             get.run_id = os.environ.get('GITHUB_RUN_ID')
@@ -339,13 +384,16 @@ def execute(dry=False,replay=None,scheduled=False):
             packet = scan.collect()
             files['data/scan.json'] = scan.serialize(packet)
             return packet
-        allow = t.minute==C['minute'] or (dry and not scheduled and not replay)
-        event = decide(s,t,packet,ctx,get,allow,None if replay else refresh)
+        # GitHub schedules can arrive late; every actual pass may attempt
+        # a prospective entry, with all strategy/accounting checks unchanged.
+        event = decide(s,t,packet,ctx,get,True,None if replay else refresh)
         if not event:
             print('déjà traité')
             return True
         latest = replay.get('latest',{}) if replay else optional('data/latest.json')
         event['latest_fresh'] = fresh(latest,'collected_end',t,C['fresh'])
+        if not replay:
+            event['book_observations'] = observations
         event['positions'] = s[OPEN]
         if not dry and not replay:
             files.update(reports(s,event,event['btc']))
