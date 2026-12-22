@@ -1,36 +1,14 @@
 {
-  "version": "V65",
-  "precedente": "V64",
-  "date": "2026-12-22T07:29:50.724847+00:00",
-  "decision_id": "D-20261222-072950-V65",
-  "evenement": "abstention",
+  "version": "V66",
+  "precedente": "V65",
+  "date": "2026-12-22T07:48:04.441676+00:00",
+  "decision_id": "D-20261222-074803-V66",
+  "evenement": "entree",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 298.906636229755,
-  "cash_eur": 260.342455751955,
+  "capital_actuel_eur": 298.52378047796327,
+  "cash_eur": 207.61542464676327,
   "autres_devises": {},
   "positions_ouvertes": [
-    {
-      "symbol": "SAPIEN",
-      "platform": "kraken_public",
-      "key": "SAPIENEUR",
-      "q": 199.0147,
-      "bid": 0.03691,
-      "date": "2026-12-21T15:30:39.309525+00:00",
-      "score": 5,
-      "type": "standard",
-      "id": "D-20261221-153038-V53-3",
-      "entry": 0.03835917,
-      "stop": 0.03687021,
-      "target": 0.04133709,
-      "distance": 0.00148896,
-      "risk": 0.3749999868729763,
-      "flow": -7.664574864638196,
-      "costs": {
-        "realiste": 0.03932663413819524,
-        "optimiste": 0.012605591097999453
-      },
-      "observed": "2026-12-22T07:29:50.607986+00:00"
-    },
     {
       "symbol": "EURCV",
       "platform": "kraken_public",
@@ -51,7 +29,28 @@
         "realiste": 0.1407147255551335,
         "optimiste": 0.03137752661939756
       },
-      "observed": "2026-12-22T07:29:50.724847+00:00"
+      "observed": "2026-12-22T07:48:04.282545+00:00"
+    },
+    {
+      "symbol": "CC",
+      "platform": "kraken_public",
+      "key": "CCEUR",
+      "q": 776.09944,
+      "bid": 0.07691,
+      "date": "2026-12-22T07:48:04.441676+00:00",
+      "score": 7,
+      "type": "standard",
+      "id": "D-20261222-074803-V66-7",
+      "entry": 0.07703222184185572,
+      "stop": 0.07587673851422788,
+      "target": 0.07934318849711139,
+      "distance": 0.0011554833276278358,
+      "risk": 1.4999101800322554,
+      "flow": -60.02380289035367,
+      "costs": {
+        "realiste": 0.31459247395367174,
+        "optimiste": 0.07913109890239786
+      }
     }
   ],
   "positions_fermees": [
@@ -113,6 +112,36 @@
       "results": {
         "realiste": -0.36119813078125595,
         "optimiste": -0.31163313607499904
+      }
+    },
+    {
+      "symbol": "SAPIEN",
+      "platform": "kraken_public",
+      "key": "SAPIENEUR",
+      "q": 199.0147,
+      "bid": 0.03684,
+      "date": "2026-12-21T15:30:39.309525+00:00",
+      "score": 5,
+      "type": "standard",
+      "id": "D-20261221-153038-V53-3",
+      "entry": 0.03835917,
+      "stop": 0.03687021,
+      "target": 0.04133709,
+      "distance": 0.00148896,
+      "risk": 0.3749999868729763,
+      "flow": -7.664574864638196,
+      "costs": {
+        "realiste": 0.03932663413819524,
+        "optimiste": 0.012605591097999453
+      },
+      "observed": "2026-12-22T07:48:04.104601+00:00",
+      "exit": "2026-12-22T07:48:04.104601+00:00",
+      "sell": "D-20261222-074803-V66-6",
+      "reason": "stop",
+      "net": -0.36780307947627566,
+      "results": {
+        "realiste": -0.36780307947627566,
+        "optimiste": -0.3134839751460002
       }
     }
   ],
@@ -206,30 +235,60 @@
         "realiste": 0.1407147255551335,
         "optimiste": 0.03137752661939756
       }
+    },
+    {
+      "id": "D-20261222-074803-V66-6",
+      "symbol": "SAPIEN",
+      "date": "2026-12-22T07:48:04.104601+00:00",
+      "side": "sell",
+      "q": 199.0147,
+      "price": 0.03681173345245351,
+      "rate": 0.004,
+      "fee": 0.02930430435808,
+      "flow": 7.29677178516192,
+      "costs": {
+        "realiste": 0.038910056838080936,
+        "optimiste": 0.011311995548001219
+      }
+    },
+    {
+      "id": "D-20261222-074803-V66-7",
+      "symbol": "CC",
+      "date": "2026-12-22T07:48:04.441676+00:00",
+      "side": "buy",
+      "q": 776.09944,
+      "price": 0.07703222184185572,
+      "rate": 0.004,
+      "fee": 0.23913865693367997,
+      "flow": -60.02380289035367,
+      "costs": {
+        "realiste": 0.31459247395367174,
+        "optimiste": 0.07913109890239786
+      }
     }
   ],
-  "frais_cumules_eur": 0.2846752854831724,
-  "pnl_realise_eur": -0.6310519061516366,
-  "pnl_latent_eur": -0.4623118640933548,
-  "performance_pct": -0.36445459008166425,
-  "risque_engage_eur": 1.1249997519394763,
-  "perte_quotidienne_eur": 0.36119813078125595,
+  "frais_cumules_eur": 0.5531182467749324,
+  "pnl_realise_eur": -0.9988549856279123,
+  "pnl_latent_eur": -0.4773645364088166,
+  "performance_pct": -0.49207317401224193,
+  "risque_engage_eur": 2.2499099450987554,
+  "perte_quotidienne_eur": 0.7290012102575316,
   "decisions_en_attente": [],
   "compteur_abstentions": {
     "LIMITE_RISQUE": 11
   },
   "sources_valorisation": [
     {
-      "symbol": "SAPIEN",
-      "platform": "kraken_public",
-      "bid": 0.03691,
-      "date": "2026-12-22T07:29:50.607986+00:00"
-    },
-    {
       "symbol": "EURCV",
       "platform": "kraken_public",
       "bid": 0.99952,
-      "date": "2026-12-22T07:29:50.724847+00:00"
+      "date": "2026-12-22T07:48:04.282545+00:00"
+    },
+    {
+      "symbol": "CC",
+      "platform": "kraken_public",
+      "bid": 0.07691,
+      "date": "2026-12-22T07:48:04.441676+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -238,8 +297,8 @@
   "objectif_eur": 350,
   "echeance": "2027-01-05T15:49:00+01:00",
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-22T07:29:00+00:00",
-  "run_id": "51000658519",
-  "last_btc": 41957.6,
-  "last_market_date": "2026-12-22T07:29:35.192525+00:00"
+  "slot": "2026-12-22T07:48:00+00:00",
+  "run_id": "51003739387",
+  "last_btc": 42009.4,
+  "last_market_date": "2026-12-22T07:47:48.423449+00:00"
 }
