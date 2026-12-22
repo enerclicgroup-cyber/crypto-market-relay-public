@@ -1,11 +1,11 @@
 {
-  "version": "V64",
-  "precedente": "V63",
-  "date": "2026-12-22T06:31:31.773161+00:00",
-  "decision_id": "D-20261222-063131-V64",
+  "version": "V65",
+  "precedente": "V64",
+  "date": "2026-12-22T07:29:50.724847+00:00",
+  "decision_id": "D-20261222-072950-V65",
   "evenement": "abstention",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 298.96236034575503,
+  "capital_actuel_eur": 298.906636229755,
   "cash_eur": 260.342455751955,
   "autres_devises": {},
   "positions_ouvertes": [
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "SAPIENEUR",
       "q": 199.0147,
-      "bid": 0.03719,
+      "bid": 0.03691,
       "date": "2026-12-21T15:30:39.309525+00:00",
       "score": 5,
       "type": "standard",
@@ -29,7 +29,7 @@
         "realiste": 0.03932663413819524,
         "optimiste": 0.012605591097999453
       },
-      "observed": "2026-12-22T06:31:31.575591+00:00"
+      "observed": "2026-12-22T07:29:50.607986+00:00"
     },
     {
       "symbol": "EURCV",
@@ -51,7 +51,7 @@
         "realiste": 0.1407147255551335,
         "optimiste": 0.03137752661939756
       },
-      "observed": "2026-12-22T06:31:31.773161+00:00"
+      "observed": "2026-12-22T07:29:50.724847+00:00"
     }
   ],
   "positions_fermees": [
@@ -210,26 +210,26 @@
   ],
   "frais_cumules_eur": 0.2846752854831724,
   "pnl_realise_eur": -0.6310519061516366,
-  "pnl_latent_eur": -0.4065877480933331,
-  "performance_pct": -0.34587988474832354,
+  "pnl_latent_eur": -0.4623118640933548,
+  "performance_pct": -0.36445459008166425,
   "risque_engage_eur": 1.1249997519394763,
   "perte_quotidienne_eur": 0.36119813078125595,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 10
+    "LIMITE_RISQUE": 11
   },
   "sources_valorisation": [
     {
       "symbol": "SAPIEN",
       "platform": "kraken_public",
-      "bid": 0.03719,
-      "date": "2026-12-22T06:31:31.575591+00:00"
+      "bid": 0.03691,
+      "date": "2026-12-22T07:29:50.607986+00:00"
     },
     {
       "symbol": "EURCV",
       "platform": "kraken_public",
       "bid": 0.99952,
-      "date": "2026-12-22T06:31:31.773161+00:00"
+      "date": "2026-12-22T07:29:50.724847+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -238,8 +238,8 @@
   "objectif_eur": 350,
   "echeance": "2027-01-05T15:49:00+01:00",
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-22T06:31:00+00:00",
-  "run_id": "50991029014",
-  "last_btc": 42759.1,
-  "last_market_date": "2026-12-22T04:32:30.810218+00:00"
+  "slot": "2026-12-22T07:29:00+00:00",
+  "run_id": "51000658519",
+  "last_btc": 41957.6,
+  "last_market_date": "2026-12-22T07:29:35.192525+00:00"
 }
