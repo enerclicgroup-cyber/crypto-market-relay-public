@@ -1,11 +1,11 @@
 {
-  "version": "V68",
-  "precedente": "V67",
-  "date": "2026-12-22T09:37:44.896740+00:00",
-  "decision_id": "D-20261222-093744-V68",
-  "evenement": "entree",
+  "version": "V69",
+  "precedente": "V68",
+  "date": "2026-12-22T10:30:40.363482+00:00",
+  "decision_id": "D-20261222-103040-V69",
+  "evenement": "abstention",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 300.18521322329127,
+  "capital_actuel_eur": 299.67399560729126,
   "cash_eur": 210.61963043609126,
   "autres_devises": {},
   "positions_ouvertes": [
@@ -29,14 +29,14 @@
         "realiste": 0.1407147255551335,
         "optimiste": 0.03137752661939756
       },
-      "observed": "2026-12-22T09:37:44.518011+00:00"
+      "observed": "2026-12-22T10:30:40.235848+00:00"
     },
     {
       "symbol": "CC",
       "platform": "kraken_public",
       "key": "CCEUR",
       "q": 730.31088,
-      "bid": 0.07989,
+      "bid": 0.07919,
       "date": "2026-12-22T09:37:44.896740+00:00",
       "score": 7,
       "type": "standard",
@@ -50,7 +50,8 @@
       "costs": {
         "realiste": 0.3266384845689515,
         "optimiste": 0.09127425378239233
-      }
+      },
+      "observed": "2026-12-22T10:30:40.363482+00:00"
     }
   ],
   "positions_fermees": [
@@ -329,26 +330,26 @@
   ],
   "frais_cumules_eur": 1.0348231539223396,
   "pnl_realise_eur": 0.6855865907153627,
-  "pnl_latent_eur": -0.5003733674240918,
-  "performance_pct": 0.06173774109710095,
+  "pnl_latent_eur": -1.0115909834241021,
+  "performance_pct": -0.10866813090291139,
   "risque_engage_eur": 2.2498732554219414,
   "perte_quotidienne_eur": 0.7290012102575316,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 12
+    "LIMITE_RISQUE": 13
   },
   "sources_valorisation": [
     {
       "symbol": "EURCV",
       "platform": "kraken_public",
       "bid": 0.9996,
-      "date": "2026-12-22T09:37:44.518011+00:00"
+      "date": "2026-12-22T10:30:40.235848+00:00"
     },
     {
       "symbol": "CC",
       "platform": "kraken_public",
-      "bid": 0.07989,
-      "date": "2026-12-22T09:37:44.896740+00:00"
+      "bid": 0.07919,
+      "date": "2026-12-22T10:30:40.363482+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -357,8 +358,8 @@
   "objectif_eur": 350,
   "echeance": "2027-01-05T15:49:00+01:00",
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-22T09:37:00+00:00",
-  "run_id": "51024157943",
-  "last_btc": 42009.4,
-  "last_market_date": "2026-12-22T07:47:48.423449+00:00"
+  "slot": "2026-12-22T10:30:00+00:00",
+  "run_id": "51034595963",
+  "last_btc": 42435.9,
+  "last_market_date": "2026-12-22T10:30:25.113050+00:00"
 }
