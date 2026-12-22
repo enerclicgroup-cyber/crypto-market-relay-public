@@ -1,15 +1,15 @@
 # Simulation EUR
 
 {
-  "date": "2026-12-22T16:04:15.857011+00:00",
+  "date": "2026-12-22T16:33:27.749464+00:00",
   "event": "abstention",
   "capital": 298.46145735670916,
   "cash": 267.24041077270914,
   "open": 1,
-  "heures_investies": 25.57302574388889,
+  "heures_investies": 26.05966253638889,
   "frais": 1.2622158460372708,
   "abstentions": {
-    "LIMITE_RISQUE": 17
+    "LIMITE_RISQUE": 18
   },
   "BTC": 290.4795929512852,
   "ecart": 7.9818644054239485
