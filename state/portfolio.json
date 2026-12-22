@@ -1,8 +1,8 @@
 {
-  "version": "V74",
-  "precedente": "V73",
-  "date": "2026-12-22T16:33:27.749464+00:00",
-  "decision_id": "D-20261222-163327-V74",
+  "version": "V75",
+  "precedente": "V74",
+  "date": "2026-12-22T17:38:57.687719+00:00",
+  "decision_id": "D-20261222-173857-V75",
   "evenement": "abstention",
   "capital_initial_eur": 300,
   "capital_actuel_eur": 298.46145735670916,
@@ -29,7 +29,7 @@
         "realiste": 0.1407147255551335,
         "optimiste": 0.03137752661939756
       },
-      "observed": "2026-12-22T16:33:27.749464+00:00"
+      "observed": "2026-12-22T17:38:57.687719+00:00"
     }
   ],
   "positions_fermees": [
@@ -359,14 +359,14 @@
   "perte_quotidienne_eur": 2.8122595510086112,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 18
+    "LIMITE_RISQUE": 19
   },
   "sources_valorisation": [
     {
       "symbol": "EURCV",
       "platform": "kraken_public",
       "bid": 0.9996,
-      "date": "2026-12-22T16:33:27.749464+00:00"
+      "date": "2026-12-22T17:38:57.687719+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -375,8 +375,8 @@
   "objectif_eur": 350,
   "echeance": "2027-01-05T15:49:00+01:00",
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-22T16:33:00+00:00",
-  "run_id": "51110865272",
+  "slot": "2026-12-22T17:38:00+00:00",
+  "run_id": "51125504299",
   "last_btc": 42551.0,
   "last_market_date": "2026-12-22T16:03:59.336005+00:00"
 }
