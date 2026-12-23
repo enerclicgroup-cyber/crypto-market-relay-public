@@ -1,11 +1,11 @@
 {
-  "version": "V81",
-  "precedente": "V80",
-  "date": "2026-12-23T02:44:56.176948+00:00",
-  "decision_id": "D-20261223-024452-V81",
+  "version": "V82",
+  "precedente": "V81",
+  "date": "2026-12-23T03:10:53.996968+00:00",
+  "decision_id": "D-20261223-031053-V82",
   "evenement": "abstention",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 297.5771014425667,
+  "capital_actuel_eur": 297.8713313366667,
   "cash_eur": 217.1878539066667,
   "autres_devises": {},
   "positions_ouvertes": [
@@ -29,14 +29,14 @@
         "realiste": 0.1407147255551335,
         "optimiste": 0.03137752661939756
       },
-      "observed": "2026-12-23T02:44:52.377784+00:00"
+      "observed": "2026-12-23T03:10:53.881874+00:00"
     },
     {
       "symbol": "HYPE",
       "platform": "kraken_public",
       "key": "HYPEEUR",
       "q": 0.79521593,
-      "bid": 61.83,
+      "bid": 62.2,
       "date": "2026-12-23T01:36:02.014699+00:00",
       "score": 7,
       "type": "standard",
@@ -51,7 +51,7 @@
         "realiste": 0.2322788515424493,
         "optimiste": 0.05778038947379841
       },
-      "observed": "2026-12-23T02:44:56.176948+00:00"
+      "observed": "2026-12-23T03:10:53.996968+00:00"
     }
   ],
   "positions_fermees": [
@@ -390,27 +390,27 @@
   ],
   "frais_cumules_eur": 1.4616284231928183,
   "pnl_realise_eur": -1.397671750035717,
-  "pnl_latent_eur": -1.0252268073975968,
-  "performance_pct": -0.8076328524777687,
+  "pnl_latent_eur": -0.7309969132975978,
+  "performance_pct": -0.7095562211111073,
   "risque_engage_eur": 2.2499997640492486,
   "perte_quotidienne_eur": 0,
   "decisions_en_attente": [],
   "compteur_abstentions": {
     "LIMITE_RISQUE": 22,
-    "SCORE_INSUFFISANT": 2
+    "SCORE_INSUFFISANT": 3
   },
   "sources_valorisation": [
     {
       "symbol": "EURCV",
       "platform": "kraken_public",
       "bid": 0.9996,
-      "date": "2026-12-23T02:44:52.377784+00:00"
+      "date": "2026-12-23T03:10:53.881874+00:00"
     },
     {
       "symbol": "HYPE",
       "platform": "kraken_public",
-      "bid": 61.83,
-      "date": "2026-12-23T02:44:56.176948+00:00"
+      "bid": 62.2,
+      "date": "2026-12-23T03:10:53.996968+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -419,8 +419,8 @@
   "objectif_eur": 350,
   "echeance": "2027-01-05T15:49:00+01:00",
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-23T02:44:00+00:00",
-  "run_id": "51230940406",
+  "slot": "2026-12-23T03:10:00+00:00",
+  "run_id": "51235098258",
   "last_btc": 43937.66,
   "last_market_date": "2026-12-23T02:44:20.808678+00:00"
 }
