@@ -1,42 +1,20 @@
 {
-  "version": "V96",
-  "precedente": "V95",
-  "date": "2026-12-23T23:24:12.058519+00:00",
-  "decision_id": "D-20261223-232411-V96",
-  "evenement": "abstention",
+  "version": "V97",
+  "precedente": "V96",
+  "date": "2026-12-24T02:37:14.817701+00:00",
+  "decision_id": "D-20261224-023714-V97",
+  "evenement": "entree",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 299.2072940990667,
-  "cash_eur": 217.1878539066667,
+  "capital_actuel_eur": 298.70532852296685,
+  "cash_eur": 194.24790531496689,
   "autres_devises": {},
   "positions_ouvertes": [
-    {
-      "symbol": "EURCV",
-      "platform": "kraken_public",
-      "key": "EURCVEUR",
-      "q": 31.23354,
-      "bid": 0.9996,
-      "date": "2026-12-22T00:57:40.151893+00:00",
-      "score": 7,
-      "type": "standard",
-      "id": "D-20261222-005739-V61-5",
-      "entry": 1.000109805,
-      "stop": 0.985108157925,
-      "target": 1.0301130991499998,
-      "distance": 0.015001647074999997,
-      "risk": 0.7499997650664999,
-      "flow": -31.361917477255137,
-      "costs": {
-        "realiste": 0.1407147255551335,
-        "optimiste": 0.03137752661939756
-      },
-      "observed": "2026-12-23T23:24:11.879423+00:00"
-    },
     {
       "symbol": "HYPE",
       "platform": "kraken_public",
       "key": "HYPEEUR",
       "q": 0.79521593,
-      "bid": 63.88,
+      "bid": 63.8,
       "date": "2026-12-23T01:36:02.014699+00:00",
       "score": 7,
       "type": "standard",
@@ -51,7 +29,28 @@
         "realiste": 0.2322788515424493,
         "optimiste": 0.05778038947379841
       },
-      "observed": "2026-12-23T23:24:12.058519+00:00"
+      "observed": "2026-12-24T02:37:14.610561+00:00"
+    },
+    {
+      "symbol": "TAO",
+      "platform": "kraken_public",
+      "key": "TAOEUR",
+      "q": 0.33774,
+      "bid": 159.0651,
+      "date": "2026-12-24T02:37:14.817701+00:00",
+      "score": 8,
+      "type": "standard",
+      "id": "D-20261224-023714-V97-13",
+      "entry": 159.3026115,
+      "stop": 156.45329259000002,
+      "target": 165.00124932,
+      "distance": 2.8493189100000005,
+      "risk": 1.499963520305146,
+      "flow": -54.01807546404204,
+      "costs": {
+        "realiste": 0.2687640170420464,
+        "optimiste": 0.08044054902000684
+      }
     }
   ],
   "positions_fermees": [
@@ -203,6 +202,36 @@
       "results": {
         "realiste": -2.0832583407510796,
         "optimiste": -1.6489397235167884
+      }
+    },
+    {
+      "symbol": "EURCV",
+      "platform": "kraken_public",
+      "key": "EURCVEUR",
+      "q": 31.23354,
+      "bid": 0.99952,
+      "date": "2026-12-22T00:57:40.151893+00:00",
+      "score": 7,
+      "type": "standard",
+      "id": "D-20261222-005739-V61-5",
+      "entry": 1.000109805,
+      "stop": 0.985108157925,
+      "target": 1.0301130991499998,
+      "distance": 0.015001647074999997,
+      "risk": 0.7499997650664999,
+      "flow": -31.361917477255137,
+      "costs": {
+        "realiste": 0.1407147255551335,
+        "optimiste": 0.03137752661939756
+      },
+      "observed": "2026-12-24T02:37:14.400534+00:00",
+      "exit": "2026-12-24T02:37:14.400534+00:00",
+      "sell": "D-20261224-023714-V97-12",
+      "reason": "temps",
+      "net": -0.28379060491293373,
+      "results": {
+        "realiste": -0.28379060491293373,
+        "optimiste": -0.06525092542020061
       }
     }
   ],
@@ -386,14 +415,44 @@
         "realiste": 0.2322788515424493,
         "optimiste": 0.05778038947379841
       }
+    },
+    {
+      "id": "D-20261224-023714-V97-12",
+      "symbol": "EURCV",
+      "date": "2026-12-24T02:37:14.400534+00:00",
+      "side": "sell",
+      "q": 31.23354,
+      "price": 0.99902024,
+      "rate": 0.004,
+      "fee": 0.12481175450739841,
+      "flow": 31.078126872342203,
+      "costs": {
+        "realiste": 0.14291971165779968,
+        "optimiste": 0.033717231100802506
+      }
+    },
+    {
+      "id": "D-20261224-023714-V97-13",
+      "symbol": "TAO",
+      "date": "2026-12-24T02:37:14.817701+00:00",
+      "side": "buy",
+      "q": 0.33774,
+      "price": 159.3026115,
+      "rate": 0.004,
+      "fee": 0.21521145603204003,
+      "flow": -54.01807546404204,
+      "costs": {
+        "realiste": 0.2687640170420464,
+        "optimiste": 0.08044054902000684
+      }
     }
   ],
-  "frais_cumules_eur": 1.4616284231928183,
-  "pnl_realise_eur": -1.397671750035717,
-  "pnl_latent_eur": 0.6049658491024177,
-  "performance_pct": -0.26423530031109976,
-  "risque_engage_eur": 2.2499997640492486,
-  "perte_quotidienne_eur": 0,
+  "frais_cumules_eur": 1.8016516337322566,
+  "pnl_realise_eur": -1.6814623549486507,
+  "pnl_latent_eur": 0.3867908779155025,
+  "performance_pct": -0.4315571590110534,
+  "risque_engage_eur": 2.9999635192878946,
+  "perte_quotidienne_eur": 0.28379060491293373,
   "decisions_en_attente": [],
   "compteur_abstentions": {
     "LIMITE_RISQUE": 36,
@@ -401,16 +460,16 @@
   },
   "sources_valorisation": [
     {
-      "symbol": "EURCV",
-      "platform": "kraken_public",
-      "bid": 0.9996,
-      "date": "2026-12-23T23:24:11.879423+00:00"
-    },
-    {
       "symbol": "HYPE",
       "platform": "kraken_public",
-      "bid": 63.88,
-      "date": "2026-12-23T23:24:12.058519+00:00"
+      "bid": 63.8,
+      "date": "2026-12-24T02:37:14.610561+00:00"
+    },
+    {
+      "symbol": "TAO",
+      "platform": "kraken_public",
+      "bid": 159.0651,
+      "date": "2026-12-24T02:37:14.817701+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -419,8 +478,8 @@
   "objectif_eur": 350,
   "echeance": "2027-01-05T15:49:00+01:00",
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-23T23:24:00+00:00",
-  "run_id": "51462931154",
-  "last_btc": 44108.7,
-  "last_market_date": "2026-12-23T23:23:54.128239+00:00"
+  "slot": "2026-12-24T02:37:00+00:00",
+  "run_id": "51493034783",
+  "last_btc": 44105.0,
+  "last_market_date": "2026-12-24T01:38:02.356043+00:00"
 }
