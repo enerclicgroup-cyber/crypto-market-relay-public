@@ -1,11 +1,11 @@
 {
-  "version": "V107",
-  "precedente": "V106",
-  "date": "2026-12-24T17:36:32.392815+00:00",
-  "decision_id": "D-20261224-173632-V107",
+  "version": "V108",
+  "precedente": "V107",
+  "date": "2026-12-24T18:29:36.303460+00:00",
+  "decision_id": "D-20261224-182935-V108",
   "evenement": "abstention",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 299.5486104180669,
+  "capital_actuel_eur": 298.17927906056684,
   "cash_eur": 194.24790531496689,
   "autres_devises": {},
   "positions_ouvertes": [
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "HYPEEUR",
       "q": 0.79521593,
-      "bid": 64.87,
+      "bid": 63.92,
       "date": "2026-12-23T01:36:02.014699+00:00",
       "score": 7,
       "type": "standard",
@@ -29,14 +29,14 @@
         "realiste": 0.2322788515424493,
         "optimiste": 0.05778038947379841
       },
-      "observed": "2026-12-24T17:36:32.265557+00:00"
+      "observed": "2026-12-24T18:29:36.122817+00:00"
     },
     {
       "symbol": "TAO",
       "platform": "kraken_public",
       "key": "TAOEUR",
       "q": 0.33774,
-      "bid": 159.0426,
+      "bid": 157.225,
       "date": "2026-12-24T02:37:14.817701+00:00",
       "score": 8,
       "type": "standard",
@@ -51,7 +51,7 @@
         "realiste": 0.2687640170420464,
         "optimiste": 0.08044054902000684
       },
-      "observed": "2026-12-24T17:36:32.392815+00:00"
+      "observed": "2026-12-24T18:29:36.303460+00:00"
     }
   ],
   "positions_fermees": [
@@ -450,27 +450,27 @@
   ],
   "frais_cumules_eur": 1.8016516337322566,
   "pnl_realise_eur": -1.6814623549486507,
-  "pnl_latent_eur": 1.2300727730155652,
-  "performance_pct": -0.15046319397769015,
+  "pnl_latent_eur": -0.13925858448450779,
+  "performance_pct": -0.6069069798110505,
   "risque_engage_eur": 2.9999635192878946,
   "perte_quotidienne_eur": 0.28379060491293373,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 46,
+    "LIMITE_RISQUE": 47,
     "SCORE_INSUFFISANT": 3
   },
   "sources_valorisation": [
     {
       "symbol": "HYPE",
       "platform": "kraken_public",
-      "bid": 64.87,
-      "date": "2026-12-24T17:36:32.265557+00:00"
+      "bid": 63.92,
+      "date": "2026-12-24T18:29:36.122817+00:00"
     },
     {
       "symbol": "TAO",
       "platform": "kraken_public",
-      "bid": 159.0426,
-      "date": "2026-12-24T17:36:32.392815+00:00"
+      "bid": 157.225,
+      "date": "2026-12-24T18:29:36.303460+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -479,8 +479,8 @@
   "objectif_eur": 350,
   "echeance": "2027-01-05T15:49:00+01:00",
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-24T17:36:00+00:00",
-  "run_id": "51635815971",
+  "slot": "2026-12-24T18:29:00+00:00",
+  "run_id": "51644059954",
   "last_btc": 46488.9,
   "last_market_date": "2026-12-24T16:46:15.326717+00:00"
 }
