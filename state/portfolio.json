@@ -1,42 +1,20 @@
 {
-  "version": "V111",
-  "precedente": "V110",
-  "date": "2026-12-24T21:40:39.190005+00:00",
-  "decision_id": "D-20261224-214038-V111",
-  "evenement": "abstention",
+  "version": "V112",
+  "precedente": "V111",
+  "date": "2026-12-24T23:42:06.474386+00:00",
+  "decision_id": "D-20261224-234205-V112",
+  "evenement": "entree",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 297.28860641277834,
-  "cash_eur": 187.65333228413485,
+  "capital_actuel_eur": 298.8981348291493,
+  "cash_eur": 208.42522982956208,
   "autres_devises": {},
   "positions_ouvertes": [
-    {
-      "symbol": "HYPE",
-      "platform": "kraken_public",
-      "key": "HYPEEUR",
-      "q": 0.79521593,
-      "bid": 64.68,
-      "date": "2026-12-23T01:36:02.014699+00:00",
-      "score": 7,
-      "type": "standard",
-      "id": "D-20261223-013601-V79-11",
-      "entry": 62.69133,
-      "stop": 62.69133,
-      "target": 65.29541352,
-      "distance": 1.30204176,
-      "risk": 1.4999999989827488,
-      "flow": -50.05255686604245,
-      "costs": {
-        "realiste": 0.2322788515424493,
-        "optimiste": 0.05778038947379841
-      },
-      "observed": "2026-12-24T21:40:38.990881+00:00"
-    },
     {
       "symbol": "XRP",
       "platform": "kraken_public",
       "key": "XXRPZEUR",
       "q": 78.27410097,
-      "bid": 0.74355,
+      "bid": 0.75776,
       "date": "2026-12-24T19:07:25.127113+00:00",
       "score": 7,
       "type": "standard",
@@ -51,7 +29,28 @@
         "realiste": 0.2725928996248478,
         "optimiste": 0.06752628416580744
       },
-      "observed": "2026-12-24T21:40:39.190005+00:00"
+      "observed": "2026-12-24T23:42:06.334960+00:00"
+    },
+    {
+      "symbol": "ZEC",
+      "platform": "kraken_public",
+      "key": "XZECZEUR",
+      "q": 0.04111464,
+      "bid": 757.879,
+      "date": "2026-12-24T23:42:06.474386+00:00",
+      "score": 9,
+      "type": "standard",
+      "id": "D-20261224-234205-V112-17",
+      "entry": 759.297459,
+      "stop": 730.688726745,
+      "target": 816.51492351,
+      "distance": 28.608732254999996,
+      "risk": 1.4999999655282736,
+      "flow": -31.34311464641856,
+      "costs": {
+        "realiste": 0.16183334237855868,
+        "optimiste": 0.05256169583951974
+      }
     }
   ],
   "positions_fermees": [
@@ -263,6 +262,36 @@
       "results": {
         "realiste": -1.824294562601466,
         "optimiste": -1.4525723213039998
+      }
+    },
+    {
+      "symbol": "HYPE",
+      "platform": "kraken_public",
+      "key": "HYPEEUR",
+      "q": 0.79521593,
+      "bid": 65.84,
+      "date": "2026-12-23T01:36:02.014699+00:00",
+      "score": 7,
+      "type": "standard",
+      "id": "D-20261223-013601-V79-11",
+      "entry": 62.69133,
+      "stop": 62.69133,
+      "target": 65.29541352,
+      "distance": 1.30204176,
+      "risk": 1.4999999989827488,
+      "flow": -50.05255686604245,
+      "costs": {
+        "realiste": 0.2322788515424493,
+        "optimiste": 0.05778038947379841
+      },
+      "observed": "2026-12-24T23:42:06.183089+00:00",
+      "exit": "2026-12-24T23:42:06.183089+00:00",
+      "sell": "D-20261224-234205-V112-16",
+      "reason": "objectif",
+      "net": 2.0624553258033416,
+      "results": {
+        "realiste": 2.0624553258033416,
+        "optimiste": 2.426601410395005
       }
     }
   ],
@@ -506,14 +535,44 @@
         "realiste": 0.2725928996248478,
         "optimiste": 0.06752628416580744
       }
+    },
+    {
+      "id": "D-20261224-234205-V112-16",
+      "symbol": "HYPE",
+      "date": "2026-12-24T23:42:06.183089+00:00",
+      "side": "sell",
+      "q": 0.79521593,
+      "price": 65.7988697856745,
+      "rate": 0.004,
+      "fee": 0.2092972377182562,
+      "flow": 52.11501219184579,
+      "costs": {
+        "realiste": 0.261885037604217,
+        "optimiste": 0.07223741508120453
+      }
+    },
+    {
+      "id": "D-20261224-234205-V112-17",
+      "symbol": "ZEC",
+      "date": "2026-12-24T23:42:06.474386+00:00",
+      "side": "buy",
+      "q": 0.04111464,
+      "price": 759.297459,
+      "rate": 0.004,
+      "fee": 0.12487296671879905,
+      "flow": -31.34311464641856,
+      "costs": {
+        "realiste": 0.16183334237855868,
+        "optimiste": 0.05256169583951974
+      }
     }
   ],
-  "frais_cumules_eur": 2.2454817611806552,
-  "pnl_realise_eur": -3.5057569175501166,
-  "pnl_latent_eur": 0.7943633303284523,
-  "performance_pct": -0.9037978624072185,
-  "risque_engage_eur": 2.9999999475469243,
-  "perte_quotidienne_eur": 2.1080851675143997,
+  "frais_cumules_eur": 2.5796519656177104,
+  "pnl_realise_eur": -1.443301591746775,
+  "pnl_latent_eur": 0.3414364208960601,
+  "performance_pct": -0.3672883902835711,
+  "risque_engage_eur": 2.9999999140924487,
+  "perte_quotidienne_eur": 0,
   "decisions_en_attente": [],
   "compteur_abstentions": {
     "LIMITE_RISQUE": 49,
@@ -521,16 +580,16 @@
   },
   "sources_valorisation": [
     {
-      "symbol": "HYPE",
-      "platform": "kraken_public",
-      "bid": 64.68,
-      "date": "2026-12-24T21:40:38.990881+00:00"
-    },
-    {
       "symbol": "XRP",
       "platform": "kraken_public",
-      "bid": 0.74355,
-      "date": "2026-12-24T21:40:39.190005+00:00"
+      "bid": 0.75776,
+      "date": "2026-12-24T23:42:06.334960+00:00"
+    },
+    {
+      "symbol": "ZEC",
+      "platform": "kraken_public",
+      "bid": 757.879,
+      "date": "2026-12-24T23:42:06.474386+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -539,8 +598,8 @@
   "objectif_eur": 350,
   "echeance": "2027-01-05T15:49:00+01:00",
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-24T21:40:00+00:00",
-  "run_id": "51671799138",
-  "last_btc": 45249.2,
-  "last_market_date": "2026-12-24T21:40:21.947670+00:00"
+  "slot": "2026-12-24T23:42:00+00:00",
+  "run_id": "51688126096",
+  "last_btc": 46066.9,
+  "last_market_date": "2026-12-24T23:41:46.344955+00:00"
 }
