@@ -1,11 +1,11 @@
 {
-  "version": "V109",
-  "precedente": "V108",
-  "date": "2026-12-24T19:07:25.127113+00:00",
-  "decision_id": "D-20261224-190724-V109",
-  "evenement": "entree",
+  "version": "V110",
+  "precedente": "V109",
+  "date": "2026-12-24T20:39:47.020367+00:00",
+  "decision_id": "D-20261224-203946-V110",
+  "evenement": "abstention",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 296.9266767663711,
+  "capital_actuel_eur": 296.87621687200533,
   "cash_eur": 187.65333228413485,
   "autres_devises": {},
   "positions_ouvertes": [
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "HYPEEUR",
       "q": 0.79521593,
-      "bid": 63.84,
+      "bid": 64.25,
       "date": "2026-12-23T01:36:02.014699+00:00",
       "score": 7,
       "type": "standard",
@@ -29,14 +29,14 @@
         "realiste": 0.2322788515424493,
         "optimiste": 0.05778038947379841
       },
-      "observed": "2026-12-24T19:07:24.734587+00:00"
+      "observed": "2026-12-24T20:39:46.910146+00:00"
     },
     {
       "symbol": "XRP",
       "platform": "kraken_public",
       "key": "XXRPZEUR",
       "q": 78.27410097,
-      "bid": 0.74746,
+      "bid": 0.74265,
       "date": "2026-12-24T19:07:25.127113+00:00",
       "score": 7,
       "type": "standard",
@@ -50,7 +50,8 @@
       "costs": {
         "realiste": 0.2725928996248478,
         "optimiste": 0.06752628416580744
-      }
+      },
+      "observed": "2026-12-24T20:39:47.020367+00:00"
     }
   ],
   "positions_fermees": [
@@ -509,27 +510,27 @@
   ],
   "frais_cumules_eur": 2.2454817611806552,
   "pnl_realise_eur": -3.5057569175501166,
-  "pnl_latent_eur": 0.4324336839212046,
-  "performance_pct": -1.0244410778763036,
+  "pnl_latent_eur": 0.38197378955544625,
+  "performance_pct": -1.0412610426648872,
   "risque_engage_eur": 2.9999999475469243,
   "perte_quotidienne_eur": 2.1080851675143997,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 47,
+    "LIMITE_RISQUE": 48,
     "SCORE_INSUFFISANT": 3
   },
   "sources_valorisation": [
     {
       "symbol": "HYPE",
       "platform": "kraken_public",
-      "bid": 63.84,
-      "date": "2026-12-24T19:07:24.734587+00:00"
+      "bid": 64.25,
+      "date": "2026-12-24T20:39:46.910146+00:00"
     },
     {
       "symbol": "XRP",
       "platform": "kraken_public",
-      "bid": 0.74746,
-      "date": "2026-12-24T19:07:25.127113+00:00"
+      "bid": 0.74265,
+      "date": "2026-12-24T20:39:47.020367+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -538,8 +539,8 @@
   "objectif_eur": 350,
   "echeance": "2027-01-05T15:49:00+01:00",
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-24T19:07:00+00:00",
-  "run_id": "51649746147",
+  "slot": "2026-12-24T20:39:00+00:00",
+  "run_id": "51663228832",
   "last_btc": 45261.1,
   "last_market_date": "2026-12-24T19:06:52.239378+00:00"
 }
