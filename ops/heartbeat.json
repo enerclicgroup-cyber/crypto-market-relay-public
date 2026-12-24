@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "requested_at_utc": "2026-12-24T02:36:12Z",
-  "request_id": "hourly-2026-12-24T02:36:12Z",
-  "observed_version": "V96",
-  "observed_decision_id": "D-20261223-232411-V96",
+  "requested_at_utc": "2026-12-24T07:30:04Z",
+  "request_id": "hourly-2026-12-24T07:30:04Z",
+  "observed_version": "V98",
+  "observed_decision_id": "D-20261224-033732-V98",
   "reason": "hourly_watchdog_wakeup"
 }
