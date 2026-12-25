@@ -146,7 +146,7 @@ class Engine(unittest.TestCase):
         self.assertEqual(backtest.simulate(frames,e.REAL)['net'],0)
 
     def test_verdict(self):
-        for n,r,v in [(29,1,'non concluant'),(30,-1,'non viable'),(30,1,'viable')]:
+        for n,r,v in [(29,1,'non concluant'),(30,-1,'non viable sur cette fenêtre'),(30,1,'non concluant')]:
             self.assertEqual(backtest.verdict(dict(trades=n,R=r,net=1)),v)
 
     def test_ci(self):
