@@ -1,0 +1,2 @@
+# Optional dependency for offline research only. Never imported by the live engine.
+scikit-learn==1.8.0
