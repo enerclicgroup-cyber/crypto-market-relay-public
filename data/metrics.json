@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-25T00:45:15.924578+00:00",
+  "date": "2026-12-25T01:37:27.702840+00:00",
   "event": "abstention",
-  "capital": 298.6902346842619,
+  "capital": 298.8649609685914,
   "cash": 208.42522982956208,
   "open": 2,
-  "heures_investies": 82.25637784583334,
+  "heures_investies": 83.12631625194443,
   "frais": 2.5796519656177104,
   "abstentions": {
-    "LIMITE_RISQUE": 50,
+    "LIMITE_RISQUE": 51,
     "SCORE_INSUFFISANT": 3
   },
   "BTC": 314.4813132600306,
-  "ecart": -15.791078575768722,
+  "ecart": -15.616352291439227,
   "realiste": {
     "trades": 8,
     "win_pct": 25.0,
@@ -21,8 +21,8 @@
     "IC95": null,
     "profit_factor": 0.7219178431335692,
     "drawdown_pct": 1.1723360437960406,
-    "net": -1.3097653157381046,
-    "net_pct": -0.43658843857936613,
+    "net": -1.1350390314086098,
+    "net_pct": -0.37834634380287113,
     "prudence": "échantillon insuffisant, aucune conclusion"
   },
   "optimiste": {
@@ -34,8 +34,8 @@
     "IC95": null,
     "profit_factor": 1.142712533622016,
     "drawdown_pct": 1.037355154303743,
-    "net": 1.0177861260288523,
-    "net_pct": 0.33926204200962484,
+    "net": 1.192512410358347,
+    "net_pct": 0.39750413678611984,
     "prudence": "échantillon insuffisant, aucune conclusion"
   }
 }
