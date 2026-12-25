@@ -1,26 +1,26 @@
 # Simulation EUR
 
 {
-  "date": "2026-12-25T12:29:13.950065+00:00",
-  "event": "abstention",
-  "capital": 299.7970398602317,
-  "cash": 206.87985978575168,
+  "date": "2026-12-25T14:33:57.823485+00:00",
+  "event": "entree",
+  "capital": 297.5746436252198,
+  "cash": 211.35145444377977,
   "open": 2,
-  "heures_investies": 93.98916270333332,
-  "frais": 3.068128929411122,
+  "heures_investies": 96.0680164311111,
+  "frais": 3.5311604236736476,
   "abstentions": {
     "LIMITE_RISQUE": 59,
     "SCORE_INSUFFISANT": 3
   },
-  "BTC": 321.84177710624044,
-  "ecart": -22.044737246008765
+  "BTC": 317.2536044564188,
+  "ecart": -19.67896083119905
 }
 
 ## realiste
 
-trades 9 · win_pct 33.3333 · gain 1.7492 · loss -0.865 · R -0.2787 · profit_factor 1.0111 · drawdown_pct 1.1723 · net -0.203 · net_pct -0.0677 · IC95 n.d. échantillon insuffisant, aucune conclusion
+trades 10 · win_pct 30.0 · gain 1.7492 · loss -0.9885 · R -0.3662 · profit_factor 0.7583 · drawdown_pct 1.1723 · net -2.4254 · net_pct -0.8085 · IC95 [-1.0434804919304768, 0.3111680245962585] échantillon insuffisant, aucune conclusion
 
 ## optimiste
 
-trades 9 · win_pct 33.3333 · gain 2.1603 · loss -0.6656 · R -0.0341 · profit_factor 1.6229 · drawdown_pct 1.0374 · net 2.552 · net_pct 0.8507 · IC95 n.d. échantillon insuffisant, aucune conclusion
+trades 10 · win_pct 30.0 · gain 2.1603 · loss -0.7566 · R -0.1176 · profit_factor 1.2237 · drawdown_pct 1.0374 · net 0.8516 · net_pct 0.2839 · IC95 [-0.8056025130152296, 0.570451487076985] échantillon insuffisant, aucune conclusion
 
