@@ -1,0 +1,52 @@
+name: research-ml
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'research.py'
+      - 'requirements-research.txt'
+      - '.github/workflows/research.yml'
+  schedule:
+    - cron: '17 3 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: relay-ml-research
+  cancel-in-progress: false
+jobs:
+  research:
+    if: github.event.repository.visibility == 'public' && github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check simulation deadline
+        id: window
+        run: |
+          if python3 -c 'from common import C, UTC, stamp; from datetime import datetime; exit(int(datetime.now(UTC)>=stamp(C["deadline"])))'; then
+            echo "active=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Échéance atteinte : aucune collecte ni recherche." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Install research only
+        if: steps.window.outputs.active == 'true'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/research-venv"
+          "$RUNNER_TEMP/research-venv/bin/python" -m pip install --disable-pip-version-check -r requirements-research.txt
+      - name: Test and run independent research
+        if: steps.window.outputs.active == 'true'
+        run: |
+          "$RUNNER_TEMP/research-venv/bin/python" -m unittest -q
+          "$RUNNER_TEMP/research-venv/bin/python" research.py --scheduled
+      - name: Display result (no commit or artifact storage)
+        if: always() && steps.window.outputs.active == 'true'
+        run: |
+          if test -f research-output/REPORT.md; then
+            cat research-output/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+            cat research-output/research.json
+          else
+            echo "Recherche interrompue avant rapport; consulter les erreurs du job." >> "$GITHUB_STEP_SUMMARY"
+          fi
