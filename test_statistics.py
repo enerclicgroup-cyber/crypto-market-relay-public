@@ -61,7 +61,7 @@ class StatisticsTests(unittest.TestCase):
 
     def test_report_splits_and_no_selection_on_test(self):
         frames = [(T+timedelta(hours=i),[],{'BTC':(1,1,1,1,0)}) for i in range(100)]
-        def simulated(subset,mode,threshold=0):
+        def simulated(subset,mode,threshold=0,committee_filter=False):
             q = dict(returns=len(subset),sharpe=None,t_stat_hac=None)
             return dict(trades=0,win_pct=None,gain=None,loss=None,R=None,
                         profit_factor=None,drawdown_pct=0,net=0,net_pct=0,
@@ -73,7 +73,10 @@ class StatisticsTests(unittest.TestCase):
         self.assertEqual(report['seuil_test'],C['validation'])
         self.assertTrue(report['test_diagnostic'])
         test_calls = [c for c in sim.call_args_list if c.args[0][0][0]==frames[80][0]]
-        self.assertEqual(len(test_calls),2)
+        self.assertEqual(len(test_calls),4)
+        self.assertEqual(sum(bool(c.kwargs.get('committee_filter')) for c in test_calls),1)
+        self.assertEqual(report['comparaison_comite']['test']['delta_net_eur'],0)
+        self.assertEqual(report['comparaison_comite']['mode'],'realiste')
         self.assertEqual({c.args[2] for c in test_calls},{C['validation']})
 
 if __name__=='__main__': unittest.main()

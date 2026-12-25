@@ -50,3 +50,45 @@ Le fichier `ops/heartbeat.json` est un signal de réveil sans donnée financièr
 
 ### Mesures statistiques (25/12/2026)
 Rendements nets horaires UTC : dernier mark au plus tard à la borne horaire, âgé de 15 minutes maximum; borne à :00 pour le backtest et à minute planifiée + 15 (actuellement :48) pour la simulation, afin d'aligner sur la collecte sans regarder les rendements; aucune interpolation ni rendement sur une lacune. Sharpe non annualisé, cash non rémunéré; t-stat classique et Newey-West HAC (dépendance horaire, approximation). DSR exploratoire Bailey–López de Prado (2014) sur les quatre seuils déclarés comparables, moments non normaux, sans correction de dépendance ni historique exhaustif des essais. DSR indéterminé lorsque données/variance insuffisantes. Au moins 30 observations horaires pour les mesures et 30 trades par période pour une candidature; sélection sur espérance nette positive, DSR ≥ 0,95 et t-HAC > 2. Ces critères ne prouvent pas la rentabilité future. Aucun changement de risque, solde, seuil live ou workflow. Sources : https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf ; https://doi.org/10.2469/faj.v58.n4.2453 .
+
+## Comité d'analyse v1 (25/12/2026)
+
+Le moteur publie un avis **en observation seulement** dans `data/committee.json`
+(dernier passage ayant produit un avis, identifié par `decision_id`) et dans le journal.
+Les six rôles sont des fonctions Python gratuites, sans appels IA ni APIs supplémentaires :
+
+- Scanner : ratio volume 1 h / 20 h, spread, volume EUR et fin de bougie.
+- Actualités : distingue bonus non sourcé, contexte absent/périmé/futur et déclaration
+  sourcée mais non vérifiée. Le contexte existant reste optionnel et son effet live
+  n'est pas modifié. Pas de collecte d'actualité supplémentaire.
+- Technique : EMA20/50, RSI, ATR, momentum 4 h.
+- Trader : scénario indicatif entrée/stop/objectif et ratio net au spread coté,
+  frais réalistes et glissement simulé; sans garantie ni validation de profondeur.
+- Risque : budget disponible avant entrée, risque engagé, positions existantes et
+  résultat du **véritable contrôle du moteur** (ou non testé).
+- Sceptique : hypothèse fixée avant test, objection si volume ≥ 1,5 et momentum
+  non positif ou prix ≤ EMA20; tendance et momentum tous deux négatifs; ou RSI ≥ 80
+  avec extension > 2 ATR au-dessus de l'EMA20. Indicateurs absents/invalides :
+  attendre. Un avis favorable n'est pas une autorisation d'achat.
+
+Chaque candidat classé est examiné; seuls les cinq premiers et l'éventuel candidat
+acheté sont détaillés. Les objections sont agrégées pour limiter la taille du journal.
+Le comité n'a aucun accès au portefeuille en écriture, n'envoie aucun ordre,
+ne demande pas de carnet supplémentaire et une erreur de diagnostic ne bloque pas
+la stratégie. Les seuils, frais, plafonds, portefeuille et calendrier restent inchangés.
+
+Le fichier de contexte peut facultativement contenir une provenance déclarée en plus
+des bonus existants, par exemple :
+`{"genere_a":"<ISO>","contexte":{"BTC":1},"evidence":{"BTC":[{"url":"https://example.org/annonce","published_at":"<ISO>","observed_at":"<ISO>","claim":"<fait rapporté>"}]}}`.
+Ne pas mettre de données personnelles ou secrets dans ce dépôt public.
+L'URL et les dates sont contrôlées syntaxiquement, pas vérifiées auprès du fournisseur.
+Ne jamais interpréter cette déclaration comme une actualité authentifiée.
+
+Le backtest ajoute `comparaison_comite` : une comparaison fixe du filtre sceptique
+seul contre la référence, avec les mêmes frais réalistes, seuil de référence, tailles
+et fenêtres chronologiques. Aucune actualité historique n'est inventée. Les rapports
+montrent net, R, drawdown, Sharpe, t-HAC et nombre de trades; les biais historiques
+restent ceux indiqués plus haut. La comparaison est distincte du DSR des quatre
+seuils, et son résultat ne sélectionne aucun nouveau réglage.
+Le filtre n'est pas activé dans le moteur : il faut une validation prospective
+indépendante avant d'envisager de modifier les entrées.
