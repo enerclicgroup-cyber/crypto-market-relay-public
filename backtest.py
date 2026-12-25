@@ -3,6 +3,8 @@ import argparse
 import time
 from datetime import datetime, timedelta
 import scan
+import committee
+from collections import Counter
 import engine as e
 from common import C,UTC,dump,publish,read
 from metrics import stats,summary,deflated_sharpe,MIN_TRADES
@@ -46,7 +48,8 @@ def prepare(pool,now):
                 btc = a['change_24h_pct']/100
                 bear = btc*100 < C['bear'] and a['close']<a['ema50']
             if not a['excluded_pump']:
-                signals.append(dict(p,score=a['score_code'],atr14=a['atr14'],bear=bear,platform='kraken_public'))
+                signals.append(dict({k:v for k,v in p.items() if k != 'rows'}, **a,
+                                    score=a['score_code'],bear=bear,platform='kraken_public'))
             o,h,l,c = map(float,rows[t][1:5])
             half = p['spread']/(2+p['spread'])
             bars[sym] = (o,h,l,c,half)
@@ -54,9 +57,10 @@ def prepare(pool,now):
     return frames
 
 
-def simulate(frames,mode,threshold=0):
+def simulate(frames,mode,threshold=0,committee_filter=False):
     s = {e.CASH:C['capital'],e.OPEN:[],e.CLOSED:[],'transactions':[],'frais_cumules_eur':0}
     curve = [C['capital']]
+    objections = Counter()
     for t,signals,bars in frames:
         s['decision_id'] = str(t)
         def quotes(p):
@@ -66,7 +70,14 @@ def simulate(frames,mode,threshold=0):
         for p in list(s[e.OPEN]):
             e.manage(s,p,t,quotes(p),mode)
         for a in signals:
-            if a['score']<threshold or e.enter(s,a,t,quotes,mode)=='entree':
+            if a['score']<threshold:
+                break
+            if committee_filter:
+                opinion = committee.sceptic(a)
+                if opinion['avis'] != 'aucune_objection_technique':
+                    objections.update(opinion['motifs'])
+                    continue
+            if e.enter(s,a,t,quotes,mode)=='entree':
                 break
         for p in list(s[e.OPEN]):
             _,h,l,c,half = bars[p['symbol']]
@@ -75,6 +86,8 @@ def simulate(frames,mode,threshold=0):
     result = stats(s[e.CLOSED],curve,mode,[(frames[0][0],curve[0])]+[(f[0]+timedelta(hours=1),v) for f,v in zip(frames,curve[1:])])
     result.update(BTC_net=C['capital']*(frames[-1][2]['BTC'][3]/frames[0][2]['BTC'][0]-1),
                   open=len(s[e.OPEN]),fees=s['frais_cumules_eur'])
+    if committee_filter:
+        result['objections_candidatures'] = dict(objections)
     return result
 
 
@@ -144,6 +157,25 @@ def run(pool,now):
         for name,subset in [('total',frames),('apprentissage',train),('validation',validation),('test',test)]:
             m = part[name] = simulate(subset,mode,n)
             md += '**'+name+'** '+summary(m)+' · BTC net '+str(round(m['BTC_net'],2))+' €\n\n'
+    # One fixed, predeclared comparison, not another threshold optimisation.
+    # Same realistic costs, same reference minimum, same chronological slices.
+    # Do NOT use these results to select a live policy.
+    comparison = report['comparaison_comite'] = dict(
+        version=committee.POLICY, seuil=C['validation'], mode=e.REAL,
+        statut='diagnostic sans selection ni deploiement',
+        limites='filtre sceptique technique seulement; ni actualites historiques ni carnets reels')
+    md += '## Comparaison fixe du comité (réaliste)\n\n'
+    md += 'Règles identiques sauf objections techniques, seuil de référence fixé à '+str(C['validation'])+'. Aucune sélection ou activation sur ce test. Actualités non simulées.\n\n'
+    md += '|Fenêtre|Stratégie|Trades|R|Net €|Drawdown %|Sharpe/h|t-HAC|\n|---|---|---:|---:|---:|---:|---:|---:|\n'
+    for name,subset in [('apprentissage',train),('validation',validation),('test',test)]:
+        baseline = simulate(subset,e.REAL,C['validation'])
+        filtered = simulate(subset,e.REAL,C['validation'],committee_filter=True)
+        comparison[name] = dict(reference=baseline,comite=filtered,
+                                delta_net_eur=filtered['net']-baseline['net'])
+        for label,m in [('Référence',baseline),('Comité',filtered)]:
+            q = m['risk_adjusted']
+            md += f"|{name}|{label}|{m['trades']}|{m['R']}|{m['net']:.2f}|{m['drawdown_pct']}|{q['sharpe']}|{q['t_stat_hac']}|\n"
+    md += '\nCe diagnostic est distinct du DSR exploratoire des quatre seuils, qui ne tient pas compte de cette hypothèse supplémentaire. Une nouvelle période prospective est requise.\n\n'
     report['verdict'] = verdict(real['test'],selected is not None)
     md += 'Seuil sélectionné sur le scénario réaliste : '+str(selected)+'; diagnostic de référence si aucun seuil n’est qualifié.\n\n'
     publish({'data/backtest.json':dump(report),'docs/BACKTEST.md':md+'Verdict sur test réaliste **'+report['verdict']+'**\n'})
