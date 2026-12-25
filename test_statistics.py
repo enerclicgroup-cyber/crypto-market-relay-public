@@ -24,6 +24,11 @@ class StatisticsTests(unittest.TestCase):
         r = hourly_returns(p)
         self.assertEqual(len(r),1)
         self.assertAlmostEqual(r[0][1],.01)
+    def test_live_anchor_at_schedule_plus_15(self):
+        p = [(T+timedelta(hours=i,minutes=33),300+i) for i in range(3)]
+        # Last hour remains incomplete until the anchor is reached.
+        self.assertEqual(len(hourly_returns(p,48)),1)
+        self.assertEqual(hourly_returns(p,0),[])
     def test_subsecond_future_not_used(self):
         p = [(T,300),(T+timedelta(hours=1,microseconds=500000),303),(T+timedelta(hours=2),306)]
         self.assertEqual(hourly_returns(p),[])
