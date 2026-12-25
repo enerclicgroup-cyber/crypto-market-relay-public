@@ -1,12 +1,12 @@
 {
-  "version": "V133",
-  "precedente": "V132",
-  "date": "2026-12-25T22:30:10.221041+00:00",
-  "decision_id": "D-20261225-223010-V133",
-  "evenement": "abstention",
+  "version": "V134",
+  "precedente": "V133",
+  "date": "2026-12-25T23:54:29.386673+00:00",
+  "decision_id": "D-20261225-235345-V134",
+  "evenement": "entree",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 297.033284251819,
-  "cash_eur": 265.672969247899,
+  "capital_actuel_eur": 296.60659220951027,
+  "cash_eur": 203.1684121894703,
   "autres_devises": {},
   "positions_ouvertes": [
     {
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "XZECZEUR",
       "q": 0.04111464,
-      "bid": 762.753,
+      "bid": 759.331,
       "date": "2026-12-24T23:42:06.474386+00:00",
       "score": 9,
       "type": "standard",
@@ -29,7 +29,28 @@
         "realiste": 0.16183334237855868,
         "optimiste": 0.05256169583951974
       },
-      "observed": "2026-12-25T22:30:10.221041+00:00"
+      "observed": "2026-12-25T23:53:46.343327+00:00"
+    },
+    {
+      "symbol": "ETH",
+      "platform": "kraken_public",
+      "key": "XETHZEUR",
+      "q": 0.04188138,
+      "bid": 1485.59,
+      "date": "2026-12-25T23:54:29.386673+00:00",
+      "score": 8,
+      "type": "standard",
+      "id": "D-20261225-235345-V134-23",
+      "entry": 1486.472865,
+      "stop": 1464.175772025,
+      "target": 1531.06705095,
+      "distance": 22.297092974999998,
+      "risk": 1.499999715781246,
+      "flow": -62.504557058428716,
+      "costs": {
+        "realiste": 0.28306604762871906,
+        "optimiste": 0.06515611930740686
+      }
     }
   ],
   "positions_fermees": [
@@ -709,14 +730,29 @@
         "realiste": 0.3204654863807509,
         "optimiste": 0.12959027087660563
       }
+    },
+    {
+      "id": "D-20261225-235345-V134-23",
+      "symbol": "ETH",
+      "date": "2026-12-25T23:54:29.386673+00:00",
+      "side": "buy",
+      "q": 0.04188138,
+      "price": 1486.472865,
+      "rate": 0.004,
+      "fee": 0.24902213967501483,
+      "flow": -62.504557058428716,
+      "costs": {
+        "realiste": 0.28306604762871906,
+        "optimiste": 0.06515611930740686
+      }
     }
   ],
-  "frais_cumules_eur": 3.7493191176660945,
+  "frais_cumules_eur": 3.9983412573411092,
   "pnl_realise_eur": -2.98391610568249,
-  "pnl_latent_eur": 0.01720035750148785,
-  "performance_pct": -0.9889052493936679,
-  "risque_engage_eur": 1.4999999655282736,
-  "perte_quotidienne_eur": 3.041309820094405,
+  "pnl_latent_eur": -0.4094916848072421,
+  "performance_pct": -1.1311359301632407,
+  "risque_engage_eur": 2.9999996813095198,
+  "perte_quotidienne_eur": 0,
   "decisions_en_attente": [],
   "compteur_abstentions": {
     "LIMITE_RISQUE": 68,
@@ -726,8 +762,14 @@
     {
       "symbol": "ZEC",
       "platform": "kraken_public",
-      "bid": 762.753,
-      "date": "2026-12-25T22:30:10.221041+00:00"
+      "bid": 759.331,
+      "date": "2026-12-25T23:53:46.343327+00:00"
+    },
+    {
+      "symbol": "ETH",
+      "platform": "kraken_public",
+      "bid": 1485.59,
+      "date": "2026-12-25T23:54:29.386673+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -736,8 +778,8 @@
   "objectif_eur": 350,
   "echeance": "2027-01-05T15:49:00+01:00",
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-25T22:30:00+00:00",
-  "run_id": "51857671112",
-  "last_btc": 46214.7,
-  "last_market_date": "2026-12-25T20:46:09.078085+00:00"
+  "slot": "2026-12-25T23:53:00+00:00",
+  "run_id": "51867066881",
+  "last_btc": 46647.7,
+  "last_market_date": "2026-12-25T23:54:29.174441+00:00"
 }
