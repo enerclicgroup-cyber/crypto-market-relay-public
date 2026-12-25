@@ -1,11 +1,11 @@
 """Chronological OHLC simulation. Never accesses the live portfolio."""
 import argparse
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 import scan
 import engine as e
 from common import C,UTC,dump,publish,read
-from metrics import stats,summary
+from metrics import stats,summary,deflated_sharpe,MIN_TRADES
 
 
 def download():
@@ -72,39 +72,82 @@ def simulate(frames,mode,threshold=0):
             _,h,l,c,half = bars[p['symbol']]
             e.manage(s,p,t,quotes(p),mode,tuple(v*(1-half) for v in (l,h,c)))
         curve.append(s[e.NAV])
-    result = stats(s[e.CLOSED],curve,mode)
+    result = stats(s[e.CLOSED],curve,mode,[(frames[0][0],curve[0])]+[(f[0]+timedelta(hours=1),v) for f,v in zip(frames,curve[1:])])
     result.update(BTC_net=C['capital']*(frames[-1][2]['BTC'][3]/frames[0][2]['BTC'][0]-1),
                   open=len(s[e.OPEN]),fees=s['frais_cumules_eur'])
     return result
 
 
-def verdict(m):
-    if m['trades']<30:
+THRESHOLDS = (4,5,6,7)
+
+
+def positive(m):
+    return m['trades']>=MIN_TRADES and m['R'] is not None and m['R']>0 and m['net']>0
+
+
+def verdict(m,selected=False):
+    if m['trades']<MIN_TRADES:
         return 'non concluant'
-    return 'viable' if m['R']>0 and m['net']>0 else 'non viable'
+    if m['R']<=0 or m['net']<=0:
+        return 'non viable sur cette fenêtre'
+    robust = m.get('risk_adjusted',{}).get('t_stat_hac')
+    if not selected or robust is None or robust<=2:
+        return 'non concluant'
+    # Even a strong historical result is not proof or a live deployment signal.
+    return 'prometteur à confirmer prospectivement'
+
+
+def select_threshold(train,validation,dsr):
+    eligible = []
+    for i,n in enumerate(THRESHOLDS):
+        a,b = train[str(n)],validation[str(n)]
+        prob = dsr['probabilities'][i]
+        t = b['risk_adjusted']['t_stat_hac']
+        if positive(a) and positive(b) and prob is not None and prob>=.95 and t is not None and t>2:
+            eligible.append((b['R'],n))
+    return max(eligible)[1] if eligible else None
 
 
 def run(pool,now):
     frames = prepare(pool,now)
-    cut = len(frames)*2//3
-    report = dict(paires=list(frames[0][2]),debut=str(frames[0][0]),test=str(frames[cut][0]),
-                  derniere_ouverture=str(frames[-1][0]),heures=len(frames),config=C)
-    md = '# Backtest EUR\n\nBiais de survie (paires actuelles), un seul régime (~30 jours), exécution idéalisée. Spread actuel constant, profondeur supposée suffisante, contexte nul. Sélection et spread contemporains indisponibles. Positions finales au bid. Aucun ajustement.\n\n'
+    # Thresholds selected only on chronological training and validation.
+    # This historical window has already been inspected; do not call it pristine.
+    cut1,cut2 = len(frames)*3//5,len(frames)*4//5
+    if not 0<cut1<cut2<len(frames):
+        raise ValueError('fenêtres insuffisantes')
+    train,validation,test = frames[:cut1],frames[cut1:cut2],frames[cut2:]
+    report = dict(paires=list(frames[0][2]),debut=str(frames[0][0]),
+                  validation=str(validation[0][0]),test=str(test[0][0]),
+                  derniere_ouverture=str(frames[-1][0]),heures=len(frames),config=C,
+                  methodology='60/20/20 chronologique; seuils 4/5/6/7 fixés avant ce calcul; historique déjà consulté, nouveau test prospectif nécessaire')
+    md = '# Backtest EUR\n\nBiais de survie (paires actuelles), un seul régime (~30 jours), exécution idéalisée. Spread actuel constant, profondeur supposée suffisante, contexte nul. Positions finales au bid. Les données historiques ont déjà été consultées. Comparaison des seuils uniquement sur apprentissage et validation; test final non utilisé pour choisir. Aucune modification du bot.\n\n'
     for mode in C['fees']:
         part = report[mode] = {}
+        part['seuils_apprentissage'] = {str(n):simulate(train,mode,n) for n in THRESHOLDS}
+        part['seuils'] = {str(n):simulate(validation,mode,n) for n in THRESHOLDS}
+        part['deflated_sharpe'] = deflated_sharpe([part['seuils'][str(n)]['risk_adjusted'] for n in THRESHOLDS])
+    real = report[e.REAL]
+    selected = select_threshold(real['seuils_apprentissage'],real['seuils'],real['deflated_sharpe'])
+    report['seuil_selectionne'] = selected
+    report['seuil_test'] = selected if selected is not None else C['validation']
+    report['test_diagnostic'] = selected is None
+    for mode in C['fees']:
+        part = report[mode]
         md += '## '+mode+'\n\n'
-        for name,subset in [('total',frames),('apprentissage',frames[:cut]),('test',frames[cut:])]:
-            m = part[name] = simulate(subset,mode)
+        md += '|Seuil validation|Trades|R|Net €|Sharpe/h|t-HAC|DSR|\n|---|---:|---:|---:|---:|---:|---:|\n'
+        for i,n in enumerate(THRESHOLDS):
+            m = part['seuils'][str(n)]
+            q = m['risk_adjusted']
+            md += f"|≥ {n}|{m['trades']}|{m['R']}|{m['net']:.2f}|{q['sharpe']}|{q['t_stat_hac']}|{part['deflated_sharpe']['probabilities'][i]}|\n"
+        md += '\nDSR exploratoire limité aux essais déclarés, sans correction de dépendance; ne prédit pas la rentabilité.\n\n'
+        n = report['seuil_test']
+        for name,subset in [('total',frames),('apprentissage',train),('validation',validation),('test',test)]:
+            m = part[name] = simulate(subset,mode,n)
             md += '**'+name+'** '+summary(m)+' · BTC net '+str(round(m['BTC_net'],2))+' €\n\n'
-        md += '|Score minimal test|Trades|R|Net €|\n|---|---:|---:|---:|\n'
-        part['seuils'] = {}
-        for n in range(4,8):
-            m = part['seuils'][str(n)] = simulate(frames[cut:],mode,n)
-            md += f"|≥ {n}|{m['trades']}|{m['R']}|{m['net']:.2f}|\n"
-        md += '\n'
-    report['verdict'] = verdict(report[e.REAL]['test'])
+    report['verdict'] = verdict(real['test'],selected is not None)
+    md += 'Seuil sélectionné sur le scénario réaliste : '+str(selected)+'; diagnostic de référence si aucun seuil n’est qualifié.\n\n'
     publish({'data/backtest.json':dump(report),'docs/BACKTEST.md':md+'Verdict sur test réaliste **'+report['verdict']+'**\n'})
-    print(report['verdict'],report['paires'],report[e.REAL]['test'])
+    print(report['verdict'],report['paires'],real['test'])
 
 
 if __name__=='__main__':
