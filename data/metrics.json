@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-25T14:40:02.588692+00:00",
+  "date": "2026-12-25T15:01:23.416757+00:00",
   "event": "abstention",
-  "capital": 297.0120124189398,
+  "capital": 296.9599621186198,
   "cash": 211.35145444377977,
   "open": 2,
-  "heures_investies": 96.16934009972222,
+  "heures_investies": 96.52512567333333,
   "frais": 3.5311604236736476,
   "abstentions": {
-    "LIMITE_RISQUE": 60,
+    "LIMITE_RISQUE": 61,
     "SCORE_INSUFFISANT": 3
   },
-  "BTC": 317.2536044564188,
-  "ecart": -20.24159203747905,
+  "BTC": 315.59610063351056,
+  "ecart": -18.636138514890774,
   "realiste": {
     "trades": 10,
     "win_pct": 30.0,
@@ -24,9 +24,22 @@
     ],
     "profit_factor": 0.7583496508537392,
     "drawdown_pct": 1.1723360437960406,
-    "net": -2.9879875810602243,
-    "net_pct": -0.9959958603534047,
-    "prudence": "échantillon insuffisant, aucune conclusion"
+    "net": -3.040037881380215,
+    "net_pct": -1.013345960460077,
+    "prudence": "échantillon insuffisant, aucune conclusion",
+    "risk_adjusted": {
+      "period": "heure UTC",
+      "risk_free_per_period": 0,
+      "returns": 11,
+      "sample_minute_utc": 48,
+      "sharpe": null,
+      "t_stat": null,
+      "t_stat_hac": null,
+      "skewness": null,
+      "kurtosis": null,
+      "hac_lags": null,
+      "prudence": "échantillon horaire insuffisant ou variance nulle"
+    }
   },
   "optimiste": {
     "trades": 10,
@@ -40,8 +53,21 @@
     ],
     "profit_factor": 1.2236946818142111,
     "drawdown_pct": 1.037355154303743,
-    "net": 0.2890066873052888,
-    "net_pct": 0.09633556243509034,
-    "prudence": "échantillon insuffisant, aucune conclusion"
+    "net": 0.2369563869852982,
+    "net_pct": 0.07898546232842918,
+    "prudence": "échantillon insuffisant, aucune conclusion",
+    "risk_adjusted": {
+      "period": "heure UTC",
+      "risk_free_per_period": 0,
+      "returns": 11,
+      "sample_minute_utc": 48,
+      "sharpe": null,
+      "t_stat": null,
+      "t_stat_hac": null,
+      "skewness": null,
+      "kurtosis": null,
+      "hac_lags": null,
+      "prudence": "échantillon horaire insuffisant ou variance nulle"
+    }
   }
 }
