@@ -1,11 +1,11 @@
 {
-  "version": "V127",
-  "precedente": "V126",
-  "date": "2026-12-25T16:00:46.498842+00:00",
-  "decision_id": "D-20261225-160046-V127",
-  "evenement": "sortie",
+  "version": "V128",
+  "precedente": "V127",
+  "date": "2026-12-25T17:32:35.526668+00:00",
+  "decision_id": "D-20261225-173235-V128",
+  "evenement": "abstention",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 296.238456031339,
+  "capital_actuel_eur": 296.365664727499,
   "cash_eur": 265.672969247899,
   "autres_devises": {},
   "positions_ouvertes": [
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "XZECZEUR",
       "q": 0.04111464,
-      "bid": 743.421,
+      "bid": 746.515,
       "date": "2026-12-24T23:42:06.474386+00:00",
       "score": 9,
       "type": "standard",
@@ -29,7 +29,7 @@
         "realiste": 0.16183334237855868,
         "optimiste": 0.05256169583951974
       },
-      "observed": "2026-12-25T16:00:46.366014+00:00"
+      "observed": "2026-12-25T17:32:35.526668+00:00"
     }
   ],
   "positions_fermees": [
@@ -713,21 +713,21 @@
   ],
   "frais_cumules_eur": 3.7493191176660945,
   "pnl_realise_eur": -2.98391610568249,
-  "pnl_latent_eur": -0.7776278629784974,
-  "performance_pct": -1.253847989553658,
+  "pnl_latent_eur": -0.6504191668185149,
+  "performance_pct": -1.2114450908336738,
   "risque_engage_eur": 1.4999999655282736,
   "perte_quotidienne_eur": 3.041309820094405,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 62,
+    "LIMITE_RISQUE": 63,
     "SCORE_INSUFFISANT": 3
   },
   "sources_valorisation": [
     {
       "symbol": "ZEC",
       "platform": "kraken_public",
-      "bid": 743.421,
-      "date": "2026-12-25T16:00:46.366014+00:00"
+      "bid": 746.515,
+      "date": "2026-12-25T17:32:35.526668+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -736,8 +736,8 @@
   "objectif_eur": 350,
   "echeance": "2027-01-05T15:49:00+01:00",
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-25T16:00:00+00:00",
-  "run_id": "51811101342",
-  "last_btc": 46230.2,
-  "last_market_date": "2026-12-25T15:01:03.377261+00:00"
+  "slot": "2026-12-25T17:32:00+00:00",
+  "run_id": "51822443801",
+  "last_btc": 46183.0,
+  "last_market_date": "2026-12-25T17:32:18.158893+00:00"
 }
