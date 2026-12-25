@@ -1,0 +1,39 @@
+name: review-code
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - '*.py'
+      - '**/*.py'
+      - 'config.json'
+      - 'requirements-research.txt'
+      - '.github/workflows/**'
+permissions:
+  contents: read
+concurrency:
+  group: review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  review:
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Read-only review of changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -o pipefail
+          python3 code_review.py --base "$BASE" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Install test dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/review-venv"
+          "$RUNNER_TEMP/review-venv/bin/python" -m pip install --disable-pip-version-check -r requirements-research.txt
+      - name: Run unit tests including ML
+        run: |
+          "$RUNNER_TEMP/review-venv/bin/python" -m unittest -v
