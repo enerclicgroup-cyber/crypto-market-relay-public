@@ -7,6 +7,7 @@ import time
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import scan
+import committee
 from common import C, UTC, dump, finite, publish, read, stamp
 
 STATE = 'state/portfolio.json'
@@ -316,11 +317,15 @@ def decide(s,t,packet,ctx,get,allow,refresh=None):
         ranked.sort(key=lambda a:(-a['score'],-a['volume_eur_24h']))
         if ranked:
             result['best'] = [ranked[0]['symbol'],ranked[0]['score']]
+        # Snapshot before entering anything; committee sees only the same data.
+        pre_entry = committee.risk_snapshot(s)
+        attempts = []
         status = 'surveillance'
         if allow:
             status = 'SCORE_INSUFFISANT'
             for i,a in enumerate(ranked):
                 attempt = enter(s,a,t,get)
+                attempts.append((a['symbol'],attempt))
                 if attempt!='entree':
                     result.setdefault('refus',[]).append([a['symbol'],attempt])
                 if i==0 or attempt=='entree':
@@ -333,6 +338,16 @@ def decide(s,t,packet,ctx,get,allow,refresh=None):
                 result['code'] = status
                 status = 'abstention'
         result['decision'] = status
+        try:
+            # Advisory only, no extra market reads. Diagnostic failure must not
+            # alter or block the existing simulated engine/accounting.
+            result['committee'] = committee.summary(
+                ranked,ctx,max(t,stamp(packet['collected_end'])),pre_entry,
+                attempts,packet['collected_end'])
+            dump(result['committee'])  # reject non-finite diagnostics now
+        except Exception as exc:
+            result['committee'] = dict(version=committee.POLICY,
+                mode='observation_sans_effet_sur_ordres', erreur=type(exc).__name__)
     result['operations'] = s['transactions'][before:]
     if result['operations'] and result['decision']!='entree':
         result['decision'] = 'sortie'
@@ -397,6 +412,8 @@ def execute(dry=False,replay=None,scheduled=False):
         event['positions'] = s[OPEN]
         if not dry and not replay:
             files.update(reports(s,event,event['btc']))
+            if 'committee' in event:
+                files['data/committee.json'] = dump(dict(event['committee'],decision_id=event['id']))
             files[STATE] = dump(s)
     except Exception as exc:
         failed = True
