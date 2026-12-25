@@ -11,14 +11,15 @@ MIN_TRADES = 30
 EULER_GAMMA = 0.5772156649015329
 
 
-def hourly_returns(points):
+def hourly_returns(points,sample_minute=0):
     """Last observation at/before each UTC hour, at most 15 min old.
     Never bridge a missing hour, never use a future observation."""
     rows = sorted({t.timestamp(): float(v) for t,v in points}.items())
     if not rows or any(not math.isfinite(v) or v <= 0 for _,v in rows):
         return []
-    first = math.ceil(rows[0][0]/3600)*3600
-    last = math.floor(rows[-1][0]/3600)*3600
+    offset = sample_minute*60
+    first = math.ceil((rows[0][0]-offset)/3600)*3600+offset
+    last = math.floor((rows[-1][0]-offset)/3600)*3600+offset
     result, i, prev = [], -1, None
     for boundary in range(first,last+1,3600):
         while i+1<len(rows) and rows[i+1][0]<=boundary:
@@ -32,10 +33,10 @@ def hourly_returns(points):
     return result
 
 
-def risk_adjusted(points):
-    returns = hourly_returns(points)
+def risk_adjusted(points,sample_minute=0):
+    returns = hourly_returns(points,sample_minute)
     n = len(returns)
-    result = dict(period='heure UTC',risk_free_per_period=0,returns=n,
+    result = dict(period='heure UTC',risk_free_per_period=0,returns=n,sample_minute_utc=sample_minute,
                   sharpe=None,t_stat=None,t_stat_hac=None,skewness=None,kurtosis=None,
                   hac_lags=None,prudence='échantillon horaire insuffisant ou variance nulle')
     if n < MIN_RETURNS:
@@ -89,7 +90,7 @@ def deflated_sharpe(trials):
     return result
 
 
-def stats(closed,curve,mode,points=None):
+def stats(closed,curve,mode,points=None,sample_minute=0):
     nets = [p['results'][mode] for p in closed]
     r = [v/p['risk'] for v,p in zip(nets,closed)]
     n = len(r)
@@ -108,7 +109,7 @@ def stats(closed,curve,mode,points=None):
                 profit_factor=sum(wins)/-sum(losses) if losses else None,drawdown_pct=100*dd,
                 net=curve[-1]-C['capital'],net_pct=100*(curve[-1]/C['capital']-1),
                 prudence='échantillon insuffisant, aucune conclusion' if n<MIN_TRADES else '',
-                risk_adjusted=risk_adjusted(points or []))
+                risk_adjusted=risk_adjusted(points or [],sample_minute))
 
 
 def summary(m):
@@ -143,6 +144,6 @@ def reports(s,event,btc):
     md = '# Simulation EUR\n\n'+dump({k:v for k,v in m.items() if k not in ('positions','clotures')})+'\n'
     for mode,i in [('realiste',1),('optimiste',6)]:
         m[mode] = stats(s['positions_fermees'],[float(r[i]) for r in rows],mode,
-                        [(stamp(r[0]),float(r[i])) for r in rows])
+                        [(stamp(r[0]),float(r[i])) for r in rows],(C['minute']+15)%60)
         md += '## '+mode+'\n\n'+summary(m[mode])+'\n\n'
     return {path:csv,'data/metrics.json':dump(m),'docs/RESULTS.md':md}
