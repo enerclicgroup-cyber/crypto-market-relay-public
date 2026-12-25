@@ -92,3 +92,45 @@ restent ceux indiqués plus haut. La comparaison est distincte du DSR des quatre
 seuils, et son résultat ne sélectionne aucun nouveau réglage.
 Le filtre n'est pas activé dans le moteur : il faut une validation prospective
 indépendante avant d'envisager de modifier les entrées.
+
+## Recherche ML expérimentale et revue du code (25/12/2026)
+
+- **Recherche indépendante** : `research.py`, dépendance optionnelle
+  `requirements-research.txt`, scikit-learn 1.8.0. Une régression logistique
+  avec normalisation est ajustée uniquement aux exemples d'apprentissage (60 % des
+  heures), puis évaluée sur validation (20 %) et test (20 %), avec purge d'une
+  heure aux frontières. La cible est un aller-retour d'une heure positif **net**
+  au spread, frais réalistes et glissement simulés. Le modèle utilise les seules
+  bougies déjà closes; il ne lit pas le cours de l'heure d'exécution pour prédire.
+  Minimum de 60 heures d'apprentissage, 30 exemples par classe et 30 heures
+  dans chaque fenêtre d'évaluation. Seuil 0,55 fixé avant test. Les modèles ne
+  sont ni exportés ni chargés par le moteur de transactions.
+- Le rapport compare le moteur historique de référence et le même moteur filtré
+  par le modèle, à seuil et coûts identiques, sur validation et test; R, P&L,
+  drawdown, Sharpe et qualité de classification (Brier, AUC, couverture).
+  Les labels à une heure sont une approximation des sorties à 48 h maximum,
+  pas une prédiction certaine des transactions. La sélection des paires et le
+  spread sont contemporains, les carnets historiques manquent, les fenêtres
+  quotidiennes se recouvrent : aucun résultat n'est une validation prospective.
+  Aucun réglage automatique, DSR global non calculé.
+- `research-ml` dans Actions : recherche quotidienne à 03:17 UTC (04:17 Paris
+  en décembre), déclenchement manuel et après modification du module de recherche
+  sur main, dépôt public seulement.
+  À l'échéance existante, le job omet la collecte et l'entraînement; le cron
+  reste configuré. Le rapport Markdown et JSON sont dans le résumé/log du job
+  (pas de commit ni stockage d'artefact). Localement :
+  `python3 -m pip install -r requirements-research.txt`, puis
+  `python3 research.py` (ou `--history historique.json --as-of <ISO>`).
+  Sorties locales uniquement dans `research-output/`. Aucun fichier de
+  portefeuille, aucun ordre, aucun quota payant demandé.
+- `review-code` : vérification automatique en lecture seule pour les PR et
+  modifications de code sur main. Détecte erreurs de syntaxe, certains appels
+  risqués, secrets connus, modifications d'état/historique dans un PR de code;
+  signale les fichiers critiques à relire et propose la correction de principe.
+  Lance toute la suite de tests avec dépendance ML. Les tests de moteur
+  continuent de fonctionner sans scikit-learn (seuls deux tests ML sont ignorés).
+  C'est un **contrôle statique**, non un LLM, non exhaustif. Il n'approuve ni
+  ne fusionne ni ne réécrit le code. Une protection de branche et un humain
+  sont nécessaires pour rendre son approbation obligatoire avant fusion.
+  Les deux jobs utilisent un runner standard du dépôt public avec permission
+  `contents: read`, aucun secret externe, pas de nouveau déclenchement du moteur.
