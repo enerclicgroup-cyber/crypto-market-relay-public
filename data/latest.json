@@ -1,9 +1,9 @@
 {
-  "screening": [{"exchange":"bitstamp","pair":"BTC/EUR","status":"ok","market_type":"spot","last":"46109.62","bid":"46100.97","ask":"46107.02","spread":"6.05","volume_24h_base":"101.00502830","volume_unit":"BTC","ticker_timestamp":1798316154.0,"ticker_time_semantics":"snapshot","book_timestamp":1798316155.0,"latest_trade_timestamp":1798316148.0,"freshness_blockers":[],"execution_eligible":false,"sample_count":3,"sample_oldest_time":1798316147.0,"sample_oldest_price":"46108.48","sample_latest_price":"46109.62","top_bid_amount":"0.02200000","top_ask_amount":"0.43975779"},{"exchange":"bitstamp","pair":"ETH/EUR","status":"invalid","execution_eligible":false,"error":"Missing book or trades"},{"exchange":"kraken","pair":"BTC/EUR","status":"ok","market_type":"spot","last":"46104.10000","bid":"46105.40000","ask":"46107.00000","spread":"1.60000","volume_24h_base":"594.22336981","volume_unit":"BTC","ticker_timestamp":null,"ticker_time_semantics":"unavailable","book_timestamp":null,"latest_trade_timestamp":1798316151.124302,"freshness_blockers":["book_time_missing_stale_or_future","ticker_has_no_event_timestamp"],"execution_eligible":false,"sample_count":50,"sample_oldest_time":1798315940.221487,"sample_oldest_price":"46146.80000","sample_latest_price":"46104.10000","top_bid_amount":"0.309","top_ask_amount":"0.326"},{"exchange":"kraken","pair":"ETH/EUR","status":"ok","market_type":"spot","last":"1471.49000","bid":"1471.53000","ask":"1471.62000","spread":"0.09000","volume_24h_base":"11259.62972013","volume_unit":"ETH","ticker_timestamp":null,"ticker_time_semantics":"unavailable","book_timestamp":null,"latest_trade_timestamp":1798316124.438217,"freshness_blockers":["book_time_missing_stale_or_future","ticker_has_no_event_timestamp"],"execution_eligible":false,"sample_count":50,"sample_oldest_time":1798315050.832794,"sample_oldest_price":"1477.03000","sample_latest_price":"1471.49000","top_bid_amount":"9.525","top_ask_amount":"1.093"},{"exchange":"coinbase","pair":"BTC/EUR","status":"ok","market_type":"spot","last":"46114.83","bid":"46103.01","ask":"46114.83","spread":"11.82","volume_24h_base":"183.083299","volume_unit":"BTC","ticker_timestamp":1798316153.892477,"ticker_time_semantics":"last_trade","book_timestamp":1798316154.361289,"latest_trade_timestamp":1798316153.892478,"freshness_blockers":[],"execution_eligible":false,"sample_count":50,"sample_oldest_time":1798316006.861963,"sample_oldest_price":"46140.81000000","sample_latest_price":"46114.83000000","top_bid_amount":"0.00453591","top_ask_amount":"0.0669527"},{"exchange":"coinbase","pair":"ETH/EUR","status":"ok","market_type":"spot","last":"1471.24","bid":"1471.52","ask":"1471.81","spread":"0.29","volume_24h_base":"2039.1823512","volume_unit":"ETH","ticker_timestamp":1798316145.144276,"ticker_time_semantics":"last_trade","book_timestamp":1798316156.25453,"latest_trade_timestamp":1798316145.144276,"freshness_blockers":[],"execution_eligible":false,"sample_count":50,"sample_oldest_time":1798315785.032233,"sample_oldest_price":"1473.07000000","sample_latest_price":"1471.24000000","top_bid_amount":"0.63493774","top_ask_amount":"0.20866002"}],
-  "packet_id": "CRYPTO-7416cfeef9265ce1df12",
-  "collected_start": "2026-12-26T20:15:54.656102+00:00",
-  "collected_end": "2026-12-26T20:15:59.181044+00:00",
-  "run_id": "52002733659",
+  "screening": [{"exchange":"bitstamp","pair":"BTC/EUR","status":"invalid","execution_eligible":false,"error":"Missing book or trades"},{"exchange":"bitstamp","pair":"ETH/EUR","status":"ok","market_type":"spot","last":"1471.49","bid":"1471.74","ask":"1471.75","spread":"0.01","volume_24h_base":"1034.785096","volume_unit":"ETH","ticker_timestamp":1798325369.0,"ticker_time_semantics":"snapshot","book_timestamp":1798325369.0,"latest_trade_timestamp":1798325327.0,"freshness_blockers":[],"execution_eligible":false,"sample_count":1,"sample_oldest_time":1798325327.0,"sample_oldest_price":"1471.49","sample_latest_price":"1471.49","top_bid_amount":"3.388435","top_ask_amount":"1.174145"},{"exchange":"kraken","pair":"BTC/EUR","status":"ok","market_type":"spot","last":"45998.20000","bid":"45991.40000","ask":"45996.10000","spread":"4.70000","volume_24h_base":"490.77724298","volume_unit":"BTC","ticker_timestamp":null,"ticker_time_semantics":"unavailable","book_timestamp":null,"latest_trade_timestamp":1798325365.0367107,"freshness_blockers":["book_time_missing_stale_or_future","ticker_has_no_event_timestamp"],"execution_eligible":false,"sample_count":50,"sample_oldest_time":1798324805.7660728,"sample_oldest_price":"45904.80000","sample_latest_price":"45998.20000","top_bid_amount":"0.001","top_ask_amount":"0.001"},{"exchange":"kraken","pair":"ETH/EUR","status":"ok","market_type":"spot","last":"1470.16000","bid":"1471.84000","ask":"1471.96000","spread":"0.12000","volume_24h_base":"8247.83313518","volume_unit":"ETH","ticker_timestamp":null,"ticker_time_semantics":"unavailable","book_timestamp":null,"latest_trade_timestamp":1798325236.257782,"freshness_blockers":["book_time_missing_stale_or_future","ticker_has_no_event_timestamp"],"execution_eligible":false,"sample_count":50,"sample_oldest_time":1798324287.3254507,"sample_oldest_price":"1464.16000","sample_latest_price":"1470.16000","top_bid_amount":"9.522","top_ask_amount":"1.484"},{"exchange":"coinbase","pair":"BTC/EUR","status":"ok","market_type":"spot","last":"45986.72","bid":"45995.22","ask":"46006.92","spread":"11.70","volume_24h_base":"162.32563694","volume_unit":"BTC","ticker_timestamp":1798325332.228323,"ticker_time_semantics":"last_trade","book_timestamp":1798325366.73744,"latest_trade_timestamp":1798325332.228323,"freshness_blockers":[],"execution_eligible":false,"sample_count":50,"sample_oldest_time":1798324812.434942,"sample_oldest_price":"45919.61000000","sample_latest_price":"45986.72000000","top_bid_amount":"0.01660591","top_ask_amount":"0.00062087"},{"exchange":"coinbase","pair":"ETH/EUR","status":"ok","market_type":"spot","last":"1471.14","bid":"1471.7","ask":"1472.1","spread":"0.4","volume_24h_base":"1904.41761351","volume_unit":"ETH","ticker_timestamp":1798325331.261137,"ticker_time_semantics":"last_trade","book_timestamp":1798325366.682693,"latest_trade_timestamp":1798325331.261137,"freshness_blockers":[],"execution_eligible":false,"sample_count":50,"sample_oldest_time":1798324374.383182,"sample_oldest_price":"1464.31000000","sample_latest_price":"1471.14000000","top_bid_amount":"0.41731399","top_ask_amount":"0.367098"}],
+  "packet_id": "CRYPTO-beb88048005ea291c9dd",
+  "collected_start": "2026-12-26T22:49:27.505350+00:00",
+  "collected_end": "2026-12-26T22:49:31.026077+00:00",
+  "run_id": "52020529205",
   "run_attempt": "1",
   "schema_version": 1,
   "mode": "public_market_data_only",
@@ -12,252 +12,240 @@
   {
     "exchange": "bitstamp",
     "pair": "BTC/EUR",
+    "status": "invalid",
+    "error": "Missing book or trades",
+    "execution_eligible": false
+  },
+  {
+    "exchange": "bitstamp",
+    "pair": "ETH/EUR",
     "market_type": "spot",
-    "last": "46109.62",
-    "bid": "46100.97",
-    "ask": "46107.02",
-    "spread": "6.05",
-    "volume_24h_base": "101.00502830",
-    "volume_unit": "BTC",
-    "ticker_timestamp": 1798316154.0,
+    "last": "1471.49",
+    "bid": "1471.74",
+    "ask": "1471.75",
+    "spread": "0.01",
+    "volume_24h_base": "1034.785096",
+    "volume_unit": "ETH",
+    "ticker_timestamp": 1798325369.0,
     "ticker_time_semantics": "snapshot",
-    "book_timestamp": 1798316155.0,
+    "book_timestamp": 1798325369.0,
     "book_time_semantics": "snapshot",
     "bids": [
       [
-        "46100.97",
-        "0.02200000"
+        "1471.74",
+        "3.388435"
       ],
       [
-        "46100.96",
-        "0.04028155"
+        "1471.57",
+        "3.579929"
       ],
       [
-        "46100.95",
-        "0.12084467"
+        "1471.56",
+        "6.364319"
       ],
       [
-        "46099.82",
-        "0.02500000"
+        "1471.55",
+        "0.360000"
       ],
       [
-        "46098.78",
-        "0.17000000"
+        "1471.52",
+        "0.600000"
       ],
       [
-        "46096.73",
-        "0.29964874"
+        "1471.44",
+        "6.364319"
       ],
       [
-        "46093.78",
-        "0.28000000"
+        "1471.41",
+        "1.600000"
       ],
       [
-        "46093.67",
-        "0.29964874"
+        "1471.36",
+        "7.615619"
       ],
       [
-        "46093.65",
-        "0.06116448"
+        "1471.35",
+        "6.364319"
       ],
       [
-        "46091.32",
-        "0.29964874"
+        "1471.27",
+        "7.600000"
       ],
       [
-        "46090.17",
-        "0.00216908"
+        "1471.26",
+        "6.364319"
       ],
       [
-        "46087.87",
-        "0.29964874"
+        "1471.17",
+        "6.364319"
       ],
       [
-        "46086.49",
-        "0.00846722"
+        "1471.10",
+        "0.206112"
       ],
       [
-        "46085.52",
-        "0.29964874"
+        "1471.05",
+        "6.364319"
       ],
       [
-        "46085.04",
-        "0.03658507"
+        "1470.98",
+        "13.300000"
       ],
       [
-        "46083.42",
-        "1.00000000"
+        "1470.96",
+        "6.364319"
       ],
       [
-        "46083.19",
-        "0.29964874"
+        "1470.89",
+        "0.120677"
       ],
       [
-        "46080.77",
-        "0.06116448"
+        "1470.81",
+        "1.284332"
       ],
       [
-        "46079.04",
-        "0.29964874"
+        "1470.72",
+        "1.284332"
       ],
       [
-        "46078.90",
-        "0.06116448"
+        "1470.65",
+        "3.176528"
       ]
     ],
     "asks": [
       [
-        "46107.02",
-        "0.43975779"
+        "1471.75",
+        "1.174145"
       ],
       [
-        "46107.23",
-        "0.11016741"
+        "1471.78",
+        "0.360000"
       ],
       [
-        "46109.50",
-        "0.05666666"
+        "1471.80",
+        "1.762956"
       ],
       [
-        "46109.59",
-        "0.00523745"
+        "1471.81",
+        "1.600000"
       ],
       [
-        "46109.61",
-        "0.27652768"
+        "1471.89",
+        "7.615619"
       ],
       [
-        "46109.62",
-        "0.70799965"
+        "1471.90",
+        "6.364319"
       ],
       [
-        "46110.93",
-        "0.17000000"
+        "1471.95",
+        "7.600000"
       ],
       [
-        "46112.80",
-        "0.02200000"
+        "1472.00",
+        "0.600000"
       ],
       [
-        "46113.47",
-        "0.30079943"
+        "1472.02",
+        "10.789208"
       ],
       [
-        "46114.25",
-        "0.02500000"
+        "1472.03",
+        "6.364319"
       ],
       [
-        "46115.93",
-        "0.28000000"
+        "1472.17",
+        "6.364319"
       ],
       [
-        "46116.78",
-        "0.30079943"
+        "1472.23",
+        "1.358483"
       ],
       [
-        "46117.70",
-        "0.40513047"
+        "1472.26",
+        "1.284332"
       ],
       [
-        "46120.93",
-        "0.30079943"
+        "1472.29",
+        "0.206112"
       ],
       [
-        "46122.27",
-        "0.06116448"
+        "1472.33",
+        "13.300000"
       ],
       [
-        "46123.21",
-        "0.00216900"
+        "1472.35",
+        "6.364319"
       ],
       [
-        "46123.48",
-        "0.00846722"
+        "1472.41",
+        "1.284332"
       ],
       [
-        "46125.08",
-        "0.30079943"
+        "1472.53",
+        "6.364319"
       ],
       [
-        "46126.30",
-        "1.00000000"
+        "1472.56",
+        "1.284332"
       ],
       [
-        "46126.62",
-        "0.04335891"
+        "1472.60",
+        "3.172342"
       ]
     ],
     "book_levels_retained": 20,
     "trades": [
       {
-        "id": "715310043",
-        "price": "46109.62",
-        "amount": "0.00032273",
-        "timestamp": 1798316148.0
-      },
-      {
-        "id": "715310042",
-        "price": "46109.62",
-        "amount": "0.00053789",
-        "timestamp": 1798316148.0
-      },
-      {
-        "id": "715310040",
-        "price": "46108.48",
-        "amount": "0.01075951",
-        "timestamp": 1798316147.0
+        "id": "715408424",
+        "price": "1471.49",
+        "amount": "0.000439",
+        "timestamp": 1798325327.0
       }
     ],
-    "latest_trade_timestamp": 1798316148.0,
-    "freshness_checked_at": "2026-12-26T20:15:56.848146+00:00",
+    "latest_trade_timestamp": 1798325327.0,
+    "freshness_checked_at": "2026-12-26T22:49:31.025219+00:00",
     "freshness_blockers": [],
     "timestamp_checks_passed": true,
     "execution_eligible": false,
     "eligibility_note": "Data only; consumer must recheck age, provider delay, fees, state, signal and unchanged risk rules.",
     "provenance": {
       "ticker": {
-        "url": "https://www.bitstamp.net/api/v2/ticker/btceur/",
-        "requested_at": "2026-12-26T20:15:54.657128+00:00",
-        "received_at": "2026-12-26T20:15:54.870340+00:00",
-        "http_date": "Sat, 26 Dec 2026 20:15:54 GMT",
+        "url": "https://www.bitstamp.net/api/v2/ticker/etheur/",
+        "requested_at": "2026-12-26T22:49:29.364053+00:00",
+        "received_at": "2026-12-26T22:49:29.640590+00:00",
+        "http_date": "Sat, 26 Dec 2026 22:49:29 GMT",
         "cache_age": null,
-        "sha256": "41603757b06886d1df6a6585a8f1aaf8686c891d82d66cdfab930e8273106a61"
+        "sha256": "189cea7491ac7bc92fe90fe02b79503244fa724e059bdf73f4d48c3fb0630e31"
       },
       "book": {
-        "url": "https://www.bitstamp.net/api/v2/order_book/btceur/",
-        "requested_at": "2026-12-26T20:15:55.220439+00:00",
-        "received_at": "2026-12-26T20:15:56.136457+00:00",
-        "http_date": "Sat, 26 Dec 2026 20:15:55 GMT",
+        "url": "https://www.bitstamp.net/api/v2/order_book/etheur/",
+        "requested_at": "2026-12-26T22:49:29.990778+00:00",
+        "received_at": "2026-12-26T22:49:30.187716+00:00",
+        "http_date": "Sat, 26 Dec 2026 22:49:30 GMT",
         "cache_age": null,
-        "sha256": "f7bbc730a6471233031282ee770dcba0a5b7286dc62dd48d24e6907d0f1c92dc"
+        "sha256": "ff38ce1f3cd9ec0a86baa8d5a126532f328281211d6a5cb9952f1456d2388125"
       },
       "trades": {
-        "url": "https://www.bitstamp.net/api/v2/transactions/btceur/?time=minute",
-        "requested_at": "2026-12-26T20:15:56.486647+00:00",
-        "received_at": "2026-12-26T20:15:56.498021+00:00",
-        "http_date": "Sat, 26 Dec 2026 20:15:55 GMT",
+        "url": "https://www.bitstamp.net/api/v2/transactions/etheur/?time=minute",
+        "requested_at": "2026-12-26T22:49:30.537882+00:00",
+        "received_at": "2026-12-26T22:49:30.675060+00:00",
+        "http_date": "Sat, 26 Dec 2026 22:49:30 GMT",
         "cache_age": null,
-        "sha256": "17820952cff2f1483781f8f05a048bae77dd85ea1b6ba2deafdf2dc2e64d4248"
+        "sha256": "d09f046f09c757e4f504821acaf5b4cb3f1b3c299ed3afb36a66eb6f23a8b6d7"
       }
     },
     "status": "ok"
   },
   {
-    "exchange": "bitstamp",
-    "pair": "ETH/EUR",
-    "status": "invalid",
-    "error": "Missing book or trades",
-    "execution_eligible": false
-  },
-  {
     "exchange": "kraken",
     "pair": "BTC/EUR",
     "market_type": "spot",
-    "last": "46104.10000",
-    "bid": "46105.40000",
-    "ask": "46107.00000",
-    "spread": "1.60000",
-    "volume_24h_base": "594.22336981",
+    "last": "45998.20000",
+    "bid": "45991.40000",
+    "ask": "45996.10000",
+    "spread": "4.70000",
+    "volume_24h_base": "490.77724298",
     "volume_unit": "BTC",
     "ticker_timestamp": null,
     "ticker_time_semantics": "unavailable",
@@ -265,513 +253,513 @@
     "book_time_semantics": "unavailable; Kraken level timestamps are not snapshot timestamps",
     "bids": [
       [
-        "46105.40000",
-        "0.309",
-        1798316152
-      ],
-      [
-        "46104.60000",
-        "0.205",
-        1798316153
-      ],
-      [
-        "46104.50000",
-        "0.508",
-        1798316153
-      ],
-      [
-        "46100.50000",
-        "0.550",
-        1798316152
-      ],
-      [
-        "46098.80000",
+        "45991.40000",
         "0.001",
-        1798316147
+        1798325367
       ],
       [
-        "46098.30000",
-        "0.103",
-        1798316152
+        "45991.30000",
+        "0.478",
+        1798325367
       ],
       [
-        "46098.20000",
-        "0.030",
-        1798316146
+        "45991.00000",
+        "0.137",
+        1798325367
       ],
       [
-        "46095.70000",
+        "45985.70000",
+        "0.524",
+        1798325366
+      ],
+      [
+        "45984.30000",
         "0.011",
-        1798316143
+        1798325367
       ],
       [
-        "46094.50000",
-        "0.020",
-        1798316151
-      ],
-      [
-        "46094.00000",
-        "0.001",
-        1798316146
-      ],
-      [
-        "46093.80000",
-        "0.555",
-        1798316149
-      ],
-      [
-        "46091.60000",
-        "0.001",
-        1798316147
-      ],
-      [
-        "46090.90000",
-        "0.046",
-        1798316154
-      ],
-      [
-        "46090.40000",
-        "0.459",
-        1798316154
-      ],
-      [
-        "46090.30000",
-        "0.710",
-        1798316152
-      ],
-      [
-        "46089.80000",
-        "0.028",
-        1798316146
-      ],
-      [
-        "46089.50000",
-        "0.002",
-        1798316141
-      ],
-      [
-        "46089.20000",
-        "0.001",
-        1798316139
-      ],
-      [
-        "46088.20000",
+        "45982.10000",
         "0.055",
-        1798316146
+        1798325367
       ],
       [
-        "46088.00000",
-        "0.002",
-        1798316149
+        "45981.80000",
+        "0.539",
+        1798325367
+      ],
+      [
+        "45981.50000",
+        "0.678",
+        1798325367
+      ],
+      [
+        "45976.30000",
+        "0.613",
+        1798325367
+      ],
+      [
+        "45975.40000",
+        "0.376",
+        1798325366
+      ],
+      [
+        "45974.90000",
+        "0.030",
+        1798325367
+      ],
+      [
+        "45974.10000",
+        "0.103",
+        1798325365
+      ],
+      [
+        "45973.70000",
+        "0.153",
+        1798325365
+      ],
+      [
+        "45973.40000",
+        "0.028",
+        1798325367
+      ],
+      [
+        "45973.10000",
+        "0.996",
+        1798325366
+      ],
+      [
+        "45972.80000",
+        "0.218",
+        1798325365
+      ],
+      [
+        "45972.60000",
+        "0.084",
+        1798325367
+      ],
+      [
+        "45971.70000",
+        "0.643",
+        1798325367
+      ],
+      [
+        "45967.10000",
+        "0.950",
+        1798325358
+      ],
+      [
+        "45964.90000",
+        "0.041",
+        1798325357
       ]
     ],
     "asks": [
       [
-        "46107.00000",
-        "0.326",
-        1798316153
+        "45996.10000",
+        "0.001",
+        1798325367
       ],
       [
-        "46108.40000",
-        "0.548",
-        1798316149
-      ],
-      [
-        "46110.30000",
+        "45996.20000",
         "0.030",
-        1798316149
+        1798325367
       ],
       [
-        "46110.40000",
-        "0.153",
-        1798316149
+        "45996.40000",
+        "0.100",
+        1798325367
       ],
       [
-        "46110.80000",
-        "0.001",
-        1798316152
+        "45996.50000",
+        "0.100",
+        1798325367
       ],
       [
-        "46111.20000",
-        "0.021",
-        1798316151
+        "45996.60000",
+        "0.100",
+        1798325367
       ],
       [
-        "46111.90000",
-        "0.475",
-        1798316150
+        "45998.10000",
+        "0.108",
+        1798325367
       ],
       [
-        "46112.40000",
-        "0.678",
-        1798316153
+        "45998.20000",
+        "0.100",
+        1798325367
       ],
       [
-        "46114.20000",
-        "0.084",
-        1798316149
+        "45998.30000",
+        "0.481",
+        1798325367
       ],
       [
-        "46115.10000",
-        "0.011",
-        1798316148
+        "45998.90000",
+        "0.100",
+        1798325366
       ],
       [
-        "46115.60000",
-        "0.001",
-        1798316146
+        "45999.60000",
+        "0.100",
+        1798325365
       ],
       [
-        "46118.60000",
+        "45999.80000",
         "0.103",
-        1798316149
+        1798325365
       ],
       [
-        "46120.60000",
-        "0.329",
-        1798316152
+        "45999.90000",
+        "0.100",
+        1798325365
       ],
       [
-        "46120.70000",
-        "0.943",
-        1798316147
-      ],
-      [
-        "46121.80000",
-        "1.204",
-        1798316149
-      ],
-      [
-        "46122.80000",
+        "46000.00000",
         "0.001",
-        1798316137
+        1798325367
       ],
       [
-        "46123.00000",
-        "0.002",
-        1798316149
+        "46004.20000",
+        "0.716",
+        1798325367
       ],
       [
-        "46123.30000",
-        "0.002",
-        1798316147
+        "46004.30000",
+        "0.011",
+        1798325367
       ],
       [
-        "46124.70000",
-        "0.001",
-        1798316142
+        "46004.90000",
+        "0.153",
+        1798325365
       ],
       [
-        "46125.10000",
-        "0.002",
-        1798316151
+        "46005.60000",
+        "0.471",
+        1798325367
+      ],
+      [
+        "46009.60000",
+        "0.173",
+        1798325367
+      ],
+      [
+        "46009.70000",
+        "0.427",
+        1798325367
+      ],
+      [
+        "46009.80000",
+        "0.603",
+        1798325359
       ]
     ],
     "book_levels_retained": 20,
     "trades": [
       {
-        "id": "112020014",
-        "price": "46104.10000",
-        "amount": "0.00021689",
-        "timestamp": 1798316151.124302
+        "id": "112021336",
+        "price": "45998.20000",
+        "amount": "0.00045572",
+        "timestamp": 1798325365.0367107
       },
       {
-        "id": "112020013",
-        "price": "46108.90000",
-        "amount": "0.00021607",
-        "timestamp": 1798316134.1486764
+        "id": "112021335",
+        "price": "45996.50000",
+        "amount": "0.00006944",
+        "timestamp": 1798325351.4552143
       },
       {
-        "id": "112020012",
-        "price": "46109.20000",
-        "amount": "0.00210804",
-        "timestamp": 1798316133.682757
+        "id": "112021334",
+        "price": "45994.20000",
+        "amount": "0.01033174",
+        "timestamp": 1798325345.6149607
       },
       {
-        "id": "112020011",
-        "price": "46103.40000",
-        "amount": "0.00197821",
-        "timestamp": 1798316126.3389122
+        "id": "112021331",
+        "price": "45994.30000",
+        "amount": "0.00017328",
+        "timestamp": 1798325313.1373262
       },
       {
-        "id": "112020010",
-        "price": "46111.10000",
-        "amount": "0.01471230",
-        "timestamp": 1798316126.0192337
+        "id": "112021332",
+        "price": "45999.60000",
+        "amount": "0.00020306",
+        "timestamp": 1798325313.1373262
       },
       {
-        "id": "112020009",
-        "price": "46117.80000",
+        "id": "112021333",
+        "price": "45999.70000",
+        "amount": "0.00008366",
+        "timestamp": 1798325313.1373262
+      },
+      {
+        "id": "112021330",
+        "price": "45991.00000",
+        "amount": "0.00010000",
+        "timestamp": 1798325283.0508451
+      },
+      {
+        "id": "112021329",
+        "price": "45988.00000",
+        "amount": "0.00858043",
+        "timestamp": 1798325282.4892526
+      },
+      {
+        "id": "112021328",
+        "price": "45981.70000",
+        "amount": "0.00435064",
+        "timestamp": 1798325273.6267362
+      },
+      {
+        "id": "112021327",
+        "price": "45969.60000",
         "amount": "0.00006019",
-        "timestamp": 1798316117.7150447
+        "timestamp": 1798325267.7148995
       },
       {
-        "id": "112020008",
-        "price": "46114.50000",
-        "amount": "0.00941660",
-        "timestamp": 1798316111.395549
+        "id": "112021326",
+        "price": "45959.80000",
+        "amount": "0.00012000",
+        "timestamp": 1798325257.0711634
       },
       {
-        "id": "112020007",
-        "price": "46121.60000",
-        "amount": "0.00870341",
-        "timestamp": 1798316105.4607008
+        "id": "112021325",
+        "price": "45947.40000",
+        "amount": "0.00633240",
+        "timestamp": 1798325225.032067
       },
       {
-        "id": "112020006",
-        "price": "46123.70000",
-        "amount": "0.00062787",
-        "timestamp": 1798316102.7398298
+        "id": "112021324",
+        "price": "45948.60000",
+        "amount": "0.16273201",
+        "timestamp": 1798325214.2776108
       },
       {
-        "id": "112020005",
-        "price": "46125.10000",
-        "amount": "0.00216690",
-        "timestamp": 1798316102.1824696
-      },
-      {
-        "id": "112020004",
-        "price": "46125.10000",
-        "amount": "0.00021669",
-        "timestamp": 1798316102.1409764
-      },
-      {
-        "id": "112020003",
-        "price": "46118.70000",
-        "amount": "0.00197447",
-        "timestamp": 1798316071.9599419
-      },
-      {
-        "id": "112020002",
-        "price": "46117.10000",
-        "amount": "0.00032526",
-        "timestamp": 1798316053.5816903
-      },
-      {
-        "id": "112020001",
-        "price": "46078.10000",
-        "amount": "0.00049361",
-        "timestamp": 1798316032.3956037
-      },
-      {
-        "id": "112019999",
-        "price": "46080.50000",
-        "amount": "0.00040568",
-        "timestamp": 1798316031.8769276
-      },
-      {
-        "id": "112020000",
-        "price": "46080.80000",
-        "amount": "0.09959432",
-        "timestamp": 1798316031.8769276
-      },
-      {
-        "id": "112019995",
-        "price": "46062.80000",
-        "amount": "0.00020000",
-        "timestamp": 1798316030.7277126
-      },
-      {
-        "id": "112019996",
-        "price": "46060.40000",
-        "amount": "0.00020000",
-        "timestamp": 1798316030.7277126
-      },
-      {
-        "id": "112019997",
-        "price": "46059.30000",
-        "amount": "0.00010855",
-        "timestamp": 1798316030.7277126
-      },
-      {
-        "id": "112019998",
-        "price": "46056.70000",
-        "amount": "0.21883206",
-        "timestamp": 1798316030.7277126
-      },
-      {
-        "id": "112019993",
-        "price": "46067.10000",
-        "amount": "0.00040000",
-        "timestamp": 1798316030.7191997
-      },
-      {
-        "id": "112019994",
-        "price": "46065.20000",
-        "amount": "0.00020000",
-        "timestamp": 1798316030.7191997
-      },
-      {
-        "id": "112019991",
-        "price": "46068.20000",
-        "amount": "0.00040000",
-        "timestamp": 1798316030.7167182
-      },
-      {
-        "id": "112019992",
-        "price": "46067.10000",
-        "amount": "0.00437932",
-        "timestamp": 1798316030.7167182
-      },
-      {
-        "id": "112019987",
-        "price": "46074.80000",
-        "amount": "0.00020000",
-        "timestamp": 1798316030.7054942
-      },
-      {
-        "id": "112019988",
-        "price": "46072.40000",
-        "amount": "0.00020000",
-        "timestamp": 1798316030.7054942
-      },
-      {
-        "id": "112019989",
-        "price": "46070.00000",
-        "amount": "0.00020000",
-        "timestamp": 1798316030.7054942
-      },
-      {
-        "id": "112019990",
-        "price": "46068.20000",
-        "amount": "0.00196084",
-        "timestamp": 1798316030.7054942
-      },
-      {
-        "id": "112019986",
-        "price": "46080.80000",
-        "amount": "0.00010850",
-        "timestamp": 1798316030.6928656
-      },
-      {
-        "id": "112019985",
-        "price": "46082.00000",
-        "amount": "0.00020000",
-        "timestamp": 1798316030.6915812
-      },
-      {
-        "id": "112019984",
-        "price": "46084.40000",
-        "amount": "0.00020000",
-        "timestamp": 1798316030.687935
-      },
-      {
-        "id": "112019982",
-        "price": "46088.60000",
-        "amount": "0.00021698",
-        "timestamp": 1798316030.6706393
-      },
-      {
-        "id": "112019983",
-        "price": "46088.00000",
-        "amount": "0.04452341",
-        "timestamp": 1798316030.6706393
-      },
-      {
-        "id": "112019979",
-        "price": "46094.00000",
-        "amount": "0.00020000",
-        "timestamp": 1798316024.1314867
-      },
-      {
-        "id": "112019980",
-        "price": "46093.80000",
-        "amount": "0.00006000",
-        "timestamp": 1798316024.1314867
-      },
-      {
-        "id": "112019981",
-        "price": "46091.60000",
-        "amount": "0.00020000",
-        "timestamp": 1798316024.1314867
-      },
-      {
-        "id": "112019976",
-        "price": "46103.60000",
-        "amount": "0.00020000",
-        "timestamp": 1798316024.1156542
-      },
-      {
-        "id": "112019977",
-        "price": "46101.20000",
-        "amount": "0.00020000",
-        "timestamp": 1798316024.1156542
-      },
-      {
-        "id": "112019978",
-        "price": "46098.80000",
-        "amount": "0.00020000",
-        "timestamp": 1798316024.1156542
-      },
-      {
-        "id": "112019975",
-        "price": "46107.50000",
-        "amount": "0.01447944",
-        "timestamp": 1798316024.092773
-      },
-      {
-        "id": "112019974",
-        "price": "46110.00000",
-        "amount": "0.01812107",
-        "timestamp": 1798316024.0779018
-      },
-      {
-        "id": "112019973",
-        "price": "46110.00000",
+        "id": "112021323",
+        "price": "45947.10000",
         "amount": "0.00100295",
-        "timestamp": 1798316022.9590254
+        "timestamp": 1798325202.9590235
       },
       {
-        "id": "112019970",
-        "price": "46123.20000",
-        "amount": "0.00555468",
-        "timestamp": 1798316021.2100613
+        "id": "112021322",
+        "price": "45945.50000",
+        "amount": "0.00087048",
+        "timestamp": 1798325198.38197
       },
       {
-        "id": "112019971",
-        "price": "46123.00000",
-        "amount": "0.00196756",
-        "timestamp": 1798316021.2100613
+        "id": "112021321",
+        "price": "45938.50000",
+        "amount": "0.00123208",
+        "timestamp": 1798325194.5084288
       },
       {
-        "id": "112019972",
-        "price": "46123.00000",
-        "amount": "0.00013008",
-        "timestamp": 1798316021.2100613
-      },
-      {
-        "id": "112019969",
-        "price": "46131.50000",
+        "id": "112021320",
+        "price": "45947.70000",
         "amount": "0.00006945",
-        "timestamp": 1798315991.4551961
+        "timestamp": 1798325171.4554875
       },
       {
-        "id": "112019968",
-        "price": "46131.50000",
-        "amount": "0.03251574",
-        "timestamp": 1798315989.1906488
+        "id": "112021319",
+        "price": "45953.20000",
+        "amount": "0.00019637",
+        "timestamp": 1798325167.0257034
       },
       {
-        "id": "112019967",
-        "price": "46135.30000",
-        "amount": "0.00309764",
-        "timestamp": 1798315982.7329688
+        "id": "112021318",
+        "price": "45954.20000",
+        "amount": "0.01453842",
+        "timestamp": 1798325162.5663404
       },
       {
-        "id": "112019966",
-        "price": "46133.00000",
-        "amount": "0.00187267",
-        "timestamp": 1798315981.4533076
+        "id": "112021317",
+        "price": "45954.50000",
+        "amount": "0.00103363",
+        "timestamp": 1798325158.2399695
       },
       {
-        "id": "112019965",
-        "price": "46146.80000",
-        "amount": "0.00346980",
-        "timestamp": 1798315940.221487
+        "id": "112021316",
+        "price": "45947.20000",
+        "amount": "0.00026790",
+        "timestamp": 1798325151.042019
+      },
+      {
+        "id": "112021315",
+        "price": "45948.20000",
+        "amount": "0.00348069",
+        "timestamp": 1798325142.5967598
+      },
+      {
+        "id": "112021314",
+        "price": "45950.80000",
+        "amount": "0.00105548",
+        "timestamp": 1798325136.1366062
+      },
+      {
+        "id": "112021312",
+        "price": "45936.50000",
+        "amount": "0.00040696",
+        "timestamp": 1798325105.3781416
+      },
+      {
+        "id": "112021313",
+        "price": "45936.50000",
+        "amount": "0.00380246",
+        "timestamp": 1798325105.3781416
+      },
+      {
+        "id": "112021311",
+        "price": "45933.40000",
+        "amount": "0.00064290",
+        "timestamp": 1798325102.6838398
+      },
+      {
+        "id": "112021310",
+        "price": "45934.50000",
+        "amount": "0.00013106",
+        "timestamp": 1798325101.8096383
+      },
+      {
+        "id": "112021309",
+        "price": "45934.60000",
+        "amount": "0.00017481",
+        "timestamp": 1798325101.5285704
+      },
+      {
+        "id": "112021308",
+        "price": "45930.50000",
+        "amount": "0.00021772",
+        "timestamp": 1798325092.1949441
+      },
+      {
+        "id": "112021307",
+        "price": "45931.90000",
+        "amount": "0.00958136",
+        "timestamp": 1798325058.8115678
+      },
+      {
+        "id": "112021306",
+        "price": "45941.70000",
+        "amount": "0.00026790",
+        "timestamp": 1798325050.1758938
+      },
+      {
+        "id": "112021303",
+        "price": "45932.90000",
+        "amount": "0.02937000",
+        "timestamp": 1798325045.798179
+      },
+      {
+        "id": "112021304",
+        "price": "45933.00000",
+        "amount": "0.00119739",
+        "timestamp": 1798325045.798179
+      },
+      {
+        "id": "112021305",
+        "price": "45934.20000",
+        "amount": "0.00165393",
+        "timestamp": 1798325045.798179
+      },
+      {
+        "id": "112021302",
+        "price": "45921.50000",
+        "amount": "0.00100295",
+        "timestamp": 1798325022.9584398
+      },
+      {
+        "id": "112021301",
+        "price": "45915.60000",
+        "amount": "0.00217786",
+        "timestamp": 1798325007.0116816
+      },
+      {
+        "id": "112021300",
+        "price": "45918.30000",
+        "amount": "0.00006944",
+        "timestamp": 1798324991.4556873
+      },
+      {
+        "id": "112021298",
+        "price": "45920.10000",
+        "amount": "0.00040714",
+        "timestamp": 1798324971.6314516
+      },
+      {
+        "id": "112021299",
+        "price": "45920.10000",
+        "amount": "0.01037681",
+        "timestamp": 1798324971.6314516
+      },
+      {
+        "id": "112021297",
+        "price": "45922.60000",
+        "amount": "0.00006019",
+        "timestamp": 1798324962.7148092
+      },
+      {
+        "id": "112021296",
+        "price": "45912.80000",
+        "amount": "0.00252946",
+        "timestamp": 1798324961.267725
+      },
+      {
+        "id": "112021295",
+        "price": "45921.30000",
+        "amount": "0.01973787",
+        "timestamp": 1798324924.7830787
+      },
+      {
+        "id": "112021294",
+        "price": "45923.40000",
+        "amount": "0.00313428",
+        "timestamp": 1798324922.9038987
+      },
+      {
+        "id": "112021293",
+        "price": "45911.30000",
+        "amount": "0.00215633",
+        "timestamp": 1798324918.3506112
+      },
+      {
+        "id": "112021292",
+        "price": "45920.20000",
+        "amount": "0.00006000",
+        "timestamp": 1798324868.117081
+      },
+      {
+        "id": "112021291",
+        "price": "45920.20000",
+        "amount": "0.00191267",
+        "timestamp": 1798324863.3162277
+      },
+      {
+        "id": "112021290",
+        "price": "45902.90000",
+        "amount": "0.00100296",
+        "timestamp": 1798324842.9588926
+      },
+      {
+        "id": "112021289",
+        "price": "45899.70000",
+        "amount": "0.00223570",
+        "timestamp": 1798324823.9765399
+      },
+      {
+        "id": "112021288",
+        "price": "45904.90000",
+        "amount": "0.00006945",
+        "timestamp": 1798324811.455874
+      },
+      {
+        "id": "112021287",
+        "price": "45904.80000",
+        "amount": "0.00618471",
+        "timestamp": 1798324805.7660728
       }
     ],
-    "latest_trade_timestamp": 1798316151.124302,
-    "freshness_checked_at": "2026-12-26T20:15:55.980782+00:00",
+    "latest_trade_timestamp": 1798325365.0367107,
+    "freshness_checked_at": "2026-12-26T22:49:28.851610+00:00",
     "freshness_blockers": [
       "book_time_missing_stale_or_future",
       "ticker_has_no_event_timestamp"
@@ -782,27 +770,27 @@
     "provenance": {
       "ticker": {
         "url": "https://api.kraken.com/0/public/Ticker?pair=XBTEUR",
-        "requested_at": "2026-12-26T20:15:54.657810+00:00",
-        "received_at": "2026-12-26T20:15:54.705226+00:00",
-        "http_date": "Sat, 26 Dec 2026 20:15:54 GMT",
+        "requested_at": "2026-12-26T22:49:27.507165+00:00",
+        "received_at": "2026-12-26T22:49:27.556693+00:00",
+        "http_date": "Sat, 26 Dec 2026 22:49:27 GMT",
         "cache_age": "0",
-        "sha256": "fa4d52b9731683e1b4a5ce318b4cd7732044c6267302616e8e14852a4d2c9795"
+        "sha256": "f454ceb7f3eeac9074f5d486caf333b2acc88173d501a6ab3a04d5e94877bf58"
       },
       "book": {
         "url": "https://api.kraken.com/0/public/Depth?pair=XBTEUR&count=20",
-        "requested_at": "2026-12-26T20:15:55.055381+00:00",
-        "received_at": "2026-12-26T20:15:55.104950+00:00",
-        "http_date": "Sat, 26 Dec 2026 20:15:55 GMT",
-        "cache_age": "0",
-        "sha256": "f29dc8728ae14ae19f87963e789db4350713b16801c504e71d541f1ee64b9c70"
+        "requested_at": "2026-12-26T22:49:27.906810+00:00",
+        "received_at": "2026-12-26T22:49:28.017766+00:00",
+        "http_date": "Sat, 26 Dec 2026 22:49:28 GMT",
+        "cache_age": null,
+        "sha256": "083fb929af85a62c4b728808c728dade7ca57b9e297146f873ed7aab3284c61d"
       },
       "trades": {
         "url": "https://api.kraken.com/0/public/Trades?pair=XBTEUR&count=50",
-        "requested_at": "2026-12-26T20:15:55.455073+00:00",
-        "received_at": "2026-12-26T20:15:55.630662+00:00",
-        "http_date": "Sat, 26 Dec 2026 20:15:55 GMT",
+        "requested_at": "2026-12-26T22:49:28.367875+00:00",
+        "received_at": "2026-12-26T22:49:28.501450+00:00",
+        "http_date": "Sat, 26 Dec 2026 22:49:28 GMT",
         "cache_age": null,
-        "sha256": "390652ccf1e1dddf4baef69da454292a29aa4c050894d00ae285539626a3e795"
+        "sha256": "5928c91005c8f578eb47737a1aa0f0230bbd3018cc75dbd8af3294c7d899c854"
       }
     },
     "status": "ok"
@@ -811,11 +799,11 @@
     "exchange": "kraken",
     "pair": "ETH/EUR",
     "market_type": "spot",
-    "last": "1471.49000",
-    "bid": "1471.53000",
-    "ask": "1471.62000",
-    "spread": "0.09000",
-    "volume_24h_base": "11259.62972013",
+    "last": "1470.16000",
+    "bid": "1471.84000",
+    "ask": "1471.96000",
+    "spread": "0.12000",
+    "volume_24h_base": "8247.83313518",
     "volume_unit": "ETH",
     "ticker_timestamp": null,
     "ticker_time_semantics": "unavailable",
@@ -823,513 +811,513 @@
     "book_time_semantics": "unavailable; Kraken level timestamps are not snapshot timestamps",
     "bids": [
       [
+        "1471.84000",
+        "9.522",
+        1798325366
+      ],
+      [
+        "1471.78000",
+        "6.349",
+        1798325366
+      ],
+      [
+        "1471.77000",
+        "15.871",
+        1798325366
+      ],
+      [
+        "1471.76000",
+        "9.523",
+        1798325365
+      ],
+      [
+        "1471.71000",
+        "31.743",
+        1798325366
+      ],
+      [
+        "1471.63000",
+        "11.543",
+        1798325368
+      ],
+      [
+        "1471.62000",
+        "28.005",
+        1798325368
+      ],
+      [
+        "1471.54000",
+        "32.353",
+        1798325367
+      ],
+      [
         "1471.53000",
-        "9.525",
-        1798316155
+        "31.747",
+        1798325367
       ],
       [
-        "1471.50000",
-        "6.350",
-        1798316155
+        "1471.52000",
+        "0.136",
+        1798325368
       ],
       [
-        "1471.49000",
-        "15.874",
-        1798316155
+        "1471.39000",
+        "1.484",
+        1798325365
       ],
       [
-        "1471.44000",
-        "31.749",
-        1798316155
+        "1471.37000",
+        "30.195",
+        1798325365
       ],
       [
-        "1471.43000",
-        "0.004",
-        1798316154
+        "1471.32000",
+        "1.093",
+        1798325368
       ],
       [
-        "1471.29000",
-        "11.539",
-        1798316155
-      ],
-      [
-        "1471.28000",
-        "31.752",
-        1798316154
-      ],
-      [
-        "1471.27000",
-        "0.004",
-        1798316155
+        "1471.30000",
+        "1.113",
+        1798325368
       ],
       [
         "1471.25000",
-        "1.484",
-        1798316152
+        "3.060",
+        1798325365
       ],
       [
-        "1471.24000",
-        "1.113",
-        1798316152
+        "1471.21000",
+        "31.754",
+        1798325361
       ],
       [
-        "1471.17000",
-        "31.755",
-        1798316155
-      ],
-      [
-        "1471.14000",
-        "0.360",
-        1798316151
-      ],
-      [
-        "1471.11000",
-        "0.344",
-        1798316148
-      ],
-      [
-        "1471.08000",
-        "0.136",
-        1798316148
-      ],
-      [
-        "1471.03000",
-        "0.004",
-        1798316137
-      ],
-      [
-        "1470.97000",
-        "0.034",
-        1798316135
-      ],
-      [
-        "1470.95000",
-        "3.064",
-        1798316153
-      ],
-      [
-        "1470.94000",
-        "31.760",
-        1798316149
-      ],
-      [
-        "1470.91000",
+        "1471.04000",
         "1.283",
-        1798316148
+        1798325365
       ],
       [
-        "1470.87000",
-        "0.004",
-        1798316137
+        "1471.02000",
+        "3.604",
+        1798325368
+      ],
+      [
+        "1470.99000",
+        "11.543",
+        1798325368
+      ],
+      [
+        "1470.98000",
+        "31.759",
+        1798325367
       ]
     ],
     "asks": [
       [
-        "1471.62000",
-        "1.093",
-        1798316155
-      ],
-      [
-        "1471.70000",
+        "1471.96000",
         "1.484",
-        1798316155
-      ],
-      [
-        "1471.72000",
-        "9.523",
-        1798316155
-      ],
-      [
-        "1471.75000",
-        "0.004",
-        1798316155
-      ],
-      [
-        "1471.76000",
-        "0.136",
-        1798316155
-      ],
-      [
-        "1471.77000",
-        "6.755",
-        1798316155
-      ],
-      [
-        "1471.78000",
-        "15.871",
-        1798316152
-      ],
-      [
-        "1471.82000",
-        "2.016",
-        1798316155
-      ],
-      [
-        "1471.83000",
-        "15.875",
-        1798316155
-      ],
-      [
-        "1471.84000",
-        "31.741",
-        1798316155
-      ],
-      [
-        "1471.86000",
-        "0.340",
-        1798316155
-      ],
-      [
-        "1471.89000",
-        "0.013",
-        1798316152
-      ],
-      [
-        "1471.91000",
-        "0.004",
-        1798316154
-      ],
-      [
-        "1471.95000",
-        "1.113",
-        1798316153
+        1798325368
       ],
       [
         "1471.97000",
-        "3.060",
-        1798316155
-      ],
-      [
-        "1471.99000",
-        "13.129",
-        1798316155
-      ],
-      [
-        "1472.00000",
-        "31.737",
-        1798316152
+        "9.522",
+        1798325365
       ],
       [
         "1472.01000",
-        "31.425",
-        1798316155
+        "15.869",
+        1798325365
       ],
       [
-        "1472.03000",
+        "1472.06000",
+        "15.868",
+        1798325366
+      ],
+      [
+        "1472.16000",
+        "3.060",
+        1798325367
+      ],
+      [
+        "1472.18000",
+        "8.706",
+        1798325368
+      ],
+      [
+        "1472.19000",
+        "31.733",
+        1798325364
+      ],
+      [
+        "1472.20000",
+        "1.113",
+        1798325368
+      ],
+      [
+        "1472.22000",
+        "1.093",
+        1798325368
+      ],
+      [
+        "1472.27000",
+        "31.888",
+        1798325368
+      ],
+      [
+        "1472.28000",
         "0.032",
-        1798316154
+        1798325367
       ],
       [
-        "1472.08000",
-        "0.300",
-        1798316154
+        "1472.33000",
+        "1.587",
+        1798325368
+      ],
+      [
+        "1472.34000",
+        "11.543",
+        1798325369
+      ],
+      [
+        "1472.35000",
+        "31.729",
+        1798325358
+      ],
+      [
+        "1472.36000",
+        "31.747",
+        1798325368
+      ],
+      [
+        "1472.55000",
+        "3.396",
+        1798325365
+      ],
+      [
+        "1472.58000",
+        "0.034",
+        1798325365
+      ],
+      [
+        "1472.59000",
+        "31.724",
+        1798325360
+      ],
+      [
+        "1472.64000",
+        "14.986",
+        1798325362
+      ],
+      [
+        "1472.66000",
+        "31.723",
+        1798325367
       ]
     ],
     "book_levels_retained": 20,
     "trades": [
       {
-        "id": "57588232",
-        "price": "1471.49000",
-        "amount": "0.02337154",
-        "timestamp": 1798316124.438217
+        "id": "57588784",
+        "price": "1470.16000",
+        "amount": "0.06208168",
+        "timestamp": 1798325236.257782
       },
       {
-        "id": "57588231",
-        "price": "1471.89000",
-        "amount": "0.40482701",
-        "timestamp": 1798316113.6016743
+        "id": "57588783",
+        "price": "1470.46000",
+        "amount": "0.02287034",
+        "timestamp": 1798325226.228114
       },
       {
-        "id": "57588230",
-        "price": "1472.06000",
-        "amount": "0.01410948",
-        "timestamp": 1798316047.83894
+        "id": "57588782",
+        "price": "1470.30000",
+        "amount": "0.06535401",
+        "timestamp": 1798325221.7515042
       },
       {
-        "id": "57588229",
-        "price": "1471.43000",
-        "amount": "0.00400000",
-        "timestamp": 1798316024.1570127
+        "id": "57588781",
+        "price": "1470.13000",
+        "amount": "0.01565103",
+        "timestamp": 1798325213.3815737
       },
       {
-        "id": "57588226",
-        "price": "1471.67000",
-        "amount": "0.00400000",
-        "timestamp": 1798316024.1550443
+        "id": "57588780",
+        "price": "1469.98000",
+        "amount": "0.00444411",
+        "timestamp": 1798325167.4511254
       },
       {
-        "id": "57588227",
-        "price": "1471.59000",
-        "amount": "0.00400000",
-        "timestamp": 1798316024.1550443
+        "id": "57588779",
+        "price": "1470.05000",
+        "amount": "0.03932071",
+        "timestamp": 1798325164.7276368
       },
       {
-        "id": "57588228",
-        "price": "1471.51000",
-        "amount": "0.00400000",
-        "timestamp": 1798316024.1550443
+        "id": "57588778",
+        "price": "1469.67000",
+        "amount": "0.41045327",
+        "timestamp": 1798325133.0336761
       },
       {
-        "id": "57588225",
-        "price": "1472.00000",
-        "amount": "0.06740489",
-        "timestamp": 1798316024.0776172
+        "id": "57588777",
+        "price": "1469.11000",
+        "amount": "0.06783675",
+        "timestamp": 1798325067.3494499
       },
       {
-        "id": "57588224",
-        "price": "1472.63000",
-        "amount": "0.03241793",
-        "timestamp": 1798315999.1962812
+        "id": "57588776",
+        "price": "1469.22000",
+        "amount": "0.05613701",
+        "timestamp": 1798325043.4268053
       },
       {
-        "id": "57588223",
-        "price": "1472.32000",
-        "amount": "7.19669552",
-        "timestamp": 1798315968.4676576
+        "id": "57588775",
+        "price": "1468.85000",
+        "amount": "0.06743371",
+        "timestamp": 1798325009.4762652
       },
       {
-        "id": "57588221",
-        "price": "1472.63000",
-        "amount": "0.00400000",
-        "timestamp": 1798315964.462201
+        "id": "57588774",
+        "price": "1469.02000",
+        "amount": "0.08033251",
+        "timestamp": 1798324982.4612625
       },
       {
-        "id": "57588222",
-        "price": "1472.61000",
-        "amount": "0.61241251",
-        "timestamp": 1798315964.462201
+        "id": "57588772",
+        "price": "1468.84000",
+        "amount": "0.01272382",
+        "timestamp": 1798324932.666773
       },
       {
-        "id": "57588220",
-        "price": "1472.95000",
-        "amount": "0.06590176",
-        "timestamp": 1798315962.0069735
+        "id": "57588773",
+        "price": "1468.82000",
+        "amount": "0.19079238",
+        "timestamp": 1798324932.666773
       },
       {
-        "id": "57588219",
-        "price": "1473.58000",
-        "amount": "0.00736916",
-        "timestamp": 1798315913.7823794
+        "id": "57588771",
+        "price": "1469.12000",
+        "amount": "0.06883428",
+        "timestamp": 1798324925.451325
       },
       {
-        "id": "57588218",
-        "price": "1473.48000",
-        "amount": "0.02530065",
-        "timestamp": 1798315888.0355792
+        "id": "57588770",
+        "price": "1468.67000",
+        "amount": "0.59213362",
+        "timestamp": 1798324919.082449
       },
       {
-        "id": "57588217",
-        "price": "1473.24000",
-        "amount": "0.19236064",
-        "timestamp": 1798315887.954547
+        "id": "57588769",
+        "price": "1468.49000",
+        "amount": "0.12552481",
+        "timestamp": 1798324887.2466016
       },
       {
-        "id": "57588215",
-        "price": "1472.90000",
-        "amount": "0.00633750",
-        "timestamp": 1798315799.906554
+        "id": "57588768",
+        "price": "1468.58000",
+        "amount": "0.03092866",
+        "timestamp": 1798324880.2959635
       },
       {
-        "id": "57588216",
-        "price": "1472.91000",
-        "amount": "0.00043720",
-        "timestamp": 1798315799.906554
+        "id": "57588767",
+        "price": "1468.32000",
+        "amount": "0.01570270",
+        "timestamp": 1798324858.5411868
       },
       {
-        "id": "57588214",
-        "price": "1473.15000",
-        "amount": "0.61621876",
-        "timestamp": 1798315762.8868742
+        "id": "57588766",
+        "price": "1467.66000",
+        "amount": "0.06570805",
+        "timestamp": 1798324769.973307
       },
       {
-        "id": "57588212",
-        "price": "1473.14000",
-        "amount": "0.00633884",
-        "timestamp": 1798315760.3913314
+        "id": "57588765",
+        "price": "1467.36000",
+        "amount": "0.04124487",
+        "timestamp": 1798324743.329326
       },
       {
-        "id": "57588213",
-        "price": "1473.13000",
-        "amount": "0.09366116",
-        "timestamp": 1798315760.3913314
+        "id": "57588764",
+        "price": "1467.10000",
+        "amount": "0.62378843",
+        "timestamp": 1798324700.4051383
       },
       {
-        "id": "57588211",
-        "price": "1473.39000",
-        "amount": "0.00200000",
-        "timestamp": 1798315731.6863403
+        "id": "57588763",
+        "price": "1466.61000",
+        "amount": "0.06888675",
+        "timestamp": 1798324683.31052
       },
       {
-        "id": "57588210",
-        "price": "1473.69000",
-        "amount": "0.00558834",
-        "timestamp": 1798315723.5733519
+        "id": "57588762",
+        "price": "1465.90000",
+        "amount": "0.02022735",
+        "timestamp": 1798324677.0628965
       },
       {
-        "id": "57588209",
-        "price": "1474.48000",
-        "amount": "0.00022302",
-        "timestamp": 1798315705.717396
+        "id": "57588761",
+        "price": "1465.90000",
+        "amount": "0.05529989",
+        "timestamp": 1798324677.0493543
       },
       {
-        "id": "57588208",
-        "price": "1474.59000",
-        "amount": "0.06618789",
-        "timestamp": 1798315691.0643146
+        "id": "57588759",
+        "price": "1466.53000",
+        "amount": "0.01274295",
+        "timestamp": 1798324643.0230877
       },
       {
-        "id": "57588207",
-        "price": "1474.77000",
-        "amount": "0.02815723",
-        "timestamp": 1798315626.0926855
+        "id": "57588760",
+        "price": "1466.48000",
+        "amount": "3.39193379",
+        "timestamp": 1798324643.0230877
       },
       {
-        "id": "57588206",
-        "price": "1475.11000",
-        "amount": "1.97682734",
-        "timestamp": 1798315615.0148125
+        "id": "57588758",
+        "price": "1467.52000",
+        "amount": "0.05488976",
+        "timestamp": 1798324629.743386
       },
       {
-        "id": "57588204",
-        "price": "1475.09000",
-        "amount": "1.44225231",
-        "timestamp": 1798315615.011769
+        "id": "57588757",
+        "price": "1467.23000",
+        "amount": "0.06549075",
+        "timestamp": 1798324596.5458443
       },
       {
-        "id": "57588205",
-        "price": "1475.11000",
-        "amount": "1.16208238",
-        "timestamp": 1798315615.011769
+        "id": "57588756",
+        "price": "1466.84000",
+        "amount": "0.00453984",
+        "timestamp": 1798324568.243479
       },
       {
-        "id": "57588203",
-        "price": "1475.09000",
-        "amount": "1.41866198",
-        "timestamp": 1798315615.0106192
+        "id": "57588755",
+        "price": "1466.71000",
+        "amount": "0.02526062",
+        "timestamp": 1798324564.6175113
       },
       {
-        "id": "57588202",
-        "price": "1475.09000",
-        "amount": "2.73825571",
-        "timestamp": 1798315615.0099883
+        "id": "57588754",
+        "price": "1466.74000",
+        "amount": "0.06293922",
+        "timestamp": 1798324564.5074193
       },
       {
-        "id": "57588201",
-        "price": "1475.00000",
-        "amount": "3.02733288",
-        "timestamp": 1798315572.9686644
+        "id": "57588753",
+        "price": "1465.81000",
+        "amount": "0.03257095",
+        "timestamp": 1798324536.0576758
       },
       {
-        "id": "57588200",
-        "price": "1475.03000",
-        "amount": "9.50139830",
-        "timestamp": 1798315566.2906127
+        "id": "57588752",
+        "price": "1465.91000",
+        "amount": "0.06521398",
+        "timestamp": 1798324519.0727146
       },
       {
-        "id": "57588199",
-        "price": "1475.44000",
-        "amount": "0.61113470",
-        "timestamp": 1798315540.7171822
+        "id": "57588751",
+        "price": "1465.89000",
+        "amount": "1.00000000",
+        "timestamp": 1798324489.3431752
       },
       {
-        "id": "57588198",
-        "price": "1475.38000",
-        "amount": "0.01409343",
-        "timestamp": 1798315513.0368152
+        "id": "57588750",
+        "price": "1466.44000",
+        "amount": "0.16481943",
+        "timestamp": 1798324444.8681083
       },
       {
-        "id": "57588197",
-        "price": "1475.50000",
-        "amount": "0.03676350",
-        "timestamp": 1798315497.6098738
+        "id": "57588749",
+        "price": "1466.17000",
+        "amount": "4.12158000",
+        "timestamp": 1798324442.3690355
       },
       {
-        "id": "57588196",
-        "price": "1475.96000",
-        "amount": "0.06503260",
-        "timestamp": 1798315440.9474537
+        "id": "57588748",
+        "price": "1465.38000",
+        "amount": "0.05490976",
+        "timestamp": 1798324423.8571293
       },
       {
-        "id": "57588195",
-        "price": "1475.93000",
-        "amount": "0.24581063",
-        "timestamp": 1798315433.1009715
+        "id": "57588746",
+        "price": "1464.41000",
+        "amount": "0.00637092",
+        "timestamp": 1798324383.2220588
       },
       {
-        "id": "57588194",
-        "price": "1476.02000",
-        "amount": "0.07907377",
-        "timestamp": 1798315428.2357411
+        "id": "57588747",
+        "price": "1464.42000",
+        "amount": "0.02809436",
+        "timestamp": 1798324383.2220588
       },
       {
-        "id": "57588193",
-        "price": "1475.82000",
-        "amount": "0.16867991",
-        "timestamp": 1798315389.8093894
+        "id": "57588745",
+        "price": "1465.22000",
+        "amount": "0.07575378",
+        "timestamp": 1798324326.6948025
       },
       {
-        "id": "57588192",
-        "price": "1475.94000",
-        "amount": "0.09833056",
-        "timestamp": 1798315387.228931
+        "id": "57588744",
+        "price": "1465.29000",
+        "amount": "0.07164877",
+        "timestamp": 1798324322.2437387
       },
       {
-        "id": "57588191",
-        "price": "1475.92000",
-        "amount": "0.03234547",
-        "timestamp": 1798315339.3342414
+        "id": "57588743",
+        "price": "1465.29000",
+        "amount": "0.68224458",
+        "timestamp": 1798324309.5931766
       },
       {
-        "id": "57588190",
-        "price": "1475.82000",
-        "amount": "0.03234547",
-        "timestamp": 1798315313.3600276
+        "id": "57588742",
+        "price": "1464.33000",
+        "amount": "0.11500396",
+        "timestamp": 1798324300.978444
       },
       {
-        "id": "57588189",
-        "price": "1475.81000",
-        "amount": "0.08781686",
-        "timestamp": 1798315310.2229393
+        "id": "57588741",
+        "price": "1464.31000",
+        "amount": "17.73027258",
+        "timestamp": 1798324300.9711778
       },
       {
-        "id": "57588188",
-        "price": "1476.25000",
-        "amount": "0.06709568",
-        "timestamp": 1798315265.319568
+        "id": "57588740",
+        "price": "1464.31000",
+        "amount": "8.10911342",
+        "timestamp": 1798324300.9668202
       },
       {
-        "id": "57588187",
-        "price": "1476.18000",
-        "amount": "0.73743187",
-        "timestamp": 1798315260.0310104
+        "id": "57588737",
+        "price": "1464.26000",
+        "amount": "0.03872410",
+        "timestamp": 1798324300.9524488
       },
       {
-        "id": "57588186",
-        "price": "1475.72000",
-        "amount": "0.34545849",
-        "timestamp": 1798315220.588811
+        "id": "57588738",
+        "price": "1464.26000",
+        "amount": "0.03870187",
+        "timestamp": 1798324300.9524488
       },
       {
-        "id": "57588185",
-        "price": "1476.73000",
-        "amount": "0.40000000",
-        "timestamp": 1798315176.4559028
+        "id": "57588739",
+        "price": "1464.27000",
+        "amount": "2.01518124",
+        "timestamp": 1798324300.9524488
       },
       {
-        "id": "57588184",
-        "price": "1476.83000",
-        "amount": "0.06595207",
-        "timestamp": 1798315120.1591198
+        "id": "57588736",
+        "price": "1464.17000",
+        "amount": "0.00637682",
+        "timestamp": 1798324300.941749
       },
       {
-        "id": "57588183",
-        "price": "1477.03000",
-        "amount": "0.09720492",
-        "timestamp": 1798315050.832794
+        "id": "57588735",
+        "price": "1464.16000",
+        "amount": "0.00409004",
+        "timestamp": 1798324287.3254507
       }
     ],
-    "latest_trade_timestamp": 1798316124.438217,
-    "freshness_checked_at": "2026-12-26T20:15:57.601967+00:00",
+    "latest_trade_timestamp": 1798325236.257782,
+    "freshness_checked_at": "2026-12-26T22:49:30.161444+00:00",
     "freshness_blockers": [
       "book_time_missing_stale_or_future",
       "ticker_has_no_event_timestamp"
@@ -1340,27 +1328,27 @@
     "provenance": {
       "ticker": {
         "url": "https://api.kraken.com/0/public/Ticker?pair=ETHEUR",
-        "requested_at": "2026-12-26T20:15:55.981174+00:00",
-        "received_at": "2026-12-26T20:15:56.153354+00:00",
-        "http_date": "Sat, 26 Dec 2026 20:15:56 GMT",
-        "cache_age": null,
-        "sha256": "33bc2095b9def040a8f42beec5d171ae946a486f38eef956cc8635f08383c215"
+        "requested_at": "2026-12-26T22:49:28.852069+00:00",
+        "received_at": "2026-12-26T22:49:28.878127+00:00",
+        "http_date": "Sat, 26 Dec 2026 22:49:28 GMT",
+        "cache_age": "0",
+        "sha256": "f3522cfb983bd12c413a05d593afbca05f045b70e282d2d9fd9ffc9c4e7f4c41"
       },
       "book": {
         "url": "https://api.kraken.com/0/public/Depth?pair=ETHEUR&count=20",
-        "requested_at": "2026-12-26T20:15:56.503444+00:00",
-        "received_at": "2026-12-26T20:15:56.732534+00:00",
-        "http_date": "Sat, 26 Dec 2026 20:15:56 GMT",
+        "requested_at": "2026-12-26T22:49:29.228248+00:00",
+        "received_at": "2026-12-26T22:49:29.348212+00:00",
+        "http_date": "Sat, 26 Dec 2026 22:49:29 GMT",
         "cache_age": null,
-        "sha256": "b9c7d45e2cbe340f9537e509bbc73fb02a2e82648e68b12ad084429afbdfbb32"
+        "sha256": "9d8059e529202402911558ea7af6efb1e8c679a52ad3dab0e05d794f7e85b39b"
       },
       "trades": {
         "url": "https://api.kraken.com/0/public/Trades?pair=ETHEUR&count=50",
-        "requested_at": "2026-12-26T20:15:57.082673+00:00",
-        "received_at": "2026-12-26T20:15:57.251817+00:00",
-        "http_date": "Sat, 26 Dec 2026 20:15:57 GMT",
+        "requested_at": "2026-12-26T22:49:29.698354+00:00",
+        "received_at": "2026-12-26T22:49:29.811302+00:00",
+        "http_date": "Sat, 26 Dec 2026 22:49:29 GMT",
         "cache_age": null,
-        "sha256": "fced8c3ac1d327f1eeb10b7de439c65fb7335b04ddf987c6dea2cd8a78464b28"
+        "sha256": "014bf7f2227a62d11312975acc405499d12da91d19209a905a02b77f5e27b78a"
       }
     },
     "status": "ok"
@@ -1369,525 +1357,525 @@
     "exchange": "coinbase",
     "pair": "BTC/EUR",
     "market_type": "spot",
-    "last": "46114.83",
-    "bid": "46103.01",
-    "ask": "46114.83",
-    "spread": "11.82",
-    "volume_24h_base": "183.083299",
+    "last": "45986.72",
+    "bid": "45995.22",
+    "ask": "46006.92",
+    "spread": "11.70",
+    "volume_24h_base": "162.32563694",
     "volume_unit": "BTC",
-    "ticker_timestamp": 1798316153.892477,
+    "ticker_timestamp": 1798325332.228323,
     "ticker_time_semantics": "last_trade",
-    "book_timestamp": 1798316154.361289,
+    "book_timestamp": 1798325366.73744,
     "book_time_semantics": "snapshot",
     "bids": [
       [
-        "46103.01",
-        "0.00453591",
+        "45995.22",
+        "0.01660591",
         1
       ],
       [
-        "46103",
-        "0.02421027",
+        "45994.68",
+        "0.35524913",
         1
       ],
       [
-        "46101.52",
-        "0.09075003",
+        "45993.7",
+        "0.10331199",
         1
       ],
       [
-        "46101.24",
-        "0.10431108",
+        "45991.1",
+        "0.10756449",
         1
       ],
       [
-        "46101.23",
-        "0.35440384",
+        "45991.09",
+        "0.18017503",
         1
       ],
       [
-        "46099.82",
-        "0.0002",
+        "45986.65",
+        "0.00317995",
         1
       ],
       [
-        "46098.79",
-        "0.10108263",
+        "45986.64",
+        "0.19916092",
+        2
+      ],
+      [
+        "45986.63",
+        "0.35524913",
         1
       ],
       [
-        "46098.78",
-        "0.16931764",
+        "45983.44",
+        "0.00192677",
         1
       ],
       [
-        "46097.51",
-        "0.0002",
+        "45983.41",
+        "0.01605886",
         1
       ],
       [
-        "46095.2",
-        "0.0002",
+        "45983.4",
+        "0.10662222",
         1
       ],
       [
-        "46094.58",
+        "45983.39",
+        "0.17859669",
+        1
+      ],
+      [
+        "45978.8",
+        "0.21208373",
+        1
+      ],
+      [
+        "45978.79",
+        "0.35524913",
+        1
+      ],
+      [
+        "45974.48",
         "0.00344495",
         1
       ],
       [
-        "46093.08",
-        "0.21158294",
+        "45970.19",
+        "0.03776679",
         1
       ],
       [
-        "46093.07",
-        "0.35441028",
+        "45970.18",
+        "0.06326095",
         1
       ],
       [
-        "46092.89",
-        "0.04096239",
-        2
-      ],
-      [
-        "46091.16",
-        "0.00773439",
+        "45969.91",
+        "0.34892622",
         1
       ],
       [
-        "46091.15",
-        "0.10075769",
+        "45969.9",
+        "0.2292169",
         1
       ],
       [
-        "46091.14",
-        "0.16877335",
-        1
-      ],
-      [
-        "46088.28",
-        "0.02445455",
-        1
-      ],
-      [
-        "46088.27",
-        "0.04096239",
-        2
-      ],
-      [
-        "46083.65",
-        "0.0002",
+        "45968.66",
+        "0.35524913",
         1
       ]
     ],
     "asks": [
       [
-        "46114.83",
-        "0.0669527",
+        "46006.92",
+        "0.00062087",
+        1
+      ],
+      [
+        "46006.93",
+        "0.00561972",
+        1
+      ],
+      [
+        "46006.97",
+        "0.01976591",
+        1
+      ],
+      [
+        "46007.74",
+        "0.09082703",
         2
       ],
       [
-        "46114.84",
-        "0.02321808",
-        1
-      ],
-      [
-        "46116.13",
-        "0.08302326",
-        1
-      ],
-      [
-        "46118.1",
-        "0.00317995",
-        1
-      ],
-      [
-        "46118.3",
-        "0.0002",
-        1
-      ],
-      [
-        "46118.98",
-        "0.1090152",
-        1
-      ],
-      [
-        "46118.99",
-        "0.18260503",
-        1
-      ],
-      [
-        "46122.91",
-        "0.00773439",
-        1
-      ],
-      [
-        "46122.92",
-        "0.0002",
-        1
-      ],
-      [
-        "46124",
-        "0.11120806",
-        1
-      ],
-      [
-        "46124.01",
-        "0.18627815",
-        1
-      ],
-      [
-        "46127.54",
-        "0.0002",
-        1
-      ],
-      [
-        "46128.55",
-        "0.02445455",
-        1
-      ],
-      [
-        "46128.56",
+        "46007.75",
         "0.04076239",
         1
       ],
       [
-        "46132.16",
-        "0.0002",
+        "46008.49",
+        "0.11737253",
         1
       ],
       [
-        "46133.43",
-        "0.17886613",
-        2
-      ],
-      [
-        "46133.44",
-        "0.35446472",
+        "46012.48",
+        "0.12975141",
         1
       ],
       [
-        "46134.47",
-        "0.0002",
+        "46012.49",
+        "0.21733904",
         1
       ],
       [
-        "46135.58",
+        "46016.93",
+        "0.01605886",
+        1
+      ],
+      [
+        "46016.94",
         "0.00344495",
         1
       ],
       [
-        "46135.76",
+        "46018.16",
+        "0.10240284",
+        1
+      ],
+      [
+        "46018.17",
+        "0.17152905",
+        1
+      ],
+      [
+        "46019.56",
+        "0.24843953",
+        1
+      ],
+      [
+        "46019.57",
+        "0.35524913",
+        1
+      ],
+      [
+        "46019.59",
+        "0.00407623",
+        1
+      ],
+      [
+        "46020.54",
         "0.04076239",
+        1
+      ],
+      [
+        "46023.6",
+        "0.02433515",
+        1
+      ],
+      [
+        "46023.61",
+        "0.04076239",
+        1
+      ],
+      [
+        "46023.85",
+        "0.00344659",
+        1
+      ],
+      [
+        "46026.71",
+        "0.5515927",
         1
       ]
     ],
     "book_levels_retained": 20,
     "trades": [
       {
-        "id": "113444807",
-        "price": "46114.83000000",
-        "amount": "0.00050465",
-        "timestamp": 1798316153.892478
+        "id": "113446317",
+        "price": "45986.72000000",
+        "amount": "0.08594826",
+        "timestamp": 1798325332.228323
       },
       {
-        "id": "113444806",
-        "price": "46108.27000000",
-        "amount": "0.00308664",
-        "timestamp": 1798316146.776573
+        "id": "113446316",
+        "price": "45986.73000000",
+        "amount": "0.01000000",
+        "timestamp": 1798325332.228323
       },
       {
-        "id": "113444805",
-        "price": "46108.27000000",
-        "amount": "0.00002733",
-        "timestamp": 1798316146.776211
+        "id": "113446315",
+        "price": "45988.20000000",
+        "amount": "0.01663952",
+        "timestamp": 1798325332.228323
       },
       {
-        "id": "113444804",
-        "price": "46102.87000000",
-        "amount": "0.00020000",
-        "timestamp": 1798316141.804424
+        "id": "113446314",
+        "price": "45988.21000000",
+        "amount": "0.01000000",
+        "timestamp": 1798325332.228323
       },
       {
-        "id": "113444803",
-        "price": "46110.49000000",
-        "amount": "0.00090478",
-        "timestamp": 1798316137.703565
+        "id": "113446313",
+        "price": "45997.11000000",
+        "amount": "0.00008218",
+        "timestamp": 1798325327.514239
       },
       {
-        "id": "113444802",
-        "price": "46110.49000000",
-        "amount": "0.00205656",
-        "timestamp": 1798316137.701873
+        "id": "113446312",
+        "price": "45991.23000000",
+        "amount": "0.00006002",
+        "timestamp": 1798325303.54579
       },
       {
-        "id": "113444801",
-        "price": "46110.49000000",
-        "amount": "0.00002733",
-        "timestamp": 1798316137.701201
+        "id": "113446311",
+        "price": "45987.60000000",
+        "amount": "0.05367000",
+        "timestamp": 1798325282.03504
       },
       {
-        "id": "113444800",
-        "price": "46108.27000000",
-        "amount": "0.00158919",
-        "timestamp": 1798316126.233236
+        "id": "113446310",
+        "price": "45982.50000000",
+        "amount": "0.00078816",
+        "timestamp": 1798325277.749679
       },
       {
-        "id": "113444799",
-        "price": "46128.59000000",
-        "amount": "0.00107838",
-        "timestamp": 1798316118.963397
+        "id": "113446309",
+        "price": "45982.50000000",
+        "amount": "0.00332076",
+        "timestamp": 1798325277.749363
       },
       {
-        "id": "113444798",
-        "price": "46121.71000000",
-        "amount": "0.00025398",
-        "timestamp": 1798316111.928342
+        "id": "113446308",
+        "price": "45982.50000000",
+        "amount": "0.00170241",
+        "timestamp": 1798325277.749214
       },
       {
-        "id": "113444797",
-        "price": "46116.00000000",
-        "amount": "0.00101082",
-        "timestamp": 1798316103.879966
+        "id": "113446307",
+        "price": "45985.11000000",
+        "amount": "0.00394488",
+        "timestamp": 1798325273.56735
       },
       {
-        "id": "113444796",
-        "price": "46118.31000000",
-        "amount": "0.00012300",
-        "timestamp": 1798316103.788651
+        "id": "113446306",
+        "price": "45985.11000000",
+        "amount": "0.00014407",
+        "timestamp": 1798325273.567044
       },
       {
-        "id": "113444795",
-        "price": "46118.31000000",
-        "amount": "0.00079774",
-        "timestamp": 1798316103.767195
+        "id": "113446305",
+        "price": "45985.10000000",
+        "amount": "0.00062087",
+        "timestamp": 1798325273.567044
       },
       {
-        "id": "113444794",
-        "price": "46118.31000000",
-        "amount": "0.00154640",
-        "timestamp": 1798316103.767096
+        "id": "113446304",
+        "price": "45985.10000000",
+        "amount": "0.00317995",
+        "timestamp": 1798325273.567044
       },
       {
-        "id": "113444793",
-        "price": "46122.30000000",
-        "amount": "0.00002732",
-        "timestamp": 1798316103.653547
+        "id": "113446303",
+        "price": "45960.00000000",
+        "amount": "0.05482897",
+        "timestamp": 1798325259.86951
       },
       {
-        "id": "113444792",
-        "price": "46128.04000000",
-        "amount": "0.00103028",
-        "timestamp": 1798316082.996879
+        "id": "113446302",
+        "price": "45960.00000000",
+        "amount": "0.02934900",
+        "timestamp": 1798325259.867845
       },
       {
-        "id": "113444791",
-        "price": "46122.13000000",
-        "amount": "0.00700441",
-        "timestamp": 1798316076.421999
+        "id": "113446301",
+        "price": "45960.00000000",
+        "amount": "0.02934900",
+        "timestamp": 1798325259.866691
       },
       {
-        "id": "113444790",
-        "price": "46122.13000000",
-        "amount": "0.00383178",
-        "timestamp": 1798316076.421999
+        "id": "113446300",
+        "price": "45959.98000000",
+        "amount": "0.00648300",
+        "timestamp": 1798325259.844219
       },
       {
-        "id": "113444789",
-        "price": "46133.16000000",
-        "amount": "0.00064844",
-        "timestamp": 1798316075.064558
+        "id": "113446299",
+        "price": "45959.99000000",
+        "amount": "0.00129243",
+        "timestamp": 1798325256.24623
       },
       {
-        "id": "113444788",
-        "price": "46126.28000000",
-        "amount": "0.00162097",
-        "timestamp": 1798316060.349042
+        "id": "113446298",
+        "price": "45954.94000000",
+        "amount": "0.02325089",
+        "timestamp": 1798325240.064825
       },
       {
-        "id": "113444787",
-        "price": "46107.49000000",
-        "amount": "0.01177803",
-        "timestamp": 1798316049.450168
+        "id": "113446297",
+        "price": "45954.95000000",
+        "amount": "0.01000000",
+        "timestamp": 1798325240.064825
       },
       {
-        "id": "113444786",
-        "price": "46107.50000000",
-        "amount": "0.00206225",
-        "timestamp": 1798316049.450168
+        "id": "113446296",
+        "price": "45941.00000000",
+        "amount": "0.00145173",
+        "timestamp": 1798325184.614326
       },
       {
-        "id": "113444785",
-        "price": "46112.91000000",
-        "amount": "0.00103113",
-        "timestamp": 1798316047.24141
+        "id": "113446295",
+        "price": "45941.00000000",
+        "amount": "0.00319869",
+        "timestamp": 1798325184.6143
       },
       {
-        "id": "113444784",
-        "price": "46093.31000000",
+        "id": "113446294",
+        "price": "45941.00000000",
+        "amount": "0.00620055",
+        "timestamp": 1798325184.614178
+      },
+      {
+        "id": "113446293",
+        "price": "45950.47000000",
+        "amount": "0.00769309",
+        "timestamp": 1798325139.379774
+      },
+      {
+        "id": "113446292",
+        "price": "45943.01000000",
         "amount": "0.00000021",
-        "timestamp": 1798316042.90771
+        "timestamp": 1798325130.140072
       },
       {
-        "id": "113444783",
-        "price": "46093.31000000",
-        "amount": "0.00438675",
-        "timestamp": 1798316042.898257
+        "id": "113446291",
+        "price": "45943.01000000",
+        "amount": "0.00004396",
+        "timestamp": 1798325130.128052
       },
       {
-        "id": "113444782",
-        "price": "46072.67000000",
-        "amount": "0.00338526",
-        "timestamp": 1798316030.811936
-      },
-      {
-        "id": "113444781",
-        "price": "46069.50000000",
-        "amount": "0.00403126",
-        "timestamp": 1798316030.796636
-      },
-      {
-        "id": "113444780",
-        "price": "46073.92000000",
-        "amount": "0.00365341",
-        "timestamp": 1798316030.665257
-      },
-      {
-        "id": "113444779",
-        "price": "46073.93000000",
-        "amount": "0.06630000",
-        "timestamp": 1798316030.657765
-      },
-      {
-        "id": "113444778",
-        "price": "46073.93000000",
-        "amount": "0.01720000",
-        "timestamp": 1798316030.656165
-      },
-      {
-        "id": "113444777",
-        "price": "46092.13000000",
+        "id": "113446290",
+        "price": "45958.06000000",
         "amount": "0.00000021",
-        "timestamp": 1798316027.087365
+        "timestamp": 1798325127.559824
       },
       {
-        "id": "113444776",
-        "price": "46092.13000000",
+        "id": "113446289",
+        "price": "45952.32000000",
         "amount": "0.00000043",
-        "timestamp": 1798316027.07842
+        "timestamp": 1798325127.550034
       },
       {
-        "id": "113444775",
-        "price": "46089.55000000",
-        "amount": "0.00096621",
-        "timestamp": 1798316027.068179
+        "id": "113446288",
+        "price": "45952.32000000",
+        "amount": "0.00107699",
+        "timestamp": 1798325127.5409
       },
       {
-        "id": "113444774",
-        "price": "46076.44000000",
-        "amount": "0.00020000",
-        "timestamp": 1798316026.482508
+        "id": "113446287",
+        "price": "45930.95000000",
+        "amount": "0.00089539",
+        "timestamp": 1798325101.09417
       },
       {
-        "id": "113444773",
-        "price": "46083.84000000",
-        "amount": "0.00020000",
-        "timestamp": 1798316026.390652
+        "id": "113446286",
+        "price": "45927.66000000",
+        "amount": "0.00050373",
+        "timestamp": 1798325061.150329
       },
       {
-        "id": "113444772",
-        "price": "46093.45000000",
-        "amount": "0.00020000",
-        "timestamp": 1798316024.068905
+        "id": "113446285",
+        "price": "45938.14000000",
+        "amount": "0.01073784",
+        "timestamp": 1798325051.330958
       },
       {
-        "id": "113444771",
-        "price": "46094.95000000",
-        "amount": "0.09125956",
-        "timestamp": 1798316024.068905
+        "id": "113446284",
+        "price": "45938.15000000",
+        "amount": "0.01000000",
+        "timestamp": 1798325051.330958
       },
       {
-        "id": "113444770",
-        "price": "46094.95000000",
-        "amount": "0.01629912",
-        "timestamp": 1798316024.068762
+        "id": "113446283",
+        "price": "45938.14000000",
+        "amount": "0.01126182",
+        "timestamp": 1798325051.031895
       },
       {
-        "id": "113444769",
-        "price": "46094.96000000",
-        "amount": "0.06421253",
-        "timestamp": 1798316024.068762
+        "id": "113446282",
+        "price": "45938.15000000",
+        "amount": "0.01000000",
+        "timestamp": 1798325051.031895
       },
       {
-        "id": "113444768",
-        "price": "46098.07000000",
-        "amount": "0.00020000",
-        "timestamp": 1798316024.068762
+        "id": "113446281",
+        "price": "45938.08000000",
+        "amount": "0.00368214",
+        "timestamp": 1798325046.737363
       },
       {
-        "id": "113444767",
-        "price": "46100.00000000",
-        "amount": "0.00108135",
-        "timestamp": 1798316024.068762
+        "id": "113446280",
+        "price": "45943.81000000",
+        "amount": "0.00000021",
+        "timestamp": 1798325046.389955
       },
       {
-        "id": "113444766",
-        "price": "46100.00000000",
-        "amount": "0.00568659",
-        "timestamp": 1798316024.068762
+        "id": "113446279",
+        "price": "45943.81000000",
+        "amount": "0.00000043",
+        "timestamp": 1798325046.380846
       },
       {
-        "id": "113444765",
-        "price": "46100.00000000",
-        "amount": "0.00032657",
-        "timestamp": 1798316024.068762
+        "id": "113446278",
+        "price": "45943.81000000",
+        "amount": "0.00086179",
+        "timestamp": 1798325046.371788
       },
       {
-        "id": "113444764",
-        "price": "46100.39000000",
-        "amount": "0.00365341",
-        "timestamp": 1798316024.068762
+        "id": "113446277",
+        "price": "45917.87000000",
+        "amount": "0.01099968",
+        "timestamp": 1798324998.89523
       },
       {
-        "id": "113444763",
-        "price": "46105.79000000",
-        "amount": "0.00048879",
-        "timestamp": 1798316021.243848
+        "id": "113446276",
+        "price": "45920.63000000",
+        "amount": "0.01900656",
+        "timestamp": 1798324966.049533
       },
       {
-        "id": "113444762",
-        "price": "46105.79000000",
-        "amount": "0.00208766",
-        "timestamp": 1798316021.24331
+        "id": "113446275",
+        "price": "45920.64000000",
+        "amount": "0.00261226",
+        "timestamp": 1798324966.049533
       },
       {
-        "id": "113444761",
-        "price": "46105.79000000",
-        "amount": "0.00107696",
-        "timestamp": 1798316021.242621
+        "id": "113446274",
+        "price": "45912.18000000",
+        "amount": "0.00104118",
+        "timestamp": 1798324962.321416
       },
       {
-        "id": "113444760",
-        "price": "46105.80000000",
-        "amount": "0.00062000",
-        "timestamp": 1798316021.186743
+        "id": "113446273",
+        "price": "45914.82000000",
+        "amount": "0.00312979",
+        "timestamp": 1798324893.640983
       },
       {
-        "id": "113444759",
-        "price": "46125.24000000",
-        "amount": "0.00020000",
-        "timestamp": 1798316019.407371
+        "id": "113446272",
+        "price": "45928.49000000",
+        "amount": "0.00000914",
+        "timestamp": 1798324885.00731
       },
       {
-        "id": "113444758",
-        "price": "46140.81000000",
-        "amount": "0.00042290",
-        "timestamp": 1798316006.861963
+        "id": "113446271",
+        "price": "45928.50000000",
+        "amount": "0.00087411",
+        "timestamp": 1798324884.986882
+      },
+      {
+        "id": "113446270",
+        "price": "45928.49000000",
+        "amount": "0.06013757",
+        "timestamp": 1798324884.986882
+      },
+      {
+        "id": "113446269",
+        "price": "45926.52000000",
+        "amount": "0.02193583",
+        "timestamp": 1798324884.986882
+      },
+      {
+        "id": "113446268",
+        "price": "45919.61000000",
+        "amount": "0.00000021",
+        "timestamp": 1798324812.434942
       }
     ],
-    "latest_trade_timestamp": 1798316153.892478,
-    "freshness_checked_at": "2026-12-26T20:15:56.003296+00:00",
+    "latest_trade_timestamp": 1798325332.228323,
+    "freshness_checked_at": "2026-12-26T22:49:28.681479+00:00",
     "freshness_blockers": [],
     "timestamp_checks_passed": true,
     "execution_eligible": false,
@@ -1895,27 +1883,27 @@
     "provenance": {
       "ticker": {
         "url": "https://api.exchange.coinbase.com/products/BTC-EUR/ticker",
-        "requested_at": "2026-12-26T20:15:54.658287+00:00",
-        "received_at": "2026-12-26T20:15:54.785980+00:00",
-        "http_date": "Sat, 26 Dec 2026 20:15:54 GMT",
+        "requested_at": "2026-12-26T22:49:27.507607+00:00",
+        "received_at": "2026-12-26T22:49:27.559257+00:00",
+        "http_date": "Sat, 26 Dec 2026 22:49:27 GMT",
         "cache_age": null,
-        "sha256": "bfe5d6b74403ca7189a4687f7bbe31506e7362b54b85ab9180eddca8d010d5da"
+        "sha256": "a9ac97bbc3aa1b51b5d210713ae9f9948f779300883d5fc2f808a5ad11b1d1bd"
       },
       "book": {
         "url": "https://api.exchange.coinbase.com/products/BTC-EUR/book?level=2",
-        "requested_at": "2026-12-26T20:15:55.136115+00:00",
-        "received_at": "2026-12-26T20:15:55.160892+00:00",
-        "http_date": "Sat, 26 Dec 2026 20:15:55 GMT",
+        "requested_at": "2026-12-26T22:49:27.909353+00:00",
+        "received_at": "2026-12-26T22:49:27.942666+00:00",
+        "http_date": "Sat, 26 Dec 2026 22:49:27 GMT",
         "cache_age": "0",
-        "sha256": "1117b6b102992c0bd7458fd9766f718e80a1148b58273944384859d4b269aad2"
+        "sha256": "fb8ccee4d17e2529636a8208272e5467053b0b4fa690739972899ff8493c72e1"
       },
       "trades": {
         "url": "https://api.exchange.coinbase.com/products/BTC-EUR/trades?limit=50",
-        "requested_at": "2026-12-26T20:15:55.511108+00:00",
-        "received_at": "2026-12-26T20:15:55.653194+00:00",
-        "http_date": "Sat, 26 Dec 2026 20:15:55 GMT",
+        "requested_at": "2026-12-26T22:49:28.292902+00:00",
+        "received_at": "2026-12-26T22:49:28.331348+00:00",
+        "http_date": "Sat, 26 Dec 2026 22:49:28 GMT",
         "cache_age": null,
-        "sha256": "2f76602b0655634af6f3e84bb53d868eb23e823b40e0999b6885362ee0246dbe"
+        "sha256": "b769571009802e58130d6bd5ba57915393c15a938c8d441a16dd6103eb7a271b"
       }
     },
     "status": "ok"
@@ -1924,525 +1912,525 @@
     "exchange": "coinbase",
     "pair": "ETH/EUR",
     "market_type": "spot",
-    "last": "1471.24",
-    "bid": "1471.52",
-    "ask": "1471.81",
-    "spread": "0.29",
-    "volume_24h_base": "2039.1823512",
+    "last": "1471.14",
+    "bid": "1471.7",
+    "ask": "1472.1",
+    "spread": "0.4",
+    "volume_24h_base": "1904.41761351",
     "volume_unit": "ETH",
-    "ticker_timestamp": 1798316145.144276,
+    "ticker_timestamp": 1798325331.261137,
     "ticker_time_semantics": "last_trade",
-    "book_timestamp": 1798316156.25453,
+    "book_timestamp": 1798325366.682693,
     "book_time_semantics": "snapshot",
     "bids": [
       [
-        "1471.52",
-        "0.63493774",
+        "1471.7",
+        "0.41731399",
+        2
+      ],
+      [
+        "1471.69",
+        "0.63485649",
         1
       ],
       [
-        "1471.23",
-        "0.09824558",
-        1
-      ],
-      [
-        "1471.22",
+        "1471.48",
         "0.0778752",
         1
       ],
       [
-        "1471.14",
-        "0.15406349",
+        "1471.41",
+        "0.75989442",
         1
       ],
       [
-        "1471.05",
-        "0.4167404",
-        1
-      ],
-      [
-        "1471.04",
-        "0.2",
-        1
-      ],
-      [
-        "1471.03",
-        "0.0013",
-        1
-      ],
-      [
-        "1471.01",
-        "0.2",
-        1
-      ],
-      [
-        "1471",
-        "0.93029648",
-        2
-      ],
-      [
-        "1470.99",
+        "1471.4",
         "1.27285498",
         1
       ],
       [
-        "1470.87",
-        "0.0013",
+        "1471.25",
+        "0.41700947",
         1
       ],
       [
-        "1470.84",
+        "1471.24",
+        "0.89191152",
+        1
+      ],
+      [
+        "1471.23",
         "1.27285498",
         1
       ],
       [
-        "1470.79",
-        "0.0013",
+        "1471.09",
+        "0.75989442",
         1
       ],
       [
-        "1470.66",
-        "2.05809563",
-        2
+        "1471.08",
+        "1.27285498",
+        1
+      ],
+      [
+        "1470.95",
+        "1.72071944",
+        1
+      ],
+      [
+        "1470.94",
+        "0.75989442",
+        1
+      ],
+      [
+        "1470.93",
+        "1.27285498",
+        1
+      ],
+      [
+        "1470.91",
+        "1.89606232",
+        1
+      ],
+      [
+        "1470.9",
+        "3.17598378",
+        1
+      ],
+      [
+        "1470.78",
+        "1.60489699",
+        1
+      ],
+      [
+        "1470.77",
+        "1.27285498",
+        1
       ],
       [
         "1470.65",
-        "1.27285498",
-        1
-      ],
-      [
-        "1470.63",
-        "3.17790797",
+        "4.39956238",
         2
       ],
       [
-        "1470.47",
-        "0.0013",
-        1
-      ],
-      [
-        "1470.4",
-        "1.27285498",
-        1
-      ],
-      [
-        "1470.39",
-        "1.60619699",
-        2
-      ],
-      [
-        "1470.37",
+        "1470.64",
         "1.60489699",
         1
+      ],
+      [
+        "1470.59",
+        "7.62615819",
+        2
       ]
     ],
     "asks": [
       [
-        "1471.81",
-        "0.20866002",
+        "1472.1",
+        "0.367098",
+        3
+      ],
+      [
+        "1472.11",
+        "0.2",
         1
       ],
       [
-        "1471.82",
-        "0.68691157",
-        1
-      ],
-      [
-        "1471.86",
-        "0.4167404",
-        1
-      ],
-      [
-        "1471.87",
-        "0.73386525",
-        1
-      ],
-      [
-        "1471.9",
-        "0.3797344",
-        1
-      ],
-      [
-        "1471.91",
-        "0.63607102",
-        2
-      ],
-      [
-        "1472.05",
-        "0.76067052",
-        1
-      ],
-      [
-        "1472.06",
-        "1.27285498",
-        1
-      ],
-      [
-        "1472.07",
-        "0.0013",
-        1
+        "1472.12",
+        "2.43019979",
+        4
       ],
       [
         "1472.13",
-        "1.0053911",
-        1
-      ],
-      [
-        "1472.14",
         "1.60489699",
         1
       ],
       [
         "1472.15",
-        "0.0013",
+        "0.41700947",
+        1
+      ],
+      [
+        "1472.16",
+        "1.27285498",
+        1
+      ],
+      [
+        "1472.17",
+        "0.9581235",
         1
       ],
       [
         "1472.18",
-        "1.62086692",
-        2
-      ],
-      [
-        "1472.19",
         "1.60489699",
-        1
-      ],
-      [
-        "1472.21",
-        "1.27285498",
-        1
-      ],
-      [
-        "1472.31",
-        "0.76119442",
-        2
-      ],
-      [
-        "1472.36",
-        "1.27285498",
         1
       ],
       [
         "1472.38",
-        "0.9588996",
+        "0.9581235",
         1
       ],
       [
         "1472.39",
-        "0.0013",
+        "1.27285498",
         1
       ],
       [
-        "1472.41",
+        "1472.47",
+        "0.9581235",
+        1
+      ],
+      [
+        "1472.48",
         "1.60489699",
+        1
+      ],
+      [
+        "1472.58",
+        "0.75989442",
+        1
+      ],
+      [
+        "1472.59",
+        "1.27285498",
+        1
+      ],
+      [
+        "1472.71",
+        "0.9581235",
+        1
+      ],
+      [
+        "1472.72",
+        "1.60489699",
+        1
+      ],
+      [
+        "1472.8",
+        "7.92027353",
+        1
+      ],
+      [
+        "1472.81",
+        "12.274555",
+        1
+      ],
+      [
+        "1472.82",
+        "1.27285498",
+        1
+      ],
+      [
+        "1472.84",
+        "3.17182951",
         1
       ]
     ],
     "book_levels_retained": 20,
     "trades": [
       {
-        "id": "71824948",
-        "price": "1471.24000000",
-        "amount": "0.02062340",
-        "timestamp": 1798316145.144276
-      },
-      {
-        "id": "71824947",
-        "price": "1471.63000000",
-        "amount": "0.01753135",
-        "timestamp": 1798316140.196203
-      },
-      {
-        "id": "71824946",
-        "price": "1471.65000000",
-        "amount": "0.00085612",
-        "timestamp": 1798316135.750271
-      },
-      {
-        "id": "71824945",
-        "price": "1471.65000000",
-        "amount": "0.00085612",
-        "timestamp": 1798316135.749925
-      },
-      {
-        "id": "71824944",
-        "price": "1471.89000000",
-        "amount": "0.00085596",
-        "timestamp": 1798316117.391512
-      },
-      {
-        "id": "71824943",
-        "price": "1471.89000000",
-        "amount": "0.00085596",
-        "timestamp": 1798316117.391044
-      },
-      {
-        "id": "71824942",
-        "price": "1472.11000000",
-        "amount": "0.00085582",
-        "timestamp": 1798316100.808701
-      },
-      {
-        "id": "71824941",
-        "price": "1472.11000000",
-        "amount": "0.00085582",
-        "timestamp": 1798316100.808465
-      },
-      {
-        "id": "71824940",
-        "price": "1472.53000000",
-        "amount": "0.16165035",
-        "timestamp": 1798316093.700815
-      },
-      {
-        "id": "71824939",
-        "price": "1472.45000000",
-        "amount": "0.00336343",
-        "timestamp": 1798316091.329867
-      },
-      {
-        "id": "71824938",
-        "price": "1472.45000000",
-        "amount": "0.01680918",
-        "timestamp": 1798316090.015324
-      },
-      {
-        "id": "71824937",
-        "price": "1472.46000000",
-        "amount": "0.00463990",
-        "timestamp": 1798316058.171171
-      },
-      {
-        "id": "71824936",
-        "price": "1472.30000000",
-        "amount": "0.00336254",
-        "timestamp": 1798316053.705666
-      },
-      {
-        "id": "71824935",
-        "price": "1471.73000000",
-        "amount": "0.05225596",
-        "timestamp": 1798316046.966943
-      },
-      {
-        "id": "71824934",
-        "price": "1471.22000000",
-        "amount": "0.03170000",
-        "timestamp": 1798316034.59352
-      },
-      {
-        "id": "71824933",
-        "price": "1471.32000000",
-        "amount": "0.00323455",
-        "timestamp": 1798316027.601317
-      },
-      {
-        "id": "71824932",
-        "price": "1471.25000000",
-        "amount": "0.13996068",
-        "timestamp": 1798316024.100256
-      },
-      {
-        "id": "71824931",
-        "price": "1471.48000000",
-        "amount": "0.10208414",
-        "timestamp": 1798316024.080973
-      },
-      {
-        "id": "71824930",
-        "price": "1472.00000000",
-        "amount": "0.04465855",
-        "timestamp": 1798316019.945517
-      },
-      {
-        "id": "71824929",
-        "price": "1472.00000000",
-        "amount": "0.02293824",
-        "timestamp": 1798316019.945302
-      },
-      {
-        "id": "71824928",
-        "price": "1472.80000000",
-        "amount": "0.01815632",
-        "timestamp": 1798316017.178613
-      },
-      {
-        "id": "71824927",
-        "price": "1472.81000000",
-        "amount": "0.06550970",
-        "timestamp": 1798316004.575262
-      },
-      {
-        "id": "71824926",
-        "price": "1472.56000000",
-        "amount": "0.12184480",
-        "timestamp": 1798315985.096003
-      },
-      {
-        "id": "71824925",
-        "price": "1472.56000000",
-        "amount": "0.04452020",
-        "timestamp": 1798315985.095848
-      },
-      {
-        "id": "71824924",
-        "price": "1472.56000000",
-        "amount": "0.07966773",
-        "timestamp": 1798315985.095625
-      },
-      {
-        "id": "71824923",
-        "price": "1472.63000000",
-        "amount": "0.28359984",
-        "timestamp": 1798315978.951157
-      },
-      {
-        "id": "71824922",
-        "price": "1472.24000000",
-        "amount": "0.07787520",
-        "timestamp": 1798315972.616591
-      },
-      {
-        "id": "71824921",
-        "price": "1472.25000000",
-        "amount": "0.14565262",
-        "timestamp": 1798315972.616591
-      },
-      {
-        "id": "71824920",
-        "price": "1472.27000000",
-        "amount": "0.14200000",
-        "timestamp": 1798315970.040262
-      },
-      {
-        "id": "71824919",
-        "price": "1472.45000000",
-        "amount": "0.41641758",
-        "timestamp": 1798315968.459934
-      },
-      {
-        "id": "71824918",
-        "price": "1472.43000000",
-        "amount": "0.31683434",
-        "timestamp": 1798315968.459833
-      },
-      {
-        "id": "71824917",
-        "price": "1472.08000000",
-        "amount": "0.24551703",
-        "timestamp": 1798315966.452718
-      },
-      {
-        "id": "71824916",
-        "price": "1472.09000000",
-        "amount": "0.31709453",
-        "timestamp": 1798315966.452718
-      },
-      {
-        "id": "71824915",
-        "price": "1472.24000000",
-        "amount": "0.65557580",
-        "timestamp": 1798315964.449332
-      },
-      {
-        "id": "71824914",
-        "price": "1472.31000000",
-        "amount": "0.00130000",
-        "timestamp": 1798315964.447799
-      },
-      {
-        "id": "71824913",
-        "price": "1472.35000000",
-        "amount": "0.08529371",
-        "timestamp": 1798315964.447799
-      },
-      {
-        "id": "71824912",
-        "price": "1472.36000000",
-        "amount": "0.11315802",
-        "timestamp": 1798315964.447799
-      },
-      {
-        "id": "71824911",
-        "price": "1472.39000000",
-        "amount": "0.00130000",
-        "timestamp": 1798315964.447799
-      },
-      {
-        "id": "71824910",
-        "price": "1472.47000000",
-        "amount": "0.07787520",
-        "timestamp": 1798315964.447799
-      },
-      {
-        "id": "71824909",
-        "price": "1472.59000000",
+        "id": "71825958",
+        "price": "1471.14000000",
         "amount": "0.00000679",
-        "timestamp": 1798315957.928254
+        "timestamp": 1798325331.261137
       },
       {
-        "id": "71824908",
-        "price": "1472.59000000",
-        "amount": "0.03432727",
-        "timestamp": 1798315957.917983
+        "id": "71825957",
+        "price": "1471.14000000",
+        "amount": "0.02061666",
+        "timestamp": 1798325331.251326
       },
       {
-        "id": "71824907",
-        "price": "1473.13000000",
-        "amount": "0.06748564",
-        "timestamp": 1798315951.951465
+        "id": "71825956",
+        "price": "1471.90000000",
+        "amount": "0.00969869",
+        "timestamp": 1798325315.840788
       },
       {
-        "id": "71824906",
-        "price": "1473.00000000",
-        "amount": "0.01691120",
-        "timestamp": 1798315947.644216
+        "id": "71825955",
+        "price": "1471.22000000",
+        "amount": "1.60489699",
+        "timestamp": 1798325273.587579
       },
       {
-        "id": "71824905",
-        "price": "1473.58000000",
-        "amount": "0.04233767",
-        "timestamp": 1798315877.003884
+        "id": "71825954",
+        "price": "1470.94000000",
+        "amount": "0.00047652",
+        "timestamp": 1798325273.540222
       },
       {
-        "id": "71824904",
-        "price": "1473.39000000",
-        "amount": "0.00303464",
-        "timestamp": 1798315868.974575
+        "id": "71825953",
+        "price": "1470.59000000",
+        "amount": "0.01582777",
+        "timestamp": 1798325254.797084
       },
       {
-        "id": "71824903",
-        "price": "1473.42000000",
-        "amount": "0.00000678",
-        "timestamp": 1798315865.478131
+        "id": "71825952",
+        "price": "1470.54000000",
+        "amount": "0.00525365",
+        "timestamp": 1798325225.892023
       },
       {
-        "id": "71824902",
-        "price": "1473.42000000",
-        "amount": "0.00133649",
-        "timestamp": 1798315865.468947
+        "id": "71825951",
+        "price": "1469.87000000",
+        "amount": "0.12557377",
+        "timestamp": 1798325171.127035
       },
       {
-        "id": "71824901",
-        "price": "1472.78000000",
-        "amount": "0.27885616",
-        "timestamp": 1798315822.515037
+        "id": "71825950",
+        "price": "1469.81000000",
+        "amount": "0.06810000",
+        "timestamp": 1798325163.574699
       },
       {
-        "id": "71824900",
-        "price": "1473.09000000",
-        "amount": "0.01938884",
-        "timestamp": 1798315802.358171
+        "id": "71825949",
+        "price": "1469.44000000",
+        "amount": "0.00000680",
+        "timestamp": 1798325121.250269
       },
       {
-        "id": "71824899",
-        "price": "1473.07000000",
-        "amount": "0.13969403",
-        "timestamp": 1798315785.032233
+        "id": "71825948",
+        "price": "1469.44000000",
+        "amount": "0.01376034",
+        "timestamp": 1798325121.241546
+      },
+      {
+        "id": "71825947",
+        "price": "1469.01000000",
+        "amount": "0.06480771",
+        "timestamp": 1798325099.352974
+      },
+      {
+        "id": "71825946",
+        "price": "1469.00000000",
+        "amount": "0.16194485",
+        "timestamp": 1798325099.352974
+      },
+      {
+        "id": "71825945",
+        "price": "1468.92000000",
+        "amount": "0.43313915",
+        "timestamp": 1798325031.710681
+      },
+      {
+        "id": "71825944",
+        "price": "1468.74000000",
+        "amount": "0.16806194",
+        "timestamp": 1798324998.572755
+      },
+      {
+        "id": "71825943",
+        "price": "1468.75000000",
+        "amount": "0.03643116",
+        "timestamp": 1798324998.572755
+      },
+      {
+        "id": "71825942",
+        "price": "1468.98000000",
+        "amount": "0.00000680",
+        "timestamp": 1798324968.246403
+      },
+      {
+        "id": "71825941",
+        "price": "1468.98000000",
+        "amount": "0.00002041",
+        "timestamp": 1798324968.237611
+      },
+      {
+        "id": "71825940",
+        "price": "1468.98000000",
+        "amount": "0.03563633",
+        "timestamp": 1798324968.225767
+      },
+      {
+        "id": "71825939",
+        "price": "1468.42000000",
+        "amount": "0.58472164",
+        "timestamp": 1798324914.089949
+      },
+      {
+        "id": "71825938",
+        "price": "1468.16000000",
+        "amount": "0.09335821",
+        "timestamp": 1798324860.125592
+      },
+      {
+        "id": "71825937",
+        "price": "1468.17000000",
+        "amount": "0.05503937",
+        "timestamp": 1798324855.983084
+      },
+      {
+        "id": "71825936",
+        "price": "1468.29000000",
+        "amount": "0.01552009",
+        "timestamp": 1798324852.952426
+      },
+      {
+        "id": "71825935",
+        "price": "1468.42000000",
+        "amount": "0.10127458",
+        "timestamp": 1798324803.402395
+      },
+      {
+        "id": "71825934",
+        "price": "1468.38000000",
+        "amount": "0.01291800",
+        "timestamp": 1798324792.069216
+      },
+      {
+        "id": "71825933",
+        "price": "1468.29000000",
+        "amount": "0.16451181",
+        "timestamp": 1798324791.746596
+      },
+      {
+        "id": "71825932",
+        "price": "1468.28000000",
+        "amount": "0.03479759",
+        "timestamp": 1798324791.746596
+      },
+      {
+        "id": "71825931",
+        "price": "1467.74000000",
+        "amount": "0.09616075",
+        "timestamp": 1798324769.584082
+      },
+      {
+        "id": "71825930",
+        "price": "1467.73000000",
+        "amount": "0.01621524",
+        "timestamp": 1798324767.241281
+      },
+      {
+        "id": "71825929",
+        "price": "1467.29000000",
+        "amount": "0.02014059",
+        "timestamp": 1798324764.18439
+      },
+      {
+        "id": "71825928",
+        "price": "1467.30000000",
+        "amount": "0.10703178",
+        "timestamp": 1798324764.18439
+      },
+      {
+        "id": "71825927",
+        "price": "1467.44000000",
+        "amount": "0.02294950",
+        "timestamp": 1798324725.755258
+      },
+      {
+        "id": "71825926",
+        "price": "1466.85000000",
+        "amount": "0.04090881",
+        "timestamp": 1798324688.359387
+      },
+      {
+        "id": "71825925",
+        "price": "1467.43000000",
+        "amount": "0.02024801",
+        "timestamp": 1798324634.073291
+      },
+      {
+        "id": "71825924",
+        "price": "1467.63000000",
+        "amount": "0.00061326",
+        "timestamp": 1798324630.539075
+      },
+      {
+        "id": "71825923",
+        "price": "1467.32000000",
+        "amount": "0.06497874",
+        "timestamp": 1798324620.736879
+      },
+      {
+        "id": "71825922",
+        "price": "1467.32000000",
+        "amount": "0.01645525",
+        "timestamp": 1798324620.134834
+      },
+      {
+        "id": "71825921",
+        "price": "1467.33000000",
+        "amount": "0.04048059",
+        "timestamp": 1798324611.271047
+      },
+      {
+        "id": "71825920",
+        "price": "1467.24000000",
+        "amount": "0.00581904",
+        "timestamp": 1798324580.490521
+      },
+      {
+        "id": "71825919",
+        "price": "1467.01000000",
+        "amount": "0.03036975",
+        "timestamp": 1798324570.21906
+      },
+      {
+        "id": "71825918",
+        "price": "1466.25000000",
+        "amount": "0.00000682",
+        "timestamp": 1798324559.554117
+      },
+      {
+        "id": "71825917",
+        "price": "1466.26000000",
+        "amount": "0.02413623",
+        "timestamp": 1798324559.544744
+      },
+      {
+        "id": "71825916",
+        "price": "1466.27000000",
+        "amount": "0.01428784",
+        "timestamp": 1798324550.224518
+      },
+      {
+        "id": "71825915",
+        "price": "1466.55000000",
+        "amount": "0.02272913",
+        "timestamp": 1798324501.974328
+      },
+      {
+        "id": "71825914",
+        "price": "1466.09000000",
+        "amount": "0.03412970",
+        "timestamp": 1798324456.977436
+      },
+      {
+        "id": "71825913",
+        "price": "1466.52000000",
+        "amount": "0.32467779",
+        "timestamp": 1798324454.339867
+      },
+      {
+        "id": "71825912",
+        "price": "1466.55000000",
+        "amount": "0.05844184",
+        "timestamp": 1798324444.905845
+      },
+      {
+        "id": "71825911",
+        "price": "1465.21000000",
+        "amount": "0.02757152",
+        "timestamp": 1798324430.461937
+      },
+      {
+        "id": "71825910",
+        "price": "1464.54000000",
+        "amount": "0.00675976",
+        "timestamp": 1798324391.014996
+      },
+      {
+        "id": "71825909",
+        "price": "1464.31000000",
+        "amount": "2.00000000",
+        "timestamp": 1798324374.383182
       }
     ],
-    "latest_trade_timestamp": 1798316145.144276,
-    "freshness_checked_at": "2026-12-26T20:15:58.067729+00:00",
+    "latest_trade_timestamp": 1798325331.261137,
+    "freshness_checked_at": "2026-12-26T22:49:29.808599+00:00",
     "freshness_blockers": [],
     "timestamp_checks_passed": true,
     "execution_eligible": false,
@@ -2450,27 +2438,27 @@
     "provenance": {
       "ticker": {
         "url": "https://api.exchange.coinbase.com/products/ETH-EUR/ticker",
-        "requested_at": "2026-12-26T20:15:56.003979+00:00",
-        "received_at": "2026-12-26T20:15:56.032474+00:00",
-        "http_date": "Sat, 26 Dec 2026 20:15:56 GMT",
+        "requested_at": "2026-12-26T22:49:28.682480+00:00",
+        "received_at": "2026-12-26T22:49:28.704550+00:00",
+        "http_date": "Sat, 26 Dec 2026 22:49:28 GMT",
         "cache_age": "0",
-        "sha256": "c1738153f763fee26dcc11b2fbdc13aa55b2f44c97138d2c2670c59d75201a8e"
+        "sha256": "0dc85ad5da48971da9585859803488cd3a26bce701135eea32379c595e84a239"
       },
       "book": {
         "url": "https://api.exchange.coinbase.com/products/ETH-EUR/book?level=2",
-        "requested_at": "2026-12-26T20:15:56.382606+00:00",
-        "received_at": "2026-12-26T20:15:56.530223+00:00",
-        "http_date": "Sat, 26 Dec 2026 20:15:56 GMT",
-        "cache_age": null,
-        "sha256": "2fa243afb0f7df1709fab0b4be7134b42538ddeff6292aa5bd9b9ddae30653d2"
+        "requested_at": "2026-12-26T22:49:29.054677+00:00",
+        "received_at": "2026-12-26T22:49:29.078678+00:00",
+        "http_date": "Sat, 26 Dec 2026 22:49:29 GMT",
+        "cache_age": "1",
+        "sha256": "de29827bf6b16da2338c8e73753d1779b1ad04f155c519232f80c44c58abfdfe"
       },
       "trades": {
         "url": "https://api.exchange.coinbase.com/products/ETH-EUR/trades?limit=50",
-        "requested_at": "2026-12-26T20:15:56.880396+00:00",
-        "received_at": "2026-12-26T20:15:57.717592+00:00",
-        "http_date": "Sat, 26 Dec 2026 20:15:57 GMT",
+        "requested_at": "2026-12-26T22:49:29.428842+00:00",
+        "received_at": "2026-12-26T22:49:29.458455+00:00",
+        "http_date": "Sat, 26 Dec 2026 22:49:29 GMT",
         "cache_age": null,
-        "sha256": "d648ad453c01f0d401eff2dc5b06acefef9dc69e5b8b46ef1ef5713e812e97bb"
+        "sha256": "f7b6b96c9c88dbbac1aaf65669185c59a8833987bb07ca90d8d60ce3161bc67b"
       }
     },
     "status": "ok"
