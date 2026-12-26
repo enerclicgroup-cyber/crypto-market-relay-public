@@ -1,11 +1,11 @@
 {
-  "version": "V137",
-  "precedente": "V136",
-  "date": "2026-12-26T01:29:53.557649+00:00",
-  "decision_id": "D-20261226-012953-V137",
+  "version": "V138",
+  "precedente": "V137",
+  "date": "2026-12-26T02:29:24.129837+00:00",
+  "decision_id": "D-20261226-022923-V138",
   "evenement": "abstention",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 296.7602622991103,
+  "capital_actuel_eur": 296.6981502885503,
   "cash_eur": 203.1684121894703,
   "autres_devises": {},
   "positions_ouvertes": [
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "XZECZEUR",
       "q": 0.04111464,
-      "bid": 761.561,
+      "bid": 761.782,
       "date": "2026-12-24T23:42:06.474386+00:00",
       "score": 9,
       "type": "standard",
@@ -29,14 +29,14 @@
         "realiste": 0.16183334237855868,
         "optimiste": 0.05256169583951974
       },
-      "observed": "2026-12-26T01:29:53.328264+00:00"
+      "observed": "2026-12-26T02:29:23.902863+00:00"
     },
     {
       "symbol": "ETH",
       "platform": "kraken_public",
       "key": "XETHZEUR",
       "q": 0.04188138,
-      "bid": 1487.07,
+      "bid": 1485.37,
       "date": "2026-12-25T23:54:29.386673+00:00",
       "score": 8,
       "type": "standard",
@@ -51,7 +51,7 @@
         "realiste": 0.28306604762871906,
         "optimiste": 0.06515611930740686
       },
-      "observed": "2026-12-26T01:29:53.557649+00:00"
+      "observed": "2026-12-26T02:29:24.129837+00:00"
     }
   ],
   "positions_fermees": [
@@ -750,27 +750,27 @@
   ],
   "frais_cumules_eur": 3.9983412573411092,
   "pnl_realise_eur": -2.98391610568249,
-  "pnl_latent_eur": -0.25582159520720094,
-  "performance_pct": -1.079912566963226,
+  "pnl_latent_eur": -0.31793360576718666,
+  "performance_pct": -1.100616570483226,
   "risque_engage_eur": 2.9999996813095198,
   "perte_quotidienne_eur": 0,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 71,
+    "LIMITE_RISQUE": 72,
     "SCORE_INSUFFISANT": 3
   },
   "sources_valorisation": [
     {
       "symbol": "ZEC",
       "platform": "kraken_public",
-      "bid": 761.561,
-      "date": "2026-12-26T01:29:53.328264+00:00"
+      "bid": 761.782,
+      "date": "2026-12-26T02:29:23.902863+00:00"
     },
     {
       "symbol": "ETH",
       "platform": "kraken_public",
-      "bid": 1487.07,
-      "date": "2026-12-26T01:29:53.557649+00:00"
+      "bid": 1485.37,
+      "date": "2026-12-26T02:29:24.129837+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -779,8 +779,8 @@
   "objectif_eur": 350,
   "echeance": "2027-01-05T15:49:00+01:00",
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-26T01:29:00+00:00",
-  "run_id": "51877699974",
+  "slot": "2026-12-26T02:29:00+00:00",
+  "run_id": "51884109735",
   "last_btc": 46742.1,
   "last_market_date": "2026-12-26T01:29:34.511538+00:00"
 }
