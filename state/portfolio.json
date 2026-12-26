@@ -1,11 +1,11 @@
 {
-  "version": "V149",
-  "precedente": "V148",
-  "date": "2026-12-26T16:38:07.673303+00:00",
-  "decision_id": "D-20261226-163806-V149",
+  "version": "V150",
+  "precedente": "V149",
+  "date": "2026-12-26T18:36:29.001693+00:00",
+  "decision_id": "D-20261226-183628-V150",
   "evenement": "abstention",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 293.9934977445852,
+  "capital_actuel_eur": 294.25940608854523,
   "cash_eur": 212.53932811386522,
   "autres_devises": {},
   "positions_ouvertes": [
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "XZECZEUR",
       "q": 0.04111464,
-      "bid": 751.623,
+      "bid": 755.212,
       "date": "2026-12-24T23:42:06.474386+00:00",
       "score": 9,
       "type": "standard",
@@ -29,14 +29,14 @@
         "realiste": 0.16183334237855868,
         "optimiste": 0.05256169583951974
       },
-      "observed": "2026-12-26T16:38:07.463362+00:00"
+      "observed": "2026-12-26T18:36:28.766382+00:00"
     },
     {
       "symbol": "VIRTUAL",
       "platform": "kraken_public",
       "key": "VIRTUALEUR",
       "q": 169.06843,
-      "bid": 0.299,
+      "bid": 0.2997,
       "date": "2026-12-26T04:30:38.568335+00:00",
       "score": 8,
       "type": "standard",
@@ -51,7 +51,7 @@
         "realiste": 0.25515026359453774,
         "optimiste": 0.0764020235170066
       },
-      "observed": "2026-12-26T16:38:07.673303+00:00"
+      "observed": "2026-12-26T18:36:29.001693+00:00"
     }
   ],
   "positions_fermees": [
@@ -810,27 +810,27 @@
   ],
   "frais_cumules_eur": 4.4461544128327235,
   "pnl_realise_eur": -4.846008223621781,
-  "pnl_latent_eur": -1.1604940317929922,
-  "performance_pct": -2.00216741847159,
+  "pnl_latent_eur": -0.8945856878329854,
+  "performance_pct": -1.91353130381825,
   "risque_engage_eur": 2.999999947754853,
   "perte_quotidienne_eur": 1.8620921179392909,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 82,
+    "LIMITE_RISQUE": 83,
     "SCORE_INSUFFISANT": 3
   },
   "sources_valorisation": [
     {
       "symbol": "ZEC",
       "platform": "kraken_public",
-      "bid": 751.623,
-      "date": "2026-12-26T16:38:07.463362+00:00"
+      "bid": 755.212,
+      "date": "2026-12-26T18:36:28.766382+00:00"
     },
     {
       "symbol": "VIRTUAL",
       "platform": "kraken_public",
-      "bid": 0.299,
-      "date": "2026-12-26T16:38:07.673303+00:00"
+      "bid": 0.2997,
+      "date": "2026-12-26T18:36:29.001693+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -839,8 +839,8 @@
   "objectif_eur": 350,
   "echeance": "2027-01-05T15:49:00+01:00",
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-26T16:38:00+00:00",
-  "run_id": "51976549738",
-  "last_btc": 46097.9,
-  "last_market_date": "2026-12-26T15:50:45.738515+00:00"
+  "slot": "2026-12-26T18:36:00+00:00",
+  "run_id": "51990872134",
+  "last_btc": 46342.7,
+  "last_market_date": "2026-12-26T18:36:11.642233+00:00"
 }
