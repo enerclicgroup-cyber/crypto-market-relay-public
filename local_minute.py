@@ -1,5 +1,6 @@
 """Minute market research companion, Mac/Linux. No trading, no model API."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 import fcntl
 import hashlib
@@ -170,12 +171,13 @@ def publish(packet):
     return p.stdout.strip()
 
 
-def cycle(d, send=False):
+def cycle(d, send=False, assets=ASSETS):
     at=time.time()
     if at>=DEADLINE: return {'status':'deadline'}
     detail={}; candidates=[]
-    for asset in ASSETS:
-        source,rows,sha,errors=series(asset)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        collected=list(pool.map(series,assets))
+    for asset,(source,rows,sha,errors) in zip(assets,collected):
         pair=asset+'/EUR'
         if not rows:
             detail[pair]={'status':'no_valid_data','errors':errors}; continue
@@ -227,6 +229,7 @@ def cycle(d, send=False):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--loop',action='store_true',help='observe once per minute until Ctrl-C or existing deadline')
+    parser.add_argument('--focus-only',action='store_true',help='legacy 3-market diagnostic, no broad scan or traders')
     parser.add_argument('--publish',action='store_true',help='opt in to public GitHub alert comments, max 3/day')
     parser.add_argument('--directory',type=Path,default=DEFAULT_DIR)
     args=parser.parse_args()
@@ -242,8 +245,20 @@ def main():
         try: fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError: parser.error('collector already running')
         with db_connect(args.directory/'minute.sqlite3') as d:
+            import wide_research
+            wide_research.setup(d)
             while time.time()<DEADLINE:
-                try: print(encode(cycle(d,args.publish)),flush=True)
+                try:
+                    if args.focus_only:
+                        report=cycle(d,args.publish)
+                    else:
+                        market,focus=wide_research.market_sweep(d)
+                        if market.get('status')=='deadline': break
+                        # Focused verification should not wait for leaderboard requests.
+                        report=cycle(d,args.publish,focus or ASSETS)
+                        report['breadth']=market
+                        report['traders']=wide_research.trader_sweep(d)
+                    print(encode(report),flush=True)
                 except KeyboardInterrupt: break
                 if not args.loop: break
                 # Skip missed slots (sleep/network delays); no catch-up/replayed signals.
