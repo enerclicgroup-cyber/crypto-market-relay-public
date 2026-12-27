@@ -1,7 +1,7 @@
 {
   "version": "committee-sceptic-v1",
   "mode": "observation_sans_effet_sur_ordres",
-  "date": "2026-12-27T11:39:26.087483+00:00",
+  "date": "2026-12-27T12:30:27.460779+00:00",
   "collecte": "2026-12-27T11:39:08.704346+00:00",
   "candidats": 205,
   "avis_sceptique": {
@@ -255,5 +255,5 @@
       "avis": "passer"
     }
   ],
-  "decision_id": "D-20261227-113926-V168"
+  "decision_id": "D-20261227-123027-V169"
 }
