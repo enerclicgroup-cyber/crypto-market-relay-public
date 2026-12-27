@@ -30,7 +30,7 @@ Les workflows cloud existants restent autonomes.
 
 ## Fonctionnement
 
-- BTC/EUR, ETH/EUR, SOL/EUR; limite volontaire pour ne pas saturer les API.
+- BTC/EUR, ETH/EUR, SOL/EUR et candidats EUR dynamiques (voir couverture étendue ci-dessous).
   Bitstamp OHLC à la minute, Kraken OHLC en secours par paire. Séries de
   60 minutes closes, timestamps UTC, contrôles qualité, volume, absence de trous,
   fraîcheur maximale 90 secondes. Une tentative par source. La collecte
@@ -65,3 +65,48 @@ Documentation fournisseurs: [Bitstamp](https://www.bitstamp.net/api/),
 [Kraken OHLC](https://docs.kraken.com/exchange/guides/general/historical-data),
 [Kraken Depth](https://docs.kraken.com/api-reference/market-data/get-order-book),
 [gh pr comment](https://cli.github.com/manual/gh_pr_comment).
+
+## Couverture étendue — scanner large
+
+Le mode par défaut collecte en lots **tous les tickers spot publiquement
+disponibles** sur Bitstamp et Kraken (EUR, USD et autres devises de cotation en
+contexte). Un seul appel de tickers par place et par minute; métadonnées Kraken
+actualisées toutes les heures. Il calcule spread, volume dans la devise de
+cotation, variation de la journée (Kraken: depuis l'ouverture UTC, Bitstamp:
+24h), et variation entre observations consécutives quand possible. Aucun taux
+de change n'est supposé, aucun prix d'exécution n'est déduit. Les horodatages
+des tickers Kraken ne sont pas fournis; ces snapshots ne sont donc pas des ticks
+frais certifiés. Les timestamps Bitstamp sont des timestamps de snapshot, pas
+des preuves de date de dernière transaction. Les marchés non spot, invalides,
+ou périmés n'autorisent aucune décision d'exécution.
+
+Le filtre approfondi examine désormais jusqu'à 12 actifs EUR par passage:
+BTC, ETH, SOL puis candidats classés et rotation. Les 60 bougies closes,
+volumes et contrôles existants restent nécessaires; les paires non EUR ne
+servent que de contexte. Le scanner large conserve deux heures de snapshots
+détaillés (pour limiter le disque), compteurs de couverture et diagnostics
+14 jours. `--focus-only` conserve le petit test à trois marchés et sans traders.
+La cadence est visée, pas garantie: aucune lecture rétroactive lors d'un retard,
+d'une panne réseau ou d'un Mac en veille.
+
+### Traders publics
+
+Une fois par heure, lecture du classement Hyperliquid et métadonnées spot.
+Évaluation de tous les comptes renvoyés; jusqu'à 100 comptes distincts
+retenus selon P&L positif 7j/30j, rendement positif, taille du compte et activité
+(minimum déclaré de 10 000). Sélection intercalée par P&L, ROI et capital.
+Pas de label de « meilleur trader » certifié: P&L peut inclure des dérivés
+ou levier, et classement non officiel/non daté. À chaque minute, trois comptes
+prioritaires et cinq en rotation (100 comptes parcourus en environ 20 minutes
+si aucune interruption). Maximum de huit lectures d'historique de transactions
+par minute, compatible avec le plafond documenté de poids 1200/minute
+(même 2000 résultats par réponse); réserve pour métadonnées et autres appels.
+Fenêtre de lecture limitée à 30 minutes, aucune relecture rétroactive après
+une lacune, seules transactions spot identifiées, dedup par adresse/hash/tid.
+Le plafond de 30 fills affichés par compte est conservé et les échantillons
+tronqués signalés. Si l'API renvoie 429, pause locale de cinq minutes.
+Ne jamais copier ni présenter ces observations comme des décisions du moteur.
+Aucun coût IA pour scanner les marchés ou les comptes. Le plafond de trois
+**alertes GitHub** par jour reste distinct de la couverture, et le déclencheur
+IA par événement n'a pas été validé par ChatGPT.
+[Limites API Hyperliquid](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/rate-limits-and-user-limits).

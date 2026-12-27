@@ -28,7 +28,7 @@ def number(n):
     return v
 
 
-def shortlist(data):
+def shortlist(data,limit=MAX_USERS):
     """Current relative candidates, not verified skill: 7d + 30d PnL/ROI, volume and account size."""
     rows=data['leaderboardRows']
     unique={}
@@ -47,7 +47,7 @@ def shortlist(data):
                               week_roi=rw,month_roi=rm,week_volume=vw,month_volume=vm)
         except (KeyError,ValueError,TypeError,AttributeError): continue
     ranked=sorted(unique.values(),key=lambda r:(min(r['week_roi'],r['month_roi']),min(r['week_pnl'],r['month_pnl']),r['address']),reverse=True)
-    return ranked[:MAX_USERS]
+    return ranked if limit is None else ranked[:limit]
 
 
 def spot_pairs(meta):
