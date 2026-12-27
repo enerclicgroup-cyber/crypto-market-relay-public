@@ -1,11 +1,11 @@
 {
-  "version": "V175",
-  "precedente": "V174",
-  "date": "2026-12-27T19:01:19.847514+00:00",
-  "decision_id": "D-20261227-190119-V175",
+  "version": "V176",
+  "precedente": "V175",
+  "date": "2026-12-27T19:37:10.068381+00:00",
+  "decision_id": "D-20261227-193709-V176",
   "evenement": "abstention",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 295.076578324247,
+  "capital_actuel_eur": 294.968649288247,
   "cash_eur": 181.599665138847,
   "autres_devises": {},
   "positions_ouvertes": [
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "VIRTUALEUR",
       "q": 169.06843,
-      "bid": 0.3008,
+      "bid": 0.3001,
       "date": "2026-12-26T04:30:38.568335+00:00",
       "score": 8,
       "type": "standard",
@@ -29,14 +29,14 @@
         "realiste": 0.25515026359453774,
         "optimiste": 0.0764020235170066
       },
-      "observed": "2026-12-27T19:01:19.647349+00:00"
+      "observed": "2026-12-27T19:37:09.862394+00:00"
     },
     {
       "symbol": "ETH",
       "platform": "kraken_public",
       "key": "XETHZEUR",
       "q": 0.04167546,
-      "bid": 1502.59,
+      "bid": 1502.84,
       "date": "2026-12-27T09:18:29.834324+00:00",
       "score": 9,
       "type": "standard",
@@ -51,7 +51,7 @@
         "realiste": 0.28305706542564274,
         "optimiste": 0.06514291152599734
       },
-      "observed": "2026-12-27T19:01:19.847514+00:00"
+      "observed": "2026-12-27T19:37:10.068381+00:00"
     }
   ],
   "positions_fermees": [
@@ -930,27 +930,27 @@
   ],
   "frais_cumules_eur": 5.065061713467545,
   "pnl_realise_eur": -4.623016735832906,
-  "pnl_latent_eur": -0.3004049399200843,
-  "performance_pct": -1.6411405585843308,
+  "pnl_latent_eur": -0.40833397592011433,
+  "performance_pct": -1.6771169039176748,
   "risque_engage_eur": 2.9999998226854476,
   "perte_quotidienne_eur": 0.5978729026043794,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 106,
+    "LIMITE_RISQUE": 107,
     "SCORE_INSUFFISANT": 3
   },
   "sources_valorisation": [
     {
       "symbol": "VIRTUAL",
       "platform": "kraken_public",
-      "bid": 0.3008,
-      "date": "2026-12-27T19:01:19.647349+00:00"
+      "bid": 0.3001,
+      "date": "2026-12-27T19:37:09.862394+00:00"
     },
     {
       "symbol": "ETH",
       "platform": "kraken_public",
-      "bid": 1502.59,
-      "date": "2026-12-27T19:01:19.847514+00:00"
+      "bid": 1502.84,
+      "date": "2026-12-27T19:37:10.068381+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -959,8 +959,8 @@
   "objectif_eur": 350,
   "echeance": "2027-01-05T15:49:00+01:00",
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-27T19:01:00+00:00",
-  "run_id": "52156434755",
+  "slot": "2026-12-27T19:37:00+00:00",
+  "run_id": "52160815760",
   "last_btc": 46893.9,
   "last_market_date": "2026-12-27T19:01:00.481224+00:00"
 }
