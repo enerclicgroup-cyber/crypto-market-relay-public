@@ -1,42 +1,20 @@
 {
-  "version": "V178",
-  "precedente": "V177",
-  "date": "2026-12-27T20:59:33.039774+00:00",
-  "decision_id": "D-20261227-205932-V178",
-  "evenement": "abstention",
+  "version": "V179",
+  "precedente": "V178",
+  "date": "2026-12-27T23:08:42.493684+00:00",
+  "decision_id": "D-20261227-230841-V179",
+  "evenement": "entree",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 293.66324581244703,
-  "cash_eur": 181.599665138847,
+  "capital_actuel_eur": 292.07383530712326,
+  "cash_eur": 168.85738932292327,
   "autres_devises": {},
   "positions_ouvertes": [
-    {
-      "symbol": "VIRTUAL",
-      "platform": "kraken_public",
-      "key": "VIRTUALEUR",
-      "q": 169.06843,
-      "bid": 0.2967,
-      "date": "2026-12-26T04:30:38.568335+00:00",
-      "score": 8,
-      "type": "standard",
-      "id": "D-20261226-043038-V140-25",
-      "entry": 0.30205095,
-      "stop": 0.29619771,
-      "target": 0.31375743,
-      "distance": 0.00585324,
-      "risk": 1.4999999822265795,
-      "flow": -51.27154901609454,
-      "costs": {
-        "realiste": 0.25515026359453774,
-        "optimiste": 0.0764020235170066
-      },
-      "observed": "2026-12-27T20:59:32.905960+00:00"
-    },
     {
       "symbol": "ETH",
       "platform": "kraken_public",
       "key": "XETHZEUR",
       "q": 0.04167546,
-      "bid": 1485.31,
+      "bid": 1477.07,
       "date": "2026-12-27T09:18:29.834324+00:00",
       "score": 9,
       "type": "standard",
@@ -51,7 +29,28 @@
         "realiste": 0.28305706542564274,
         "optimiste": 0.06514291152599734
       },
-      "observed": "2026-12-27T20:59:33.039774+00:00"
+      "observed": "2026-12-27T23:08:42.278073+00:00"
+    },
+    {
+      "symbol": "PAXG",
+      "platform": "kraken_public",
+      "key": "PAXGEUR",
+      "q": 0.01827444,
+      "bid": 3374.05,
+      "date": "2026-12-27T23:08:42.493684+00:00",
+      "score": 7,
+      "type": "standard",
+      "id": "D-20261227-230841-V179-31",
+      "entry": 3376.7759025420096,
+      "stop": 3326.1242640038795,
+      "target": 3478.07917961827,
+      "distance": 50.65163853813014,
+      "risk": 1.4999993046278162,
+      "flow": -61.955523378947596,
+      "costs": {
+        "realiste": 0.28723776034759996,
+        "optimiste": 0.07108903355519768
+      }
     }
   ],
   "positions_fermees": [
@@ -473,6 +472,36 @@
       "results": {
         "realiste": 0.8208643903932541,
         "optimiste": 1.036468898302807
+      }
+    },
+    {
+      "symbol": "VIRTUAL",
+      "platform": "kraken_public",
+      "key": "VIRTUALEUR",
+      "q": 169.06843,
+      "bid": 0.2924,
+      "date": "2026-12-26T04:30:38.568335+00:00",
+      "score": 8,
+      "type": "standard",
+      "id": "D-20261226-043038-V140-25",
+      "entry": 0.30205095,
+      "stop": 0.29619771,
+      "target": 0.31375743,
+      "distance": 0.00585324,
+      "risk": 1.4999999822265795,
+      "flow": -51.27154901609454,
+      "costs": {
+        "realiste": 0.25515026359453774,
+        "optimiste": 0.0764020235170066
+      },
+      "observed": "2026-12-27T23:08:42.052421+00:00",
+      "exit": "2026-12-27T23:08:42.052421+00:00",
+      "sell": "D-20261227-230841-V179-30",
+      "reason": "stop",
+      "net": -2.0583014530706762,
+      "results": {
+        "realiste": -2.0583014530706762,
+        "optimiste": -1.7066274529490117
       }
     }
   ],
@@ -926,14 +955,44 @@
         "realiste": 0.28305706542564274,
         "optimiste": 0.06514291152599734
       }
+    },
+    {
+      "id": "D-20261227-230841-V179-30",
+      "symbol": "VIRTUAL",
+      "date": "2026-12-27T23:08:42.052421+00:00",
+      "side": "sell",
+      "q": 169.06843,
+      "price": 0.2922538,
+      "rate": 0.004,
+      "fee": 0.197643564510136,
+      "flow": 49.21324756302386,
+      "costs": {
+        "realiste": 0.2561750549761298,
+        "optimiste": 0.08324929493199627
+      }
+    },
+    {
+      "id": "D-20261227-230841-V179-31",
+      "symbol": "PAXG",
+      "date": "2026-12-27T23:08:42.493684+00:00",
+      "side": "buy",
+      "q": 0.01827444,
+      "price": 3376.7759025420096,
+      "rate": 0.004,
+      "fee": 0.2468347544977992,
+      "flow": -61.955523378947596,
+      "costs": {
+        "realiste": 0.28723776034759996,
+        "optimiste": 0.07108903355519768
+      }
     }
   ],
-  "frais_cumules_eur": 5.065061713467545,
-  "pnl_realise_eur": -4.623016735832906,
-  "pnl_latent_eur": -1.7137374517200632,
-  "performance_pct": -2.1122513958509948,
-  "risque_engage_eur": 2.9999998226854476,
-  "perte_quotidienne_eur": 0.5978729026043794,
+  "frais_cumules_eur": 5.5095400324754795,
+  "pnl_realise_eur": -6.681318188903583,
+  "pnl_latent_eur": -1.2448465039731564,
+  "performance_pct": -2.6420548976255787,
+  "risque_engage_eur": 2.999999145086684,
+  "perte_quotidienne_eur": 2.0583014530706762,
   "decisions_en_attente": [],
   "compteur_abstentions": {
     "LIMITE_RISQUE": 109,
@@ -941,16 +1000,16 @@
   },
   "sources_valorisation": [
     {
-      "symbol": "VIRTUAL",
-      "platform": "kraken_public",
-      "bid": 0.2967,
-      "date": "2026-12-27T20:59:32.905960+00:00"
-    },
-    {
       "symbol": "ETH",
       "platform": "kraken_public",
-      "bid": 1485.31,
-      "date": "2026-12-27T20:59:33.039774+00:00"
+      "bid": 1477.07,
+      "date": "2026-12-27T23:08:42.278073+00:00"
+    },
+    {
+      "symbol": "PAXG",
+      "platform": "kraken_public",
+      "bid": 3374.05,
+      "date": "2026-12-27T23:08:42.493684+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -959,8 +1018,8 @@
   "objectif_eur": 350,
   "echeance": "2027-01-05T15:49:00+01:00",
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-27T20:59:00+00:00",
-  "run_id": "52170623386",
-  "last_btc": 46893.9,
-  "last_market_date": "2026-12-27T19:01:00.481224+00:00"
+  "slot": "2026-12-27T23:08:00+00:00",
+  "run_id": "52185887590",
+  "last_btc": 46172.0,
+  "last_market_date": "2026-12-27T23:08:25.399151+00:00"
 }
