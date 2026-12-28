@@ -278,7 +278,7 @@ class Disk(unittest.TestCase):
         env = patch.dict(os.environ, {}, clear=False)
         env.start()
         self.addCleanup(env.stop)
-        for key in ('GITHUB_RUN_ID','GITHUB_EVENT_NAME','RELAY_CRON'):
+        for key in ('GITHUB_RUN_ID','GITHUB_EVENT_NAME','RELAY_CRON','GH_TOKEN'):
             os.environ.pop(key,None)
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -327,6 +327,21 @@ class Disk(unittest.TestCase):
         self.assertTrue(e.execute(scheduled=True))
         self.assertEqual(read(e.STATE)['transactions'],[])
         book.assert_not_called()
+
+    @patch('engine.cloud_context.read')
+    @patch('engine.book',return_value=quote())
+    def test_cloud_context_never_forces_a_trade(self,book,read_cloud):
+        publish({'data/scan.json':dump(packet(3))})
+        read_cloud.return_value={'status':'fresh_context','execution_eligible':False,
+            'signals':{'BTC':{'symbol':'BTC','candidate':True,'candle_end':int(T.timestamp())-60,
+                              'flags':['three_bullish'],'execution_eligible':False}}}
+        self.assertTrue(e.execute(scheduled=True))
+        self.assertEqual(read(e.STATE)['transactions'],[])
+        book.assert_not_called()
+        row=json.loads(Path('data/journal.jsonl').read_text().splitlines()[-1])
+        self.assertEqual(row['cloud_minute']['matches'][0]['symbol'],'BTC')
+        self.assertEqual(row['code'],'SCORE_INSUFFISANT')
+        e.audit(read(e.STATE))
 
     @patch('engine.book',return_value=quote())
     def test_position_outage_does_not_mutate_portfolio(self,book):

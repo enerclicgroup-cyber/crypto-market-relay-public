@@ -1,6 +1,6 @@
 """Objective, causal OHLCV hypotheses. Not trading rules or forecasts.
 
-Only completed hourly candles may be passed. Fixed definitions intentionally
+Only completed, aligned candles may be passed; hourly by default. Fixed definitions intentionally
 avoid discretionary chart drawing and do not infer trader intent.
 """
 import math
@@ -14,8 +14,9 @@ BEAR = ("three_bearish", "evening_star", "bearish_engulfing", "bearish_fvg",
         "breakdown", "failed_breakout", "double_top")
 
 
-def describe(candles):
+def describe(candles, step=HOUR):
     """Use exact same closed bars as scanner, never add points to its score."""
+    if step not in (60,HOUR): raise ValueError("unsupported candle timeframe")
     ts, o, h, l, c, v = (candles[k] for k in ("t", "o", "h", "l", "c", "v"))
     if not (len(ts) == len(o) == len(h) == len(l) == len(c) == len(v) >= 25):
         raise ValueError("insufficient candles")
@@ -24,9 +25,9 @@ def describe(candles):
            (0 < r[3] <= min(r[1], r[4]) <= max(r[1], r[4]) <= r[2] and r[5] >= 0)
            for r in rows):
         raise ValueError("invalid candles")
-    if any(b[0]-a[0] != HOUR for a,b in zip(rows, rows[1:])):
+    if any(b[0]-a[0] != step for a,b in zip(rows, rows[1:])):
         raise ValueError("gaps")
-    if rows[-1][0]+HOUR != candles["last_end"]:
+    if rows[-1][0]+step != candles["last_end"]:
         raise ValueError("invalid close time")
     a,b,d = rows[-3:]
     prior = rows[:-3]

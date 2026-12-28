@@ -80,6 +80,7 @@ jobs:
         continue-on-error: true
         env:
           RELAY_CRON: ${{ github.event.schedule }}
+          GH_TOKEN: ${{ github.token }}
         run: python3 engine.py --scheduled
 """
     paths = 'data/latest.json data/scan.json' if name=='collect' else 'data state/portfolio.json docs'
