@@ -23,8 +23,7 @@ caffeinate -i python3 -u -B local_minute.py --loop --publish
 ```
 
 Ctrl-C arrête le collecteur. Le Mac doit rester éveillé; fermer le capot peut
-interrompre le service. Ne pas configurer un lancement au démarrage sans
-demande. La boucle ne rattrape jamais les minutes manquées. Le 5 janvier 2027 à 15h49 Paris est un bilan intermédiaire; le service continue tant qu'il est actif, sauf arrêt explicite ou date de fin ultérieurement configurée. Récupérer main à jour avant relance.
+interrompre le service. Le mode service optionnel ci-dessous nécessite une installation explicite par le propriétaire. La boucle ne rattrape jamais les minutes manquées. Le 5 janvier 2027 à 15h49 Paris est un bilan intermédiaire; le service continue tant qu'il est actif, sauf arrêt explicite ou date de fin ultérieurement configurée. Récupérer main à jour avant relance.
 Les workflows cloud existants restent autonomes.
 
 ## Fonctionnement
@@ -188,3 +187,62 @@ journalisés avec preuve et heure; risque EUR initial réservé, aucune hausse
 de quantité ni levier. Les prix de sortie et le gain ne sont pas garantis en
 cas de gap ou liquidité insuffisante. Tests fonctionnels seulement, pas de
 preuve statistique de surperformance.
+
+## Réparation du 28/12/2026 — service Mac optionnel et secours
+
+Depuis le **même clone**, arrêter d'abord l'ancienne session (Ctrl-C),
+sans supprimer la base SQLite. Après intégration de cette mise à jour :
+
+```bash
+git pull --ff-only
+python3 -B local_service.py install
+python3 -B local_service.py status
+```
+
+Le service est un LaunchAgent de la session utilisateur macOS, pas un
+daemon système. Il redémarre la boucle après un échec, même si le terminal
+est fermé, et la relance à la connexion de l'utilisateur. Il n'installe
+ni paquet ni compte et utilise Python 3.11+ et le GitHub CLI déjà configuré.
+Il donne à launchd un PATH explicite pour Python et gh. Le processus garde
+le Mac éveillé contre la veille d'inactivité tant que le collecteur tourne;
+il ne dispense pas de laisser le capot ouvert, la machine alimentée et le
+réseau disponible. Une extinction, déconnexion ou veille forcée interrompt
+la recherche locale; le cloud reste indépendant.
+
+Le superviseur vérifie les cycles réellement terminés (fichier local
+collector-health.json). Après 12 minutes sans cycle complet, il arrête
+le processus bloqué et demande son redémarrage. Le verrou existant et le
+verrou superviseur empêchent les doubles boucles; l'historique SQLite reste
+intact. Une perte d'authentification GitHub ne stoppe plus la recherche:
+les alertes ne sont pas réservées avant une vérification d'authentification
+réussie, réessayée au plus toutes les 5 minutes. Les heartbeats non confirmés
+expirent comme auparavant. Le journal de service local est borné (3 × 1 Mo),
+et aucun chemin local, jeton ou portefeuille ne part avec le heartbeat.
+
+Le service vérifie également le moteur cloud au plus toutes les cinq minutes,
+sans appel de modèle IA. En cas d'état et de watchdog anciens de plus de
+15 minutes, vérification du dépôt public, de la branche et de la configuration,
+de l’activation des workflows et de l’absence de jobs en file d’attente, du registre et du journal.
+Sans preuve ou en cas d'arrêt explicite, refus. Le secours écrit seulement
+ops/heartbeat.json, en conditionnant la mise à jour au SHA lu, avec le même
+délai partagé de 45 minutes et une unique tentative après 90 minutes si le
+signal précédent est resté sans run. Une tentative ambiguë est conservée
+localement, non répétée immédiatement. Seul le watchdog cloud décide de
+lancer le moteur ou la collecte. Le service n'exécute jamais engine.py comme
+programme, ne change pas la stratégie, et n'écrit pas le portefeuille. Le
+cron GitHub et la surveillance ChatGPT horaire restent inchangés. GitHub peut
+retarder ou supprimer des runs sous charge; aucune cadence garantie.
+
+`python3 -B local_service.py status` affiche le dernier cycle local,
+le résultat du contrôle cloud et la présence réellement relue sur GitHub.
+Si la présence reste non confirmée, vérifier `gh auth status` sur le Mac.
+Ne jamais envoyer les secrets. Ce programme ne prouve pas l'état électrique
+du Mac. Arrêt volontaire et désinstallation (historique préservé) :
+
+```bash
+python3 -B local_service.py uninstall
+```
+
+Pour une mise à jour ultérieure, désinstaller/arrêter, git pull --ff-only,
+réinstaller. Pas de mise à jour automatique du code. L'exécution sur Linux
+ne valide pas launchd; l'installation doit être confirmée sur le Mac.

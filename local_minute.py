@@ -9,6 +9,7 @@ import math
 import os
 from pathlib import Path
 import shutil
+import signal
 import sqlite3
 import statistics
 import subprocess
@@ -16,7 +17,7 @@ import time
 from zoneinfo import ZoneInfo
 import relay
 import collector_presence
-from common import C, stamp
+from common import C, stamp, publish as atomic_publish
 
 REPO = 'enerclicgroup-cyber/crypto-market-relay-public'
 PR = 11  # Dedicated draft, never merged.
@@ -227,6 +228,28 @@ def cycle(d, send=False, assets=ASSETS):
     return {'status':'observed','at_utc':dt.datetime.fromtimestamp(at,dt.timezone.utc).isoformat(),'markets':detail}
 
 
+def auth_ready():
+    try:
+        if not shutil.which('gh'):
+            return False
+        return subprocess.run(['gh','auth','status','--hostname','github.com'],
+                              capture_output=True,timeout=10,
+                              env={**os.environ,'GH_PROMPT_DISABLED':'1'}).returncode==0
+    except (OSError,subprocess.TimeoutExpired):
+        return False
+
+
+def service_health(report, auth):
+    return dict(schema='local-collector-health-v1',pid=os.getpid(),
+                completed_at_utc=collector_presence.iso(time.time()),
+                presence=report['presence'],
+                auth='available' if auth is True else 'unavailable' if auth is False else 'disabled',
+                venue_pairs=report.get('breadth',{}).get('venue_pairs',0),
+                focused_with_data=sum('signal' in m for m in report.get('markets',{}).values()),
+                focus_coverage=report.get('focus_coverage',{}),
+                traders_checked=report.get('traders',{}).get('successful',0))
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--loop',action='store_true',help='observe once per minute until Ctrl-C or existing deadline')
@@ -234,14 +257,13 @@ def main():
     parser.add_argument('--publish',action='store_true',help='opt in to public GitHub alert comments, max 3/day')
     parser.add_argument('--no-presence',action='store_true',help='do not publish the minimal collector heartbeat')
     parser.add_argument('--directory',type=Path,default=DEFAULT_DIR)
+    parser.add_argument('--service-mode',action='store_true',
+                        help='write local cycle health, no full report to service logs')
     args=parser.parse_args()
-    if args.publish:
-        if not shutil.which('gh'): parser.error('gh absent; install GitHub CLI and configure authentication locally')
-        # CLI auth is not an IA call. No credential printed or saved here.
-        try:
-            p=subprocess.run(['gh','auth','status','--hostname','github.com'],capture_output=True,timeout=10)
-        except (OSError,subprocess.TimeoutExpired): parser.error('GitHub authentication check failed')
-        if p.returncode: parser.error('GitHub auth unavailable; use gh auth status locally')
+    # For service use, do not stop the market research merely because the
+    # optional GitHub publication channel is temporarily unavailable.
+    send_enabled=False
+    auth_checked=-float('inf')
     args.directory.mkdir(parents=True,exist_ok=True)
     with (args.directory/'collector.lock').open('a') as lock:
         try: fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -250,21 +272,33 @@ def main():
             import wide_research
             wide_research.setup(d)
             presence=collector_presence.Publisher(enabled=args.loop and not args.no_presence)
+            def terminate(signum, frame):
+                raise KeyboardInterrupt
+            signal.signal(signal.SIGTERM,terminate)
             try:
                 while time.time()<DEADLINE:
                     try:
+                        if args.publish and time.monotonic()-auth_checked>=300:
+                            auth_checked=time.monotonic()
+                            send_enabled=auth_ready()
                         if args.focus_only:
-                            report=cycle(d,args.publish)
+                            report=cycle(d,send_enabled)
                         else:
                             market,focus=wide_research.market_sweep(d)
                             if market.get('status')=='deadline': break
                             # Focused verification should not wait for leaderboard requests.
-                            report=cycle(d,args.publish,focus or ASSETS)
+                            report=cycle(d,send_enabled,focus or ASSETS)
                             report['breadth']=market
                             report['focus_coverage']=wide_research.focus_coverage(d,time.time())
                             report['traders']=wide_research.trader_sweep(d)
                         report['presence']=presence.update(report)
-                        print(encode(report),flush=True)
+                        if args.service_mode:
+                            health=service_health(report,send_enabled if args.publish else None)
+                            atomic_publish({args.directory/'collector-health.json':encode(health)})
+                            print(encode(health),flush=True)
+                        else:
+                            report['publication_auth']='available' if send_enabled else 'unavailable' if args.publish else 'disabled'
+                            print(encode(report),flush=True)
                     except KeyboardInterrupt: break
                     if not args.loop: break
                     # Skip missed slots (sleep/network delays); no catch-up/replayed signals.
