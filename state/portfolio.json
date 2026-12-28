@@ -1,11 +1,11 @@
 {
-  "version": "V192",
-  "precedente": "V191",
-  "date": "2026-12-28T20:27:43.743303+00:00",
-  "decision_id": "D-20261228-202742-V192",
+  "version": "V193",
+  "precedente": "V192",
+  "date": "2026-12-28T20:42:17.869030+00:00",
+  "decision_id": "D-20261228-204214-V193",
   "evenement": "abstention",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 289.85126794351754,
+  "capital_actuel_eur": 289.8519989211175,
   "cash_eur": 228.71157050191752,
   "autres_devises": {},
   "positions_ouvertes": [
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "PAXGEUR",
       "q": 0.01827444,
-      "bid": 3345.64,
+      "bid": 3345.68,
       "date": "2026-12-27T23:08:42.493684+00:00",
       "score": 7,
       "type": "standard",
@@ -29,7 +29,7 @@
         "realiste": 0.28723776034759996,
         "optimiste": 0.07108903355519768
       },
-      "observed": "2026-12-28T20:27:42.434758+00:00"
+      "observed": "2026-12-28T20:42:15.867862+00:00"
     }
   ],
   "positions_fermees": [
@@ -1073,13 +1073,13 @@
   ],
   "frais_cumules_eur": 6.0404459927326855,
   "pnl_realise_eur": -9.332906119134947,
-  "pnl_latent_eur": -0.8158259373475119,
-  "performance_pct": -3.382910685494156,
+  "pnl_latent_eur": -0.8150949597475403,
+  "performance_pct": -3.3826670262941616,
   "risque_engage_eur": 1.4999993046278162,
   "perte_quotidienne_eur": 4.709889383302041,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 119,
+    "LIMITE_RISQUE": 120,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 2
   },
@@ -1087,8 +1087,8 @@
     {
       "symbol": "PAXG",
       "platform": "kraken_public",
-      "bid": 3345.64,
-      "date": "2026-12-28T20:27:42.434758+00:00"
+      "bid": 3345.68,
+      "date": "2026-12-28T20:42:15.867862+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -1097,8 +1097,8 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-28T20:27:00+00:00",
-  "run_id": "52379023702",
+  "slot": "2026-12-28T20:42:00+00:00",
+  "run_id": "52381494775",
   "last_btc": 45456.9,
   "last_market_date": "2026-12-28T18:46:09.344755+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
