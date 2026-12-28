@@ -1,7 +1,7 @@
 {
   "version": "committee-sceptic-v1",
   "mode": "observation_sans_effet_sur_ordres",
-  "date": "2026-12-28T22:06:20.580309+00:00",
+  "date": "2026-12-28T22:12:24.227643+00:00",
   "collecte": "2026-12-28T21:43:18.744808+00:00",
   "candidats": 205,
   "avis_sceptique": {
@@ -13,8 +13,7 @@
     "TENDANCE_ET_MOMENTUM_NEGATIFS": 127
   },
   "tentatives_moteur": {
-    "LIMITE_RISQUE": 6,
-    "SPREAD": 1,
+    "LIMITE_RISQUE": 7,
     "SCORE_INSUFFISANT": 1
   },
   "details": [
@@ -439,5 +438,5 @@
       "avis": "passer"
     }
   ],
-  "decision_id": "D-20261228-220620-V198"
+  "decision_id": "D-20261228-221224-V199"
 }
