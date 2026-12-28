@@ -1,12 +1,12 @@
 {
-  "version": "V180",
-  "precedente": "V179",
-  "date": "2026-12-28T00:47:00.604072+00:00",
-  "decision_id": "D-20261228-004700-V180",
-  "evenement": "entree",
+  "version": "V181",
+  "precedente": "V180",
+  "date": "2026-12-28T03:07:13.641485+00:00",
+  "decision_id": "D-20261228-030710-V181",
+  "evenement": "sortie",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 291.00054086299315,
-  "cash_eur": 193.51941349159316,
+  "capital_actuel_eur": 289.81563278551755,
+  "cash_eur": 228.71157050191752,
   "autres_devises": {},
   "positions_ouvertes": [
     {
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "PAXGEUR",
       "q": 0.01827444,
-      "bid": 3358.44,
+      "bid": 3343.69,
       "date": "2026-12-27T23:08:42.493684+00:00",
       "score": 7,
       "type": "standard",
@@ -29,28 +29,7 @@
         "realiste": 0.28723776034759996,
         "optimiste": 0.07108903355519768
       },
-      "observed": "2026-12-28T00:47:00.440954+00:00"
-    },
-    {
-      "symbol": "KAT",
-      "platform": "kraken_public",
-      "key": "KATEUR",
-      "q": 16442.40305,
-      "bid": 0.002196,
-      "date": "2026-12-28T00:47:00.604072+00:00",
-      "score": 7,
-      "type": "standard",
-      "id": "D-20261228-004700-V180-33",
-      "entry": 0.0021998427694864815,
-      "stop": 0.0021668451279441845,
-      "target": 0.002265838052571076,
-      "distance": 3.299764154229722e-05,
-      "risk": 0.9132787967382863,
-      "flow": -36.31538426837508,
-      "costs": {
-        "realiste": 0.19142476752506762,
-        "optimiste": 0.05258280495389505
-      }
+      "observed": "2026-12-28T03:07:11.170716+00:00"
     }
   ],
   "positions_fermees": [
@@ -532,6 +511,36 @@
       "results": {
         "realiste": -1.5283606721806606,
         "optimiste": -1.0961837898155955
+      }
+    },
+    {
+      "symbol": "KAT",
+      "platform": "kraken_public",
+      "key": "KATEUR",
+      "q": 16442.40305,
+      "bid": 0.00215,
+      "date": "2026-12-28T00:47:00.604072+00:00",
+      "score": 7,
+      "type": "standard",
+      "id": "D-20261228-004700-V180-33",
+      "entry": 0.0021998427694864815,
+      "stop": 0.0021668451279441845,
+      "target": 0.002265838052571076,
+      "distance": 3.299764154229722e-05,
+      "risk": 0.9132787967382863,
+      "flow": -36.31538426837508,
+      "costs": {
+        "realiste": 0.19142476752506762,
+        "optimiste": 0.05258280495389505
+      },
+      "observed": "2026-12-28T03:07:11.360974+00:00",
+      "exit": "2026-12-28T03:07:11.360974+00:00",
+      "sell": "D-20261228-030710-V181-34",
+      "reason": "stop",
+      "net": -1.1232272580507043,
+      "results": {
+        "realiste": -1.1232272580507043,
+        "optimiste": -0.8607269148614018
       }
     }
   ],
@@ -1045,31 +1054,40 @@
         "realiste": 0.19142476752506762,
         "optimiste": 0.05258280495389505
       }
+    },
+    {
+      "id": "D-20261228-030710-V181-34",
+      "symbol": "KAT",
+      "date": "2026-12-28T03:07:11.360974+00:00",
+      "side": "sell",
+      "q": 16442.40305,
+      "price": 0.0021489250000000003,
+      "rate": 0.004,
+      "fee": 0.14133396389688502,
+      "flow": 35.19215701032437,
+      "costs": {
+        "realiste": 0.19189435327563426,
+        "optimiste": 0.06823597265750436
+      }
     }
   ],
-  "frais_cumules_eur": 5.8991120288358,
-  "pnl_realise_eur": -8.209678861084242,
-  "pnl_latent_eur": -0.7897802759226096,
-  "performance_pct": -2.9998197123356163,
-  "risque_engage_eur": 2.413278101366102,
-  "perte_quotidienne_eur": 3.586662125251337,
+  "frais_cumules_eur": 6.0404459927326855,
+  "pnl_realise_eur": -9.332906119134947,
+  "pnl_latent_eur": -0.8514610953475028,
+  "performance_pct": -3.394789071494153,
+  "risque_engage_eur": 1.4999993046278162,
+  "perte_quotidienne_eur": 4.709889383302041,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 109,
+    "LIMITE_RISQUE": 110,
     "SCORE_INSUFFISANT": 3
   },
   "sources_valorisation": [
     {
       "symbol": "PAXG",
       "platform": "kraken_public",
-      "bid": 3358.44,
-      "date": "2026-12-28T00:47:00.440954+00:00"
-    },
-    {
-      "symbol": "KAT",
-      "platform": "kraken_public",
-      "bid": 0.002196,
-      "date": "2026-12-28T00:47:00.604072+00:00"
+      "bid": 3343.69,
+      "date": "2026-12-28T03:07:11.170716+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -1078,8 +1096,8 @@
   "objectif_eur": 350,
   "echeance": "2027-01-05T15:49:00+01:00",
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-28T00:47:00+00:00",
-  "run_id": "52197384873",
-  "last_btc": 46172.0,
-  "last_market_date": "2026-12-27T23:08:25.399151+00:00"
+  "slot": "2026-12-28T03:07:00+00:00",
+  "run_id": "52214384645",
+  "last_btc": 45316.0,
+  "last_market_date": "2026-12-28T03:06:45.605623+00:00"
 }
