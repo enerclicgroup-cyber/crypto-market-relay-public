@@ -58,6 +58,18 @@ class QualityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             d.latest([{'Date':'2026-12-28','Close':'NaN'}],CT)
 
+    def test_backup_chart_identity_and_causality(self):
+        raw={'chart':{'error':None,'result':[{'meta':{'symbol':'SPY','currency':'USD',
+                'dataGranularity':'1d','exchangeTimezoneName':'America/New_York'},
+                'timestamp':[E-3600],'indicators':{'quote':[{'close':[100],'volume':[50]}]}}]}}
+        row=d.latest_chart(raw,'SPY','USD',CT)
+        self.assertEqual(row['value'],100)
+        self.assertFalse(row['executable'])
+        self.assertFalse(row['close_certified'])
+        with self.assertRaises(ValueError): d.latest_chart(raw,'SPY','EUR',CT)
+        raw['chart']['result'][0]['timestamp']=[E+1]
+        with self.assertRaises(ValueError): d.latest_chart(raw,'SPY','USD',CT)
+
     def test_two_sided_trader_context(self):
         db=local_minute.db_connect(':memory:');wide.setup(db)
         with db:
