@@ -261,6 +261,7 @@ def main():
                             # Focused verification should not wait for leaderboard requests.
                             report=cycle(d,args.publish,focus or ASSETS)
                             report['breadth']=market
+                            report['focus_coverage']=wide_research.focus_coverage(d,time.time())
                             report['traders']=wide_research.trader_sweep(d)
                         report['presence']=presence.update(report)
                         print(encode(report),flush=True)
