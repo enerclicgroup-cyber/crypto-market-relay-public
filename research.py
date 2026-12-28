@@ -195,7 +195,7 @@ def main():
     failed=False
     try:
         now=datetime.now(UTC)
-        if args.scheduled and now>=stamp(C['deadline']):
+        if args.scheduled and C['deadline'] and now>=stamp(C['deadline']):
             report=dict(statut='echeance_atteinte',execution_eligible=False)
         else:
             at=stamp(args.as_of) if args.as_of else now

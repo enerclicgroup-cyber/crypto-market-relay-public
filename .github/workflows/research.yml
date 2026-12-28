@@ -26,7 +26,7 @@ jobs:
       - name: Check simulation deadline
         id: window
         run: |
-          if python3 -c 'from common import C, UTC, stamp; from datetime import datetime; exit(int(datetime.now(UTC)>=stamp(C["deadline"])))'; then
+          if python3 -c 'from common import C, UTC, stamp; from datetime import datetime; exit(int(bool(C["deadline"]) and datetime.now(UTC)>=stamp(C["deadline"])))'; then
             echo "active=true" >> "$GITHUB_OUTPUT"
           else
             echo "Échéance atteinte : aucune collecte ni recherche." >> "$GITHUB_STEP_SUMMARY"

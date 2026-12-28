@@ -46,7 +46,7 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
-          if python3 -c 'from engine import *; exit(int(datetime.now(UTC)>=END))'; then
+          if python3 -c 'from engine import *; exit(int(END is not None and datetime.now(UTC)>=END))'; then
             python3 -B trade_audit.py | tee -a "$GITHUB_STEP_SUMMARY"
           else
             python3 -B trade_audit.py --ledger-only | tee -a "$GITHUB_STEP_SUMMARY"
@@ -55,7 +55,7 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
-          if python3 -c 'from engine import *; exit(int(datetime.now(UTC)>=END))'; then
+          if python3 -c 'from engine import *; exit(int(END is not None and datetime.now(UTC)>=END))'; then
             python3 -B candle_experiment.py | tee -a "$GITHUB_STEP_SUMMARY"
           fi
       - name: Publish diagnostic to job summary only

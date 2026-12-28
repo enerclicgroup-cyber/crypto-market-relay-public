@@ -77,6 +77,23 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual(result['score_code'], sum(pts.values()))
         self.assertLessEqual(result['score_code'], 9)
 
+    def test_long_history_is_contiguous_and_preserves_reference_window(self):
+        closes=[100+0.02*i+(0.3 if i%2 else -0.3) for i in range(720)]
+        data=rows(closes)
+        a=scan.parse_candles(data,data[-1][0]+H)
+        self.assertEqual(len(a['c']),120)
+        self.assertEqual(len(a['long_closes']),720)
+        horizon=scan.analyse('TEST',a,.001,0)['horizon_observation']
+        self.assertTrue(horizon['trend_14d_aligned'])
+        self.assertTrue(horizon['trend_28d_aligned'])
+        del data[200]
+        b=scan.parse_candles(data,data[-1][0]+H)
+        self.assertEqual(len(b['c']),120)
+        self.assertEqual(len(b['long_closes']),519)
+        h=scan.analyse('TEST',b,.001,0)['horizon_observation']
+        self.assertTrue(h['trend_14d_aligned'])
+        self.assertFalse(h['trend_28d_aligned'])
+
     def test_downtrend_scores_low(self):
         closes = [150 - 0.3 * i for i in range(80)]
         candles = scan.parse_candles(rows(closes), 2_000_000_000)

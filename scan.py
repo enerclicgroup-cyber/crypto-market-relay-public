@@ -103,6 +103,17 @@ def parse_candles(rows, at_ts):
     rows = list(rows)
     if rows and float(rows[-1][0]) + 3600 > at_ts:
         rows = rows[:-1]
+    history=[]
+    previous=None
+    for r in reversed(rows[-720:]):
+        try:
+            ts,close=finite(r[0]),finite(r[4])
+            if close<=0 or ts+3600>at_ts or (previous is not None and previous-ts!=3600):
+                break
+        except (ValueError,TypeError,KeyError,IndexError):
+            break
+        history.append(close)
+        previous=ts
     rows = rows[-120:]
     if len(rows) < MIN_CANDLES:
         raise ValueError('Not enough complete candles')
@@ -118,7 +129,7 @@ def parse_candles(rows, at_ts):
     recent = t[-MIN_CANDLES:]
     if any(recent[i + 1] - recent[i] != 3600 for i in range(len(recent) - 1)):
         raise ValueError('Gaps in hourly candles (illiquid pair)')
-    return {'t': t, 'o': o, 'h': h, 'l': l, 'c': c, 'v': v, 'last_end': t[-1] + 3600}
+    return {'t': t, 'o': o, 'h': h, 'l': l, 'c': c, 'v': v, 'last_end': t[-1] + 3600, 'long_closes': list(reversed(history))}
 
 
 def analyse(symbol, candles, spread, btc_change_24h):
@@ -150,12 +161,19 @@ def analyse(symbol, candles, spread, btc_change_24h):
     h96 = len(c)>=97 and len(candles['t'])>=97 and all(
         b-a==3600 for a,b in zip(candles['t'][-97:-1],candles['t'][-96:]))
     change96 = c[-1]/c[-97]-1 if h96 else None
-    horizon = dict(mode='experimental_observation',hours_history=96 if h96 else 0,
+    long=candles.get('long_closes',[])
+    change14=long[-1]/long[-337]-1 if len(long)>=337 else None
+    change28=long[-1]/long[-673]-1 if len(long)>=673 else None
+    horizon = dict(mode='experimental_observation',hours_history=max(96 if h96 else 0,len(long)-1),
+                   trend_14d_aligned=bool(h96 and change14 is not None and change14>0),
+                   trend_28d_aligned=bool(h96 and change14 is not None and change14>0 and change28 is not None and change28>0),
+                   change_14d_pct=round(change14*100,3) if change14 is not None else None,
+                   change_28d_pct=round(change28*100,3) if change28 is not None else None,
                    change_96h_pct=round(change96*100,3) if change96 is not None else None,
                    swing_aligned=bool(h96 and change96>0 and change_24h>0 and change_4h>0
                                       and c[-1]>e20>e50 and 50<=rsi14<=70),
                    short_breakout=bool(breakout and volume_ratio>=1.5 and change_4h>0),
-                   weekly_plus='research_only_without_sufficient_history')
+                   weekly_plus='experimental_only_when_contiguous_history_available')
     return {
         'symbol': symbol,
         'patterns': patterns,

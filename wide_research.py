@@ -19,7 +19,7 @@ FOCUS=24
 FOCUS_POOL=100
 FOCUS_WINDOW=5
 CACHE_SECONDS=3600
-DEADLINE=stamp(C['deadline']).timestamp()
+DEADLINE=stamp(C['deadline']).timestamp() if C['deadline'] else float('inf')
 BULK={
     'bitstamp':'https://www.bitstamp.net/api/v2/ticker/',
     'kraken':'https://api.kraken.com/0/public/Ticker',

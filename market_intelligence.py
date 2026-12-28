@@ -188,7 +188,7 @@ def main():
                         'short, previously inspected hourly history; no out-of-sample deployment decision',
                         '15m is a separate observation; not backtested from hourly data',
                         'read-only trader observation, not copy-trading; no live orders or portfolio changes'])
-    if datetime.fromtimestamp(asof,UTC)>=stamp(C['deadline']):
+    if C['deadline'] and datetime.fromtimestamp(asof,UTC)>=stamp(C['deadline']):
         report['status']='deadline reached; no collection'
     else:
         try:

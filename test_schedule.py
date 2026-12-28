@@ -56,7 +56,8 @@ class RecoveryTests(unittest.TestCase):
     def setUp(self):
         import watchdog
         from datetime import timedelta
-        self.t = watchdog.END-timedelta(hours=2)
+        from common import stamp, C
+        self.t = stamp(C["review_date"])-timedelta(hours=2)
         self.recover = watchdog.recover
 
     def fake_gh(self,engine=None,collect=None,active=True):
@@ -108,10 +109,11 @@ class RecoveryTests(unittest.TestCase):
 
     @patch('watchdog.gh')
     def test_no_recovery(self,gh):
-        from engine import END
+        from common import stamp, C
         self.assertFalse(self.recover(self.t,[]))
         self.assertFalse(self.recover(self.t,['comptabilité','moteur']))
-        self.assertFalse(self.recover(END,['moteur']))
+        with patch('watchdog.END',stamp(C['review_date'])):
+            self.assertFalse(self.recover(stamp(C['review_date']),['moteur']))
         gh.assert_not_called()
 
     @patch('watchdog.problems',return_value=[])

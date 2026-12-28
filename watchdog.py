@@ -8,7 +8,7 @@ from metrics import previous
 
 
 def problems(t):
-    if t>=END:
+    if END is not None and t>=END:
         return []
     bad = []
     for path in ('data/latest.json','data/scan.json'):
@@ -66,7 +66,7 @@ def sync(bad):
 
 def recover(t,bad):
     """Single rescue, on main only; fresh state or explicit stops always win."""
-    if t >= END or 'moteur' not in bad or 'comptabilité' in bad:
+    if (END is not None and t >= END) or 'moteur' not in bad or 'comptabilité' in bad:
         return False
     runs_by_workflow = {}
     for workflow in ('engine','collect'):
@@ -94,7 +94,7 @@ def recover(t,bad):
 def wake_after_collect(t=None):
     """Called only after a successful collect/publish, using its job token."""
     t=t or datetime.now(UTC)
-    if t>=END or 'comptabilité' in problems(t):
+    if (END is not None and t>=END) or 'comptabilité' in problems(t):
         print('Collecte : démarrage moteur non autorisé')
         return False
     if gh('api','repos/{owner}/{repo}/actions/workflows/engine.yml','--jq','.state').strip()!='active':

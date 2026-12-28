@@ -24,8 +24,7 @@ caffeinate -i python3 -u -B local_minute.py --loop --publish
 
 Ctrl-C arrête le collecteur. Le Mac doit rester éveillé; fermer le capot peut
 interrompre le service. Ne pas configurer un lancement au démarrage sans
-demande. La boucle ne rattrape jamais les minutes manquées et s'arrête à
-l'échéance existante de config.json (nouvelle session : récupérer main à jour).
+demande. La boucle ne rattrape jamais les minutes manquées. Le 5 janvier 2027 à 15h49 Paris est un bilan intermédiaire; le service continue tant qu'il est actif, sauf arrêt explicite ou date de fin ultérieurement configurée. Récupérer main à jour avant relance.
 Les workflows cloud existants restent autonomes.
 
 ## Fonctionnement
@@ -158,17 +157,16 @@ de session ci-dessus. L'utilisateur garde le contrôle du Mac.
 ## Horizons de détention — simulation uniquement
 
 Les nouvelles positions du moteur peuvent recevoir un délai de détention explicite,
-sans modifier la taille, le stop, l'objectif initial (2R), les frais ni les plafonds.
+sans modifier la taille, l'objectif initial (2R), les frais ni les plafonds. Le stop et le TP peuvent ensuite uniquement monter dans les conditions définies ci-dessous.
 Le stop et le TP restent prioritaires, et une sortie exige une observation admissible.
 
 - Très court terme : jusqu'à 6 h sur une cassure horaire confirmée par volume.
 - Court terme : jusqu'à 48 h (politique de référence si les preuves manquent).
 - Swing expérimental : jusqu'à 7 jours si score plein, tendance et momentum sur
   plusieurs unités concordent et si 96 h de bougies horaires sont continues.
-- Deux semaines et plus : recherche seulement durant cette simulation. Le délai
-  d'une nouvelle position est toujours plafonné à une heure avant la date limite,
-  et aucune entrée si moins d'une heure restante. Aucune extension ni liquidation
-  fictive à l'échéance, aucune modification rétroactive des positions déjà ouvertes.
+- Deux semaines : jusqu'à 14 jours, si score plein, tendance concordante et au moins 14 jours de bougies horaires continues avec progression positive.
+- Long terme expérimental : jusqu'à 30 jours, si au moins 28 jours de bougies continues avec tendance et progression positive sur 14 et 28 jours.
+- Le 5 janvier est un bilan sans arrêt. Si une date de fin réelle est configurée plus tard, les nouvelles entrées sont bornées en conséquence. Aucune liquidation inventée ni réinitialisation.
 
 Le choix de durée est expérimental, testé fonctionnellement, non validé
 statistiquement. Le backtest de référence conserve les règles historiques;
@@ -176,3 +174,17 @@ les horizons plus longs nécessitent une nouvelle comparaison avant de prétendr
 à une amélioration de performance. Un stop plus éloigné impose une taille plus
 petite à risque constant ; il ne rend pas une position sûre. Les stops ne sont pas
 garantis lors de gaps, et une détention plus longue ne garantit aucun bénéfice.
+
+### Protection dynamique des gains
+Avant le TP en vigueur, à un prix bid réellement vérifié situé à moins de 0,5R
+du TP et au moins 1,5R au-dessus de l'entrée, un signal horaire récent
+(score plein, hausse concordante des EMA, momentum positif, volume ≥ 1,5,
+spread admissible) peut relever conjointement le SL et le TP. Au plus deux
+relèvements de 1R du TP (maximum 4R); SL non décroissant, sous le bid, au moins
+au seuil de rentabilité estimé net des coûts et à +0,5R. Si le TP précédent
+est déjà atteint, appliquer la sortie prévue, pas d'extension rétroactive.
+En absence de confirmation, conserver les protections. Les ajustements sont
+journalisés avec preuve et heure; risque EUR initial réservé, aucune hausse
+de quantité ni levier. Les prix de sortie et le gain ne sont pas garantis en
+cas de gap ou liquidité insuffisante. Tests fonctionnels seulement, pas de
+preuve statistique de surperformance.

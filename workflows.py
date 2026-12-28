@@ -46,7 +46,7 @@ jobs:
         env:
           GH_TOKEN: ${{{{ github.token }}}}
         run: |
-          if python3 -c 'from engine import *; exit(int(datetime.now(UTC)<END))'; then
+          if python3 -c 'from engine import *; exit(int(END is None or datetime.now(UTC)<END))'; then
             echo "ended=true" >> "$GITHUB_OUTPUT"
             if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "{name}" != engine ]; then
               gh workflow disable {name}.yml

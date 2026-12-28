@@ -59,7 +59,7 @@ class LocalTests(unittest.TestCase):
 
     def test_no_publish_at_deadline(self):
         d=m.db_connect(':memory:')
-        with patch('local_minute.time.time',return_value=m.DEADLINE),patch('local_minute.publish') as p:
+        with patch('local_minute.DEADLINE',T),patch('local_minute.time.time',return_value=T),patch('local_minute.publish') as p:
             self.assertEqual(m.cycle(d,True)['status'],'deadline')
             p.assert_not_called()
         d.close()

@@ -49,10 +49,12 @@ class Engine(unittest.TestCase):
         a['horizon_observation']['swing_aligned']=False
         self.assertEqual(e.horizon_plan(a,T)['horizon_hours'],6)
         self.assertEqual(e.horizon_plan(a,T+timedelta(hours=3))['horizon_hours'],C['hours'])
-        self.assertIsNone(e.horizon_plan(a,e.END-timedelta(minutes=30)))
-        a['last_candle_end_utc']=(e.END-timedelta(hours=3)).isoformat()
-        capped=e.horizon_plan(a,e.END-timedelta(hours=3))
-        self.assertEqual(stamp(capped['hold_until_utc']),e.END-timedelta(hours=1))
+        end=stamp(C['review_date'])
+        with patch.object(e,'END',end):
+            self.assertIsNone(e.horizon_plan(a,end-timedelta(minutes=30)))
+            a['last_candle_end_utc']=(end-timedelta(hours=3)).isoformat()
+            capped=e.horizon_plan(a,end-timedelta(hours=3))
+            self.assertEqual(stamp(capped['hold_until_utc']),end-timedelta(hours=1))
 
     def test_live_horizon_preserves_size_risk_and_stop_and_legacy_reference(self):
         a=dict(packet(7)['candidates'][0],score=7,bear=False,platform='kraken_public',
@@ -72,6 +74,53 @@ class Engine(unittest.TestCase):
         self.assertEqual(len(states[1][e.OPEN]),1)
         e.manage(states[1],new,T+timedelta(hours=50),e.levels(quote(bid=new['stop']*.99)))
         self.assertEqual(states[1][e.CLOSED][0]['reason'],'stop')
+
+    def test_long_horizons_require_history_and_review_is_not_end(self):
+        a=dict(score=C['full'],last_candle_end_utc=T.isoformat(),
+               horizon_observation=dict(mode='experimental_observation',hours_history=336,
+               change_96h_pct=3,swing_aligned=True,trend_14d_aligned=True,trend_28d_aligned=True))
+        self.assertEqual(e.horizon_plan(a,T)['horizon_hours'],336)
+        a['horizon_observation']['hours_history']=672
+        plan=e.horizon_plan(a,T)
+        self.assertEqual(plan['horizon_hours'],720)
+        self.assertGreater(stamp(plan['hold_until_utc']),stamp(C['review_date']))
+        self.assertIsNone(e.END)
+
+    def test_review_checkpoint_continues_and_is_not_repeated(self):
+        self.data['collected_end']=e.REVIEW.isoformat()
+        result=self.run_at(e.REVIEW,allow=False)
+        self.assertIn('bilan_intermediaire',result)
+        self.assertFalse(self.s.get('final'))
+        after=e.REVIEW+timedelta(minutes=5)
+        self.data['collected_end']=after.isoformat()
+        result2=self.run_at(after,allow=False)
+        self.assertIsNotNone(result2)
+        self.assertNotIn('bilan_intermediaire',result2)
+        self.assertEqual(self.s['bilan_intermediaire']['observed_at'],e.REVIEW.isoformat())
+
+    def test_favorable_ratchet_protects_and_never_chases_old_target(self):
+        self.run_at()
+        p=self.s[e.OPEN][0]
+        self.s['decision_id']='D-20261221-test-V45'
+        entry,d,old_target=p['entry'],p['distance'],p['target']
+        at=T+timedelta(minutes=30)
+        sig=dict(symbol=p['symbol'],last_candle_end_utc=T.isoformat(),score_code=C['full'],
+                 excluded_pump=False,close=103,ema20=101,ema50=99,volume_ratio_1h_vs_20h=2,change_4h_pct=2)
+        bid=entry+1.6*d
+        risk=p['risk']
+        self.assertIsNone(e.ratchet(p,bid,bid*1.001,at,dict(sig,last_candle_end_utc=(T-timedelta(hours=3)).isoformat()),e.REAL))
+        self.assertIsNone(e.ratchet(p,old_target,old_target*1.001,at,sig,e.REAL))
+        adj=e.manage(self.s,p,at,e.levels(quote(bid)),signal=sig)
+        self.assertGreater(adj['new_stop'],entry)
+        self.assertGreater(adj['new_target'],old_target)
+        self.assertEqual(p['risk'],risk)
+        stop=p['stop']
+        e.manage(self.s,p,at+timedelta(minutes=1),e.levels(quote(bid)),signal=None)
+        self.assertEqual(p['stop'],stop)
+        self.assertEqual(len(p['protection_adjustments']),1)
+        self.s['date']=at.isoformat();e.mark(self.s,at);e.audit(self.s)
+        e.manage(self.s,p,at+timedelta(minutes=2),e.levels(quote(stop*.999)),signal=sig)
+        self.assertEqual(self.s[e.CLOSED][-1]['reason'],'stop')
 
     def setUp(self):
         self.s = empty()
@@ -136,15 +185,17 @@ class Engine(unittest.TestCase):
         self.run_at()
         self.run_at(T+timedelta(minutes=10),quote(105),False)
         self.assertEqual(self.s[e.CLOSED][0]['reason'],'objectif')
-        event = self.run_at(e.END)
+        with patch.object(e,'END',stamp(C['review_date'])):
+            event = self.run_at(e.END)
         with patch('metrics.previous',return_value=''):
             m = json.loads(metrics.reports(self.s,event,event['btc'])['data/metrics.json'])
             self.assertEqual(m['realiste']['trades'],1)
             self.assertEqual(m['event'],'bilan')
 
     def test_deadline(self):
-        self.assertEqual(self.run_at(e.END)['decision'],'bilan')
-        self.assertIsNone(self.run_at(e.END+timedelta(hours=1)))
+        with patch.object(e,'END',stamp(C['review_date'])):
+            self.assertEqual(self.run_at(e.END)['decision'],'bilan')
+            self.assertIsNone(self.run_at(e.END+timedelta(hours=1)))
 
     def test_walk(self):
         self.assertEqual(e.walk([(1,1),(3,2)],2),2)

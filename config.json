@@ -1,5 +1,5 @@
 {
-  "capital":300, "deadline":"2027-01-05T15:49:00+01:00",
+  "capital":300, "deadline":null, "review_date":"2027-01-05T15:49:00+01:00",
   "full":7, "half":5, "validation":4, "risk":1.5, "small":0.75,
   "trial":25, "trialRisk":0.5, "atr":1.5, "minStop":0.015, "maxStop":0.04,
   "target":2, "breakEven":1, "hours":48, "riskCap":3, "dailyLoss":6,

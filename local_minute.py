@@ -27,7 +27,7 @@ COOLDOWN = 30 * 60
 MAX_DAILY = 3
 PARIS = ZoneInfo('Europe/Paris')
 DEFAULT_DIR = Path.home() / 'Library' / 'Application Support' / 'MarketMinuteRelay'
-DEADLINE = stamp(C['deadline']).timestamp()
+DEADLINE = stamp(C['deadline']).timestamp() if C['deadline'] else float('inf')
 
 
 def encode(obj):
