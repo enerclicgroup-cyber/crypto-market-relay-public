@@ -39,6 +39,40 @@ def candles(n):
 
 
 class Engine(unittest.TestCase):
+    def test_horizon_plan_conservative_and_deadline(self):
+        a=dict(score=C['full'],last_candle_end_utc=T.isoformat(),
+               horizon_observation=dict(mode='experimental_observation',hours_history=96,
+               change_96h_pct=3,swing_aligned=True,short_breakout=True))
+        plan=e.horizon_plan(a,T)
+        self.assertEqual(plan['horizon_hours'],168)
+        self.assertEqual(e.horizon_plan(dict(a,bear=True),T)['horizon_hours'],C['hours'])
+        a['horizon_observation']['swing_aligned']=False
+        self.assertEqual(e.horizon_plan(a,T)['horizon_hours'],6)
+        self.assertEqual(e.horizon_plan(a,T+timedelta(hours=3))['horizon_hours'],C['hours'])
+        self.assertIsNone(e.horizon_plan(a,e.END-timedelta(minutes=30)))
+        a['last_candle_end_utc']=(e.END-timedelta(hours=3)).isoformat()
+        capped=e.horizon_plan(a,e.END-timedelta(hours=3))
+        self.assertEqual(stamp(capped['hold_until_utc']),e.END-timedelta(hours=1))
+
+    def test_live_horizon_preserves_size_risk_and_stop_and_legacy_reference(self):
+        a=dict(packet(7)['candidates'][0],score=7,bear=False,platform='kraken_public',
+               last_candle_end_utc=T.isoformat(),horizon_observation=dict(
+               mode='experimental_observation',hours_history=96,change_96h_pct=3,
+               swing_aligned=True,short_breakout=False))
+        states=[empty(),empty()]
+        for st in states: st['decision_id']='D-20261221-test-V44'
+        for i,st in enumerate(states):
+            self.assertEqual(e.enter(st,a,T,lambda _:e.levels(quote()),horizon_enabled=bool(i)),'entree')
+        old,new=(st[e.OPEN][0] for st in states)
+        self.assertNotIn('hold_until_utc',old)
+        self.assertEqual(new['horizon_hours'],168)
+        for k in ('q','entry','risk','stop','target'):
+            self.assertEqual(old[k],new[k])
+        e.manage(states[1],new,T+timedelta(hours=49),e.levels(quote()))
+        self.assertEqual(len(states[1][e.OPEN]),1)
+        e.manage(states[1],new,T+timedelta(hours=50),e.levels(quote(bid=new['stop']*.99)))
+        self.assertEqual(states[1][e.CLOSED][0]['reason'],'stop')
+
     def setUp(self):
         self.s = empty()
         self.data = packet()

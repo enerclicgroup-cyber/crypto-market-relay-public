@@ -44,6 +44,9 @@ def packet(status, at, report=None):
                                  ("venue_pairs","unique_pairs","eur_pairs","dated_snapshots")}
         result["focused_attempted"]=len(r.get("markets",{}))
         result["focused_with_data"]=sum("signal" in m for m in r.get("markets",{}).values())
+        coverage=r.get("focus_coverage",{})
+        result["focus_coverage"]={k:max(0,int(coverage.get(k,0) or 0)) for k in
+            ("window_minutes","completed_cycles","distinct_attempted","distinct_with_data","pool_target","per_cycle_cap")}
         result["watchlist"]=max(0,int(traders.get("watchlist_size",0) or 0))
         result["traders_checked"]=max(0,int(traders.get("successful",0) or 0))
     return result

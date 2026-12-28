@@ -46,6 +46,34 @@ class WideTests(unittest.TestCase):
         self.assertIn('BTC',out)
         self.assertNotEqual(w.choose_focus(rows,slot=T+120),out)
 
+    def test_roster_covers_100_in_five_slots_not_100_requests_per_minute(self):
+        rows=[w.normalized('bitstamp',f'COIN{i}/EUR',100,99.95,100.05,1e6,T,T,1) for i in range(150)]
+        d=local.db_connect(':memory:');w.setup(d)
+        start=T-T%300
+        seen=set()
+        for i in range(5):
+            out,n=w.rotating_focus(d,rows,start+i*60)
+            self.assertEqual(n,100)
+            self.assertEqual(len(out),24)
+            self.assertEqual(len(set(out)),24)
+            self.assertEqual(out[:3],['BTC','ETH','SOL'])
+            seen.update(out)
+        self.assertEqual(len(seen),100)
+        eligible=[r for r in rows if r['base']!='COIN0']
+        out,_=w.rotating_focus(d,eligible,start+240)
+        self.assertNotIn('COIN0',out)
+        d.close()
+
+    def test_actual_coverage_counts_unique_and_no_missing_slots(self):
+        d=local.db_connect(':memory:');w.setup(d)
+        import json
+        with d:
+            d.executemany('INSERT INTO cycles VALUES(?,?)',[(T-240,json.dumps({'BTC/EUR':{'signal':{}},'ETH/EUR':{'status':'no_valid_data'}})),
+                      (T,json.dumps({'BTC/EUR':{'signal':{}},'SOL/EUR':{'signal':{}}}))])
+        got=w.focus_coverage(d,T)
+        self.assertEqual((got['completed_cycles'],got['distinct_attempted'],got['distinct_with_data']),(2,3,2))
+        d.close()
+
     def test_watchlist_rotation_and_cap(self):
         rows=[leader(i) for i in range(300)]
         invalid=copy.deepcopy(rows[0]); invalid['windowPerformances'][0][1]['roi']='-1'

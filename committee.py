@@ -165,6 +165,7 @@ def summary(ranked, ctx, t, snapshot, attempts, collected_end):
             technique=dict(zip(('close','ema20','ema50','rsi14','atr14','momentum_4h_pct'),tech))
                 if tech else {'statut':'indicateurs_manquants'},
             figures=a.get('patterns', {'status':'unavailable', 'mode':'observation_only'}),
+            horizons=a.get('horizon_observation',{'mode':'unavailable'}),
             trader=tr, risque=rk, sceptique=skeptic, avis=recommendation))
     return dict(version=POLICY, mode='observation_sans_effet_sur_ordres',
                 date=t.isoformat(), collecte=collected_end, candidats=len(ranked),

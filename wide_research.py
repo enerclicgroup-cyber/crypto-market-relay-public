@@ -16,6 +16,8 @@ WATCHLIST=200
 PER_MINUTE=8  # Worst documented weight: 8*(20+2000/20)=960 < 1200/minute.
 PRIORITY=3
 FOCUS=24
+FOCUS_POOL=100
+FOCUS_WINDOW=5
 CACHE_SECONDS=3600
 DEADLINE=stamp(C['deadline']).timestamp()
 BULK={
@@ -206,8 +208,8 @@ def fetch_bulk(item):
     except (OSError,ValueError,TypeError,KeyError) as exc: return source,None,type(exc).__name__+': '+str(exc)[:100]
 
 
-def choose_focus(rows, base=('BTC','ETH','SOL'),slot=0):
-    """Rank distinct EUR assets by activity/relative movement; rotate lower-ranked names."""
+def rank_focus(rows, base=('BTC','ETH','SOL')):
+    """Rank eligible distinct EUR assets; fixed reference assets retain their diagnostic slots."""
     best={}
     for r in rows:
         a=r['base']
@@ -219,12 +221,51 @@ def choose_focus(rows, base=('BTC','ETH','SOL'),slot=0):
         if a not in best or rank>best[a][0]: best[a]=(rank,r)
     ordered=sorted(best,key=lambda a:best[a][0],reverse=True)
     fixed=list(dict.fromkeys(base))
-    available=[a for a in ordered if a not in fixed]
-    top=available[:max(0,FOCUS-len(fixed)-6)]
-    rest=available[len(top):]
-    rotating=[rest[(slot//60*6+i)%len(rest)] for i in range(min(6,len(rest)))] if rest else []
-    # Fill remaining slots deterministically if fewer than three rotating names.
-    return list(dict.fromkeys(fixed+top+rotating+available))[:FOCUS]
+    return list(dict.fromkeys(fixed+ordered))
+
+
+def choose_focus(rows, base=('BTC','ETH','SOL'),slot=0,roster=None):
+    """Three references + rotating disjoint batches of 21; never more than 24 requests.
+    A frozen 100-name roster covers all names in five executed slots if still eligible.
+    """
+    eligible=rank_focus(rows,base)
+    fixed=list(dict.fromkeys(base))[:FOCUS]
+    active=set(eligible)
+    roster=(eligible[:FOCUS_POOL] if roster is None else roster)
+    others=[a for a in roster if a not in fixed]
+    n=FOCUS-len(fixed)
+    phase=(slot//60)%FOCUS_WINDOW
+    # Preserve slot assignment even when an asset fails fresh screening.
+    group=others[phase*n:(phase+1)*n]
+    return list(dict.fromkeys(fixed+[a for a in group+others if a in active]))[:FOCUS]
+
+
+def rotating_focus(d,rows,slot):
+    block=slot//(60*FOCUS_WINDOW)
+    ranked=rank_focus(rows)
+    previous=d.execute("SELECT value FROM wide_cache WHERE key='focus_roster_v2'").fetchone()
+    saved=json.loads(previous[0]) if previous else {}
+    if saved.get('block')!=block:
+        saved={'block':block,'roster':ranked[:FOCUS_POOL]}
+        cache_set(d,'focus_roster_v2',saved,slot)
+    roster=saved['roster']
+    return choose_focus(rows,slot=slot,roster=roster),len(roster)
+
+
+def focus_coverage(d,at):
+    """Count actual attempts and valid candle data from completed cycles, not scheduled slots."""
+    slot=int(at//60)*60
+    attempted,valid=set(),set()
+    rows=d.execute('SELECT detail FROM cycles WHERE t BETWEEN ? AND ?',(slot-60*(FOCUS_WINDOW-1),slot))
+    cycles=0
+    for (detail,) in rows:
+        cycles+=1
+        for pair,item in json.loads(detail).items():
+            attempted.add(pair)
+            if 'signal' in item: valid.add(pair)
+    return dict(window_minutes=FOCUS_WINDOW,completed_cycles=cycles,distinct_attempted=len(attempted),
+                distinct_with_data=len(valid),pool_target=FOCUS_POOL,per_cycle_cap=FOCUS)
+
 
 
 def market_sweep(d):
@@ -270,7 +311,7 @@ def market_sweep(d):
     # Minute candles and depth still use the already supported EUR venues.
     # Wider snapshot universes remain strictly context, not executable.
     baseline=[r for r in rows if r['source'] in ('bitstamp','kraken')]
-    focus=choose_focus(baseline,slot=slot)
+    focus,roster_size=rotating_focus(d,baseline,slot)
     base_count=len(baseline)
     base_unique=len({r['pair'] for r in baseline})
     summary=dict(status='context_only',execution_eligible=False,slot_utc=dt.datetime.fromtimestamp(slot,dt.timezone.utc).isoformat(),
@@ -278,7 +319,7 @@ def market_sweep(d):
                  baseline_venue_pairs=base_count,baseline_unique_pairs=base_unique,
                  breadth_multiple=round(len(rows)/base_count,2) if base_count else None,
                  unique_label_multiple=round(len({r['pair'] for r in rows})/base_unique,2) if base_unique else None,
-                 focused_target=FOCUS,
+                 focused_target=FOCUS,focused_pool_target=FOCUS_POOL,focused_roster_size=roster_size,
                  eur_pairs=sum(r['quote']=='EUR' for r in rows),dated_snapshots=sum(r['timing']=='dated_snapshot' for r in rows),
                  minute_comparisons=sum('observed_change_pct' in r for r in rows),sources=sources,
                  kraken_metadata_age_seconds=cache_age(d,'kraken_pairs',time.time()),metadata_error=meta_error,

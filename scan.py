@@ -145,9 +145,21 @@ def analyse(symbol, candles, spread, btc_change_24h):
         patterns = candle_patterns.describe(candles)
     except (ValueError, KeyError, TypeError, IndexError, ArithmeticError):
         patterns = {'version': candle_patterns.VERSION, 'mode': 'observation_only', 'status': 'unavailable'}
+    # Time-horizon research only: use closed, contiguous hourly observations;
+    # 4-day evidence is not proof of a 2-week or long-term trend.
+    h96 = len(c)>=97 and len(candles['t'])>=97 and all(
+        b-a==3600 for a,b in zip(candles['t'][-97:-1],candles['t'][-96:]))
+    change96 = c[-1]/c[-97]-1 if h96 else None
+    horizon = dict(mode='experimental_observation',hours_history=96 if h96 else 0,
+                   change_96h_pct=round(change96*100,3) if change96 is not None else None,
+                   swing_aligned=bool(h96 and change96>0 and change_24h>0 and change_4h>0
+                                      and c[-1]>e20>e50 and 50<=rsi14<=70),
+                   short_breakout=bool(breakout and volume_ratio>=1.5 and change_4h>0),
+                   weekly_plus='research_only_without_sufficient_history')
     return {
         'symbol': symbol,
         'patterns': patterns,
+        'horizon_observation': horizon,
         'score_code': sum(points.values()),
         'score_code_max': 9,
         'points': points,

@@ -80,8 +80,8 @@ frais certifiés. Les timestamps Bitstamp sont des timestamps de snapshot, pas
 des preuves de date de dernière transaction. Les snapshots OKX ont leur propre date; Gate ne fournit pas de date par ticker. Aucun n'est une preuve de fraîcheur du dernier échange. Les marchés non spot, invalides,
 ou périmés n'autorisent aucune décision d'exécution.
 
-Le filtre approfondi examine désormais jusqu'à 24 actifs EUR par passage:
-BTC, ETH, SOL puis candidats classés et rotation. Les 60 bougies closes,
+Le filtre approfondi vise désormais un univers de **100 actifs EUR distincts par fenêtre de cinq minutes**, avec un maximum de 24 requêtes approfondies par passage (trois références fixes, 21 autres en rotation). Il gèle la liste au début de la fenêtre, vérifie à nouveau l'admissibilité de chaque actif avant lecture, et ne rattrape jamais les créneaux manqués. Les 100 ne sont pas garantis : moins de candidats, des erreurs ou une minute manquée réduisent la couverture réelle. Les compteurs de présence distinguent tentatives uniques et bougies valides sur cinq minutes.
+BTC, ETH, SOL restent les références, puis candidats classés et rotation. Les 60 bougies closes,
 volumes et contrôles existants restent nécessaires; les paires non EUR ne
 servent que de contexte. Le scanner large conserve deux heures de snapshots
 détaillés (pour limiter le disque), compteurs de couverture et diagnostics
@@ -154,3 +154,25 @@ de session ci-dessus. L'utilisateur garde le contrôle du Mac.
   séparément pour garder son résultat comparable.
 
 [OKX API](https://www.okx.com/docs-v5/en/) · [Gate API](https://www.gate.com/docs/developers/apiv4/en/spot/).
+
+## Horizons de détention — simulation uniquement
+
+Les nouvelles positions du moteur peuvent recevoir un délai de détention explicite,
+sans modifier la taille, le stop, l'objectif initial (2R), les frais ni les plafonds.
+Le stop et le TP restent prioritaires, et une sortie exige une observation admissible.
+
+- Très court terme : jusqu'à 6 h sur une cassure horaire confirmée par volume.
+- Court terme : jusqu'à 48 h (politique de référence si les preuves manquent).
+- Swing expérimental : jusqu'à 7 jours si score plein, tendance et momentum sur
+  plusieurs unités concordent et si 96 h de bougies horaires sont continues.
+- Deux semaines et plus : recherche seulement durant cette simulation. Le délai
+  d'une nouvelle position est toujours plafonné à une heure avant la date limite,
+  et aucune entrée si moins d'une heure restante. Aucune extension ni liquidation
+  fictive à l'échéance, aucune modification rétroactive des positions déjà ouvertes.
+
+Le choix de durée est expérimental, testé fonctionnellement, non validé
+statistiquement. Le backtest de référence conserve les règles historiques;
+les horizons plus longs nécessitent une nouvelle comparaison avant de prétendre
+à une amélioration de performance. Un stop plus éloigné impose une taille plus
+petite à risque constant ; il ne rend pas une position sûre. Les stops ne sont pas
+garantis lors de gaps, et une détention plus longue ne garantit aucun bénéfice.

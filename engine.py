@@ -4,7 +4,7 @@ import copy
 import math
 import re
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 import scan
 import committee
@@ -61,6 +61,13 @@ def audit(s):
         equal(p['q'],buy['q'])
         equal(p['entry'],buy['price'])
         require(buy['side']=='buy' and p['symbol']==buy['symbol'] and 0<p['stop']<=p['entry']<p['target'])
+        if 'hold_until_utc' in p:
+            require(p.get('horizon_policy')=='v1_experimental')
+            require(p.get('horizon') in ('tres_court_terme','court_terme','swing_experimental'))
+            require(p.get('horizon_hours') in (6,C['hours'],168))
+            until=stamp(p['hold_until_utc'])
+            require(stamp(p['date'])<until<=min(END-timedelta(hours=1),
+                    stamp(p['date'])+timedelta(hours=p['horizon_hours'])))
         if 'exit' in p:
             sell = ledger[p['sell']]
             require(sell['side']=='sell' and sell['symbol']==p['symbol'])
@@ -143,7 +150,34 @@ def trade(s,p,t,side,rows,mid,mode):
     return x
 
 
-def enter(s,a,t,get,mode=REAL):
+def horizon_plan(a,t):
+    """Experimental maximum holding horizon for NEW paper positions only.
+    The existing stop, target, sizing and risk ceilings never change.
+    A later review may exit earlier; no assumed fill at the time limit.
+    """
+    default=float(C['hours'])
+    label='court_terme'
+    hours=default
+    evidence=a.get('horizon_observation')
+    try:
+        age=(t-stamp(a['last_candle_end_utc'])).total_seconds()
+        if (isinstance(evidence,dict) and evidence.get('mode')=='experimental_observation'
+                and 0<=age<=7200 and not a.get('bear',False)):
+            if (evidence.get('swing_aligned') is True and evidence.get('hours_history',0)>=96
+                    and finite(evidence['change_96h_pct'])>0 and a['score']>=C['full']):
+                label,hours='swing_experimental',168
+            elif evidence.get('short_breakout') is True:
+                label,hours='tres_court_terme',6
+    except (ValueError,TypeError,KeyError,AttributeError,OverflowError):
+        pass
+    until=min(t+timedelta(hours=hours),END-timedelta(hours=1))
+    if until<=t:
+        return None
+    return dict(horizon=label,horizon_hours=hours,hold_until_utc=until.isoformat(),
+                horizon_policy='v1_experimental',horizon_capped=until<t+timedelta(hours=hours))
+
+
+def enter(s,a,t,get,mode=REAL,horizon_enabled=False):
     score = a['score']
     if a['symbol'] in scan.STABLES or a['symbol'] in scan.WRAPPED:
         return 'ACTIF_EXCLU'
@@ -206,6 +240,8 @@ def enter(s,a,t,get,mode=REAL):
         q = min(q,size(price))
     if not q or q<finite(a['ordermin']) or q*ask<finite(a['costmin']):
         return 'MINIMUM_ORDRE'
+    plan=horizon_plan(a,t) if horizon_enabled else {}
+    if plan is None: return LIMIT
     p = dict(symbol=a['symbol'],platform=a['platform'],key=a['key'],q=q,bid=bid,
              date=t.isoformat(),score=score,type='validation' if trial else 'standard')
     x = trade(s,p,t,'buy',asks,(ask+bid)/2,mode)
@@ -215,6 +251,7 @@ def enter(s,a,t,get,mode=REAL):
     require(used<=risk+1e-7 and price*q<=budget+1e-7)
     p.update(id=x['id'],entry=price,stop=price-d,target=price+C['target']*d,
              distance=d,risk=used,flow=x['flow'],costs=x['costs'])
+    p.update(plan)
     s[OPEN].append(p)
     mark(s,t)
     return 'entree'
@@ -233,7 +270,8 @@ def manage(s,p,t,quotes,mode=REAL,bar=None):
     elif high>=p['target']:
         reason = 'objectif'
         bid = max(bid,p['target'])
-    elif (t-stamp(p['date'])).total_seconds()>=3600*C['hours']:
+    elif (t>=stamp(p['hold_until_utc']) if 'hold_until_utc' in p else
+          (t-stamp(p['date'])).total_seconds()>=3600*C['hours']):
         reason = 'temps'
     elif high>=p['entry']+C['breakEven']*p['distance']:
         p['stop'] = p['entry']
@@ -326,7 +364,7 @@ def decide(s,t,packet,ctx,get,allow,refresh=None):
         if allow:
             status = 'SCORE_INSUFFISANT'
             for i,a in enumerate(ranked):
-                attempt = enter(s,a,t,get)
+                attempt = enter(s,a,t,get,horizon_enabled=True)
                 attempts.append((a['symbol'],attempt))
                 if attempt!='entree':
                     result.setdefault('refus',[]).append([a['symbol'],attempt])
