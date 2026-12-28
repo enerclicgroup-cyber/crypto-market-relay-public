@@ -267,6 +267,40 @@ def poll_one(task):
     except (OSError,ValueError,TypeError,KeyError) as exc: return addr,None,type(exc).__name__+': '+str(exc)[:110]
 
 
+def spot_consensus(d, users, end_ms):
+    """Recent public spot fill samples, no copy. Match ticker only as a research lead."""
+    watch={u['address'] for u in users}
+    if not watch: return []
+    by={}
+    for address,pair,side,size in d.execute(
+            'SELECT address,pair,side,size FROM trader_fills WHERE timestamp_ms BETWEEN ? AND ?',
+            (end_ms-900000,end_ms)):
+        if address not in watch or side not in ('buy','sell'): continue
+        base,sep,quote=pair.partition('/')
+        if not sep or not base or base in scan.STABLES|scan.WRAPPED or not quote: continue
+        balances=by.setdefault(base,{})
+        balances[address]=balances.get(address,0)+(size if side=='buy' else -size)
+    at=end_ms/1000
+    leads=[]
+    for base,balances in by.items():
+        buyers=sum(v>0 for v in balances.values())
+        sellers=sum(v<0 for v in balances.values())
+        if buyers<2 or sellers: continue
+        # The EUR ticker must have a dated, liquid spot snapshot, not inferred FX.
+        for source,pair,last,spread,volume,event_time in d.execute(
+                "SELECT source,pair,last,spread,quote_volume,event_time FROM wide_quotes "
+                "WHERE pair=? AND timing='dated_snapshot' AND event_time BETWEEN ? AND ? "
+                "ORDER BY event_time DESC, source", (base+'/EUR',at-90,at)):
+            if (last>0 and 0<=spread<=C['maxSpread']
+                    and volume>=C['capital']*C['volumeFactor']):
+                leads.append(dict(symbol=base,distinct_net_buyers=buyers,distinct_net_sellers=sellers,
+                    source=source,eur_pair=pair,quote_timestamp=event_time,
+                    status='research_lead_ticker_match_only',execution_eligible=False,
+                    caveat='Wallets may be related; sampled spot fills; token identity, live depth, costs and independent signal still required.'))
+                break
+    return sorted(leads,key=lambda x:(-x['distinct_net_buyers'],x['symbol']))
+
+
 def trader_sweep(d):
     at=time.time(); slot=int(at//60)*60
     if at>=DEADLINE: return {'status':'deadline'}
@@ -312,6 +346,7 @@ def trader_sweep(d):
                      spot_fills_seen=sum(r.get('spot_count',0) for r in results),
                      spot_fills_sampled=sum(min(r.get('spot_count',0),r.get('displayed_max',0)) for r in results),
                      observation_end_ms=end,results=results,errors=errors,
+                     spot_consensus=spot_consensus(d,watch['users'],int(time.time()*1000)),
                      caveat='Reported account PnL includes derivatives; spot-fill samples only, no copy trading or signal.')
     with d:
         d.execute('UPDATE trader_cycles SET detail=? WHERE slot=?',(js(summary),slot))
