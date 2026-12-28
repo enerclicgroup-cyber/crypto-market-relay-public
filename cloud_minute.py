@@ -86,7 +86,7 @@ def single(d, local_active=False):
                 watchlist=traders.get('watchlist_size',0),
                 trader_ok={row['address'] for row in traders.get('results',[]) if 'error' not in row},
                 trader_checks=traders.get('successful',0),
-                trader_status=traders.get('status','unknown'),leads=traders.get('spot_consensus',[]))
+                trader_status=traders.get('status','unknown'),leads=traders.get('spot_flow',traders.get('spot_consensus',[])))
 
 
 def summarize(run_id,cycles,start,end,mode,errors):

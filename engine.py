@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 import scan
 import committee
+import trade_quality
 import cloud_context
 from common import C, UTC, dump, finite, publish, read, stamp
 
@@ -404,63 +405,96 @@ def decide(s,t,packet,ctx,get,allow,refresh=None):
         result['valorisation'] = s.get('last_market_date')
         result['decision'] = 'bilan'
     else:
+        scan_error=None
         if not fresh(packet,'collected_end',t,C['fresh']):
             if refresh:
-                packet = refresh()
-                require(fresh(packet,'collected_end',datetime.now(UTC),C['fresh']))
+                try:
+                    packet = refresh()
+                    if not fresh(packet,'collected_end',datetime.now(UTC),C['fresh']):
+                        scan_error='DONNEE_PERIMEE'
+                except (OSError,ValueError,TypeError,KeyError,IndexError,StopIteration):
+                    scan_error='SOURCE_INDISPONIBLE'
+            elif s[OPEN] or len(s['transactions'])>before:
+                scan_error='DONNEE_PERIMEE'
             else:
                 raise ValueError('DONNEE_PERIMEE')
-        items = packet['candidates']
-        btc = next(a for a in items if a['symbol']=='BTC')
-        result['btc'] = finite(btc['bid'])
-        require(result['btc']>0)
-        s['last_btc'] = result['btc']
-        s['last_market_date'] = packet['collected_end']
-        bear = btc['close']<btc['ema50'] and btc['change_24h_pct']<C['bear']
-        context = ctx['contexte'] if (fresh(ctx,'genere_a',t,C['context']) and
-                  (t-stamp(ctx['genere_a'])).total_seconds()<3600*C['context']
-                  and isinstance(ctx.get('contexte'),dict)) else {}
-        ranked = []
-        for a in items:
-            require(0<=a['score_code']<=9 and a['volume_eur_24h']>=C['minVolume'])
-            if a['excluded_pump']:
-                continue
-            score = a['score_code']+int(context.get(a['symbol'])==1)
-            ranked.append(dict(a,platform=packet['source'],score=score,bear=bear))
-        ranked.sort(key=lambda a:(-a['score'],-a['volume_eur_24h']))
-        if ranked:
-            result['best'] = [ranked[0]['symbol'],ranked[0]['score']]
-        # Snapshot before entering anything; committee sees only the same data.
-        pre_entry = committee.risk_snapshot(s)
-        attempts = []
-        status = 'surveillance'
-        if allow:
-            status = 'SCORE_INSUFFISANT'
-            for i,a in enumerate(ranked):
-                attempt = enter(s,a,t,get,horizon_enabled=True)
-                attempts.append((a['symbol'],attempt))
-                if attempt!='entree':
-                    result.setdefault('refus',[]).append([a['symbol'],attempt])
-                if i==0 or attempt=='entree':
-                    status = attempt
-                if attempt in ('entree','SCORE_INSUFFISANT'):
-                    break
-            if status!='entree':
-                counts = s['compteur_abstentions']
-                counts[status] = counts.get(status,0)+1
-                result['code'] = status
-                status = 'abstention'
-        result['decision'] = status
-        try:
-            # Advisory only, no extra market reads. Diagnostic failure must not
-            # alter or block the existing simulated engine/accounting.
-            result['committee'] = committee.summary(
-                ranked,ctx,max(t,stamp(packet['collected_end'])),pre_entry,
-                attempts,packet['collected_end'])
-            dump(result['committee'])  # reject non-finite diagnostics now
-        except Exception as exc:
-            result['committee'] = dict(version=committee.POLICY,
-                mode='observation_sans_effet_sur_ordres', erreur=type(exc).__name__)
+        if scan_error is None:
+            try:
+                items=packet['candidates']
+                btc=next(a for a in items if a['symbol']=='BTC')
+                if (packet['source'] not in ('kraken_public','coinbase_fallback')
+                        or finite(btc['bid'])<=0):
+                    raise ValueError('invalid scan')
+                for a in items:
+                    if not (0<=finite(a['score_code'])<=9 and finite(a['volume_eur_24h'])>=C['minVolume']):
+                        raise ValueError('invalid candidate')
+                    if type(a['excluded_pump']) is not bool: raise ValueError('invalid pump flag')
+                for k in ('close','ema50','change_24h_pct'): finite(btc[k])
+            except (KeyError,ValueError,TypeError,IndexError,StopIteration):
+                scan_error='SOURCE_INDISPONIBLE'
+        # A price-verified exit or mark must not be discarded because the
+        # independent candidate scan failed. Never rank the obsolete packet.
+        if scan_error:
+            result.update(code=scan_error,decision='abstention',scan_status='unavailable')
+            counts=s['compteur_abstentions']
+            counts[scan_error]=counts.get(scan_error,0)+1
+        else:
+            items = packet['candidates']
+            btc = next(a for a in items if a['symbol']=='BTC')
+            result['btc'] = finite(btc['bid'])
+            require(result['btc']>0)
+            s['last_btc'] = result['btc']
+            s['last_market_date'] = packet['collected_end']
+            bear = btc['close']<btc['ema50'] and btc['change_24h_pct']<C['bear']
+            context = ctx['contexte'] if (fresh(ctx,'genere_a',t,C['context']) and
+                      (t-stamp(ctx['genere_a'])).total_seconds()<3600*C['context']
+                      and isinstance(ctx.get('contexte'),dict)) else {}
+            ranked = []
+            for a in items:
+                require(0<=a['score_code']<=9 and a['volume_eur_24h']>=C['minVolume'])
+                if a['excluded_pump']:
+                    continue
+                score = a['score_code']+int(context.get(a['symbol'])==1)
+                ranked.append(dict(a,platform=packet['source'],score=score,bear=bear))
+            ranked.sort(key=lambda a:(-a['score'],-a['volume_eur_24h']))
+            if ranked:
+                result['best'] = [ranked[0]['symbol'],ranked[0]['score']]
+            # Snapshot before entering anything; committee sees only the same data.
+            pre_entry = committee.risk_snapshot(s)
+            attempts = []
+            status = 'surveillance'
+            if allow:
+                status = 'SCORE_INSUFFISANT'
+                for i,a in enumerate(ranked):
+                    attempt = enter(s,a,t,get,horizon_enabled=True)
+                    attempts.append((a['symbol'],attempt))
+                    if attempt!='entree':
+                        result.setdefault('refus',[]).append([a['symbol'],attempt])
+                    if i==0 or attempt=='entree':
+                        status = attempt
+                    if attempt in ('entree','SCORE_INSUFFISANT'):
+                        break
+                if status!='entree':
+                    counts = s['compteur_abstentions']
+                    counts[status] = counts.get(status,0)+1
+                    result['code'] = status
+                    status = 'abstention'
+            result['decision'] = status
+            try:
+                # Advisory only, no extra market reads. Diagnostic failure must not
+                # alter or block the existing simulated engine/accounting.
+                result['committee'] = committee.summary(
+                    ranked,ctx,max(t,stamp(packet['collected_end'])),pre_entry,
+                    attempts,packet['collected_end'])
+                dump(result['committee'])  # reject non-finite diagnostics now
+            except Exception as exc:
+                result['committee'] = dict(version=committee.POLICY,
+                    mode='observation_sans_effet_sur_ordres', erreur=type(exc).__name__)
+            try:
+                result['quality']=trade_quality.summary(ranked,btc,attempts,s[OPEN])
+                dump(result['quality'])
+            except Exception:
+                result['quality']={'mode':'observation_only','status':'unavailable'}
     result['operations'] = s['transactions'][before:]
     if result['operations'] and result['decision']!='entree':
         result['decision'] = 'sortie'
@@ -518,7 +552,8 @@ def execute(dry=False,replay=None,scheduled=False):
         code = 'SOURCE_INDISPONIBLE'
         def refresh():
             packet = scan.collect()
-            files['data/scan.json'] = scan.serialize(packet)
+            if fresh(packet,'collected_end',datetime.now(UTC),C['fresh']):
+                files['data/scan.json'] = scan.serialize(packet)
             return packet
         # GitHub schedules can arrive late; every actual pass may attempt
         # a prospective entry, with all strategy/accounting checks unchanged.

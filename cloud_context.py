@@ -109,9 +109,10 @@ def parse(issue, t):
                     or not 0<=t.timestamp()-ts<=90 or ts>end.timestamp()): continue
                 buyers=nonnegative(lead['distinct_net_buyers'],200)
                 sellers=nonnegative(lead['distinct_net_sellers'],200)
-                if buyers<2 or sellers: continue
+                if not 2<=buyers+sellers<=200: continue
                 leads[sym]=dict(symbol=sym,source=lead['source'],quote_timestamp=ts,
                                 sampled_net_buyers=buyers,sampled_net_sellers=sellers,
+                                direction='buy_bias' if buyers>sellers else 'sell_bias' if sellers>buyers else 'mixed',
                                 mode='ticker_match_research_only',execution_eligible=False)
             except (KeyError,ValueError,TypeError,OverflowError): continue
         backoff=p.get('trader_rate_limit_at')

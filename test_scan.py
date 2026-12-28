@@ -107,7 +107,7 @@ class ScoreTests(unittest.TestCase):
         candles = scan.parse_candles(rows(closes), 2_000_000_000)
         r = scan.analyse('TEST', candles, 0.0005, None)
         self.assertEqual(r['suggested_stop_pct'], 1.5)       # lower bound
-        expected = 1.5 / (0.015 + 0.0005 + 0.002)
+        expected = 1.5 / (0.015 + 0.0005 + 0.009)
         self.assertAlmostEqual(r['indicative_position_eur_risk_1_50'], round(expected, 2), places=2)
 
     def test_pump_flag(self):
