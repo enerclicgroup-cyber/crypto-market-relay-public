@@ -1,7 +1,7 @@
 {
   "version": "committee-sceptic-v1",
   "mode": "observation_sans_effet_sur_ordres",
-  "date": "2026-12-28T12:09:08.235981+00:00",
+  "date": "2026-12-28T12:38:26.242512+00:00",
   "collecte": "2026-12-28T12:08:49.068046+00:00",
   "candidats": 208,
   "avis_sceptique": {
@@ -14,8 +14,8 @@
     "EXTENSION_RSI_ATR": 1
   },
   "tentatives_moteur": {
-    "LIMITE_RISQUE": 6,
-    "SPREAD": 3,
+    "LIMITE_RISQUE": 8,
+    "SPREAD": 1,
     "SCORE_INSUFFISANT": 1
   },
   "details": [
@@ -64,6 +64,9 @@
         "volume_ratio": 2.054645398765767,
         "confirmed_three_bullish": false,
         "mode": "observation_only"
+      },
+      "horizons": {
+        "mode": "unavailable"
       },
       "trader": {
         "statut": "scenario_indicatif_non_executable",
@@ -137,6 +140,9 @@
         "confirmed_three_bullish": false,
         "mode": "observation_only"
       },
+      "horizons": {
+        "mode": "unavailable"
+      },
       "trader": {
         "statut": "scenario_indicatif_non_executable",
         "entree": 0.01422711,
@@ -188,6 +194,9 @@
         "version": "three-candles-v1",
         "mode": "observation_only",
         "status": "unavailable"
+      },
+      "horizons": {
+        "mode": "unavailable"
       },
       "trader": {
         "statut": "scenario_indicatif_non_executable",
@@ -260,6 +269,9 @@
         "volume_ratio": 1.7399903196673454,
         "confirmed_three_bullish": false,
         "mode": "observation_only"
+      },
+      "horizons": {
+        "mode": "unavailable"
       },
       "trader": {
         "statut": "scenario_indicatif_non_executable",
@@ -335,6 +347,9 @@
         "confirmed_three_bullish": false,
         "mode": "observation_only"
       },
+      "horizons": {
+        "mode": "unavailable"
+      },
       "trader": {
         "statut": "scenario_indicatif_non_executable",
         "entree": 3352.69551,
@@ -365,5 +380,5 @@
       "avis": "passer"
     }
   ],
-  "decision_id": "D-20261228-120908-V187"
+  "decision_id": "D-20261228-123826-V188"
 }
