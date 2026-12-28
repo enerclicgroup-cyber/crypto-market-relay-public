@@ -145,6 +145,8 @@ def trade(s,p,t,side,rows,mid,mode):
 
 def enter(s,a,t,get,mode=REAL):
     score = a['score']
+    if a['symbol'] in scan.STABLES or a['symbol'] in scan.WRAPPED:
+        return 'ACTIF_EXCLU'
     trial = not s['transactions']
     if score < (C['validation'] if trial else C['half']):
         return 'SCORE_INSUFFISANT'
@@ -152,7 +154,7 @@ def enter(s,a,t,get,mode=REAL):
         or s['perte_quotidienne_eur']>=C['dailyLoss']
         or any(p['symbol']==a['symbol'] for p in s[OPEN])
         or sum(x['side']=='buy' and day(stamp(x['date']))==day(t) for x in s['transactions'])>=C['daily']
-        or any(p['symbol']==a['symbol'] and p['reason']=='stop' and
+        or any(p['symbol']==a['symbol'] and
                (t-stamp(p['exit'])).total_seconds()<3600*C['cooldown'] for p in s[CLOSED])):
         return LIMIT
     try:
