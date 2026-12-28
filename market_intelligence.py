@@ -16,7 +16,7 @@ from trader_observer import observe
 HOUR = 3600
 DAY = 86400
 VERSION = 'structure-research-v1'
-LIMIT = 8
+LIMIT = 16
 VARIANTS = ('trend', 'breakout_retest', 'sweep_reclaim')
 
 

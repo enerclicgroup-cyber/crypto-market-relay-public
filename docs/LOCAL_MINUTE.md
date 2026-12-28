@@ -9,7 +9,7 @@ python3 -B -m unittest -v test_local_minute
 python3 -B local_minute.py
 ```
 
-Le dernier ordre **ne publie rien**, vérifie une collecte réelle et affiche les
+La dernière commande **ne publie rien**, vérifie une collecte réelle et affiche les
 sources/erreurs. Authentification GitHub: `gh auth status`. Si l'accès est absent,
 utiliser le flux officiel `gh auth login` sur ton Mac; ne jamais communiquer
 de jeton dans le chat. La publication utilise l'identité GitHub authentifiée
@@ -45,7 +45,7 @@ Les workflows cloud existants restent autonomes.
   `~/Library/Application Support/MarketMinuteRelay/minute.sqlite3`; les
   données minute/cycle sont conservées 14 jours. Ne jamais déposer ce fichier
   ou d'autres fichiers personnels sur GitHub.
-- Publication **uniquement** avec `--publish` sous forme de commentaire JSON
+- Publication d’**alertes de marché uniquement** avec `--publish` sous forme de commentaire JSON
   sur [PR brouillon n°11](https://github.com/enerclicgroup-cyber/crypto-market-relay-public/pull/11).
   Une alerte maximum par passage, intervalle minimum 30 minutes, au maximum
   3 tentatives par jour de Paris (échecs comptés), identifiants uniques et
@@ -58,7 +58,7 @@ Les workflows cloud existants restent autonomes.
 - Python, SQLite et les API de marché publiques ne sollicitent aucun modèle IA.
   Le connecteur GitHub permet un éventuel déclenchement événementiel ChatGPT
   sur commentaire; ce déclenchement consomme du quota IA et sa livraison
-  doit être vérifiée séparément. La tâche de suivi horaire existante reste inchangée.
+  doit être vérifiée séparément. La tâche de suivi horaire existante lit également le statut de présence, sans nouvel appel IA par minute.
   Aucun accès direct au Mac ni garantie de fonctionnement continu.
 
 Documentation fournisseurs: [Bitstamp](https://www.bitstamp.net/api/),
@@ -69,18 +69,18 @@ Documentation fournisseurs: [Bitstamp](https://www.bitstamp.net/api/),
 ## Couverture étendue — scanner large
 
 Le mode par défaut collecte en lots **tous les tickers spot publiquement
-disponibles** sur Bitstamp et Kraken (EUR, USD et autres devises de cotation en
-contexte). Un seul appel de tickers par place et par minute; métadonnées Kraken
+disponibles** sur Bitstamp, Kraken, OKX et Gate (EUR, USD et autres devises de cotation en
+contexte). Un seul appel de tickers par place et par minute; métadonnées Kraken, OKX et Gate
 actualisées toutes les heures. Il calcule spread, volume dans la devise de
 cotation, variation de la journée (Kraken: depuis l'ouverture UTC, Bitstamp:
 24h), et variation entre observations consécutives quand possible. Aucun taux
 de change n'est supposé, aucun prix d'exécution n'est déduit. Les horodatages
 des tickers Kraken ne sont pas fournis; ces snapshots ne sont donc pas des ticks
 frais certifiés. Les timestamps Bitstamp sont des timestamps de snapshot, pas
-des preuves de date de dernière transaction. Les marchés non spot, invalides,
+des preuves de date de dernière transaction. Les snapshots OKX ont leur propre date; Gate ne fournit pas de date par ticker. Aucun n'est une preuve de fraîcheur du dernier échange. Les marchés non spot, invalides,
 ou périmés n'autorisent aucune décision d'exécution.
 
-Le filtre approfondi examine désormais jusqu'à 12 actifs EUR par passage:
+Le filtre approfondi examine désormais jusqu'à 24 actifs EUR par passage:
 BTC, ETH, SOL puis candidats classés et rotation. Les 60 bougies closes,
 volumes et contrôles existants restent nécessaires; les paires non EUR ne
 servent que de contexte. Le scanner large conserve deux heures de snapshots
@@ -92,12 +92,12 @@ d'une panne réseau ou d'un Mac en veille.
 ### Traders publics
 
 Une fois par heure, lecture du classement Hyperliquid et métadonnées spot.
-Évaluation de tous les comptes renvoyés; jusqu'à 100 comptes distincts
+Évaluation de tous les comptes renvoyés; jusqu'à 200 comptes distincts
 retenus selon P&L positif 7j/30j, rendement positif, taille du compte et activité
 (minimum déclaré de 10 000). Sélection intercalée par P&L, ROI et capital.
 Pas de label de « meilleur trader » certifié: P&L peut inclure des dérivés
 ou levier, et classement non officiel/non daté. À chaque minute, trois comptes
-prioritaires et cinq en rotation (100 comptes parcourus en environ 20 minutes
+prioritaires et cinq en rotation (200 comptes parcourus en environ 40 minutes
 si aucune interruption). Maximum de huit lectures d'historique de transactions
 par minute, compatible avec le plafond documenté de poids 1200/minute
 (même 2000 résultats par réponse); réserve pour métadonnées et autres appels.
@@ -110,3 +110,47 @@ Aucun coût IA pour scanner les marchés ou les comptes. Le plafond de trois
 **alertes GitHub** par jour reste distinct de la couverture, et le déclencheur
 IA par événement n'a pas été validé par ChatGPT.
 [Limites API Hyperliquid](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/rate-limits-and-user-limits).
+
+## Présence et bascule automatique
+
+Le nouveau collecteur, en mode `--loop`, publie après un cycle terminé puis
+au plus toutes les 5 minutes des métadonnées techniques minimales dans
+[l'issue dédiée n°17](https://github.com/enerclicgroup-cyber/crypto-market-relay-public/issues/17).
+Aucun prix, compte, chemin, identifiant de machine ni portefeuille n'y est transmis.
+Il utilise GitHub CLI déjà autorisé, sans clé de trading ni jeton de modèle IA.
+En cas de Ctrl-C, envoi d'un statut d'arrêt au mieux. Une extinction brutale,
+mise en veille, coupure réseau ou crash empêchent l'envoi: la présence est
+déclarée périmée après 12 minutes. Un heartbeat datant de moins de 12 minutes
+et cohérent avec l'heure serveur GitHub confirme seulement le collecteur,
+jamais l'état électrique de l'ordinateur. Pas de signal = cloud seul.
+Le watchdog cloud vérifie ce statut lorsqu'il s'exécute, et le suivi ChatGPT
+à sa reprise horaire. Le moteur cloud reste indépendant et continue
+son calendrier existant, sans aucune mutation du registre par ce canal.
+
+Si `gh` n'est pas disponible ou l'édition de l'issue est refusée,
+le collecteur continue localement mais la présence n'est pas confirmée.
+`--no-presence` désactive le signal. Une exécution de test sans `--loop`
+ne publie aucun heartbeat. En cas d'arrêt, reprendre depuis le même dossier
+et la même base SQLite, sans réinitialiser; pour installer cette mise à jour,
+arrêter l'ancienne boucle, git pull --ff-only, puis relancer la commande
+de session ci-dessus. L'utilisateur garde le contrôle du Mac.
+
+## Test du 28/12/2026, 13h12 Paris
+
+- 4 332 cotations lieu/pair (Bitstamp 213, Kraken 1 319, OKX 1 188,
+  Gate 1 612), contre 1 532 sur Bitstamp/Kraken seuls au même passage (×2,83).
+- 3 527 libellés de paires distincts contre 1 331 (×2,65).
+  796 paires cotées en EUR, 1 401 snapshots datés. Les libellés ne
+  garantissent pas l'identité des jetons entre places. Aucune conversion FX
+  ni exécution sur les nouvelles places.
+- 24 recherches EUR détaillées, 24 avec données valides à ce passage.
+- 200 comptes dans la liste publique, 8 lectures sur 8 réussies au passage,
+  aucune transaction spot trouvée. On conserve 8 appels/minute, pas de
+  dépassement de quota. L'observation locale réelle peut être moins complète
+  en cas de panne ou limite. Le test a été exécuté dans le cloud,
+  pas sur le Mac, sans édition de l'issue.
+- La recherche historique multifréquence cloud passe de 8 à 16 actifs.
+  Le protocole fixe 8 actifs de comparaison « trois bougies » est conservé
+  séparément pour garder son résultat comparable.
+
+[OKX API](https://www.okx.com/docs-v5/en/) · [Gate API](https://www.gate.com/docs/developers/apiv4/en/spot/).

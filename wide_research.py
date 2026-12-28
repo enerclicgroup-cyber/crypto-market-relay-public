@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 import json
 import math
+import re
 import time
 import urllib.error
 import relay
@@ -11,17 +12,22 @@ import scan
 import trader_observer as traders
 from common import C, stamp
 
-WATCHLIST=100
+WATCHLIST=200
 PER_MINUTE=8  # Worst documented weight: 8*(20+2000/20)=960 < 1200/minute.
 PRIORITY=3
-FOCUS=12
+FOCUS=24
 CACHE_SECONDS=3600
 DEADLINE=stamp(C['deadline']).timestamp()
 BULK={
     'bitstamp':'https://www.bitstamp.net/api/v2/ticker/',
     'kraken':'https://api.kraken.com/0/public/Ticker',
+    'okx':'https://www.okx.com/api/v5/market/tickers?instType=SPOT',
+    'gate':'https://api.gateio.ws/api/v4/spot/tickers',
 }
 KRAKEN_PAIRS='https://api.kraken.com/0/public/AssetPairs'
+EXTRA_META={'okx':'https://www.okx.com/api/v5/public/instruments?instType=SPOT',
+            'gate':'https://api.gateio.ws/api/v4/spot/currency_pairs'}
+LEVERED_LABEL=re.compile(r'(?:[235][LS]|BULL|BEAR|UP|DOWN)$',re.I)
 
 
 def setup(d):
@@ -113,6 +119,68 @@ def parse_kraken(data,meta,at):
     return out,rejects
 
 
+def plain_asset(base):
+    # Conservative name filter for leveraged tokens. These third-party markets
+    # are context only; ticker labels do not certify instrument identity.
+    return bool(base and not LEVERED_LABEL.search(base))
+
+
+def metadata(source, data):
+    if source=='okx':
+        if data.get('code')!='0': raise ValueError('OKX metadata error')
+        return {r['instId']:(r['baseCcy'],r['quoteCcy']) for r in data['data']
+                if r.get('instType')=='SPOT' and r.get('state')=='live'
+                and plain_asset(r.get('baseCcy',''))}
+    if source=='gate':
+        if not isinstance(data,list): raise ValueError('Gate metadata error')
+        return {r['id']:(r['base'],r['quote']) for r in data if r.get('trade_status')=='tradable'
+                and r.get('type')=='normal' and plain_asset(r.get('base',''))}
+    raise ValueError('unknown source')
+
+
+def parse_extra(source, data, meta, at):
+    if source=='okx':
+        if data.get('code')!='0': raise ValueError('OKX ticker error')
+        seq=data['data']
+    elif source=='gate':
+        if not isinstance(data,list): raise ValueError('Gate ticker error')
+        seq=data
+    else: raise ValueError('unknown source')
+    out=[]; rejects=0
+    for r in seq:
+        try:
+            if source=='okx':
+                if r.get('instType')!='SPOT': raise ValueError('not spot')
+                base,quote=meta[r['instId']]
+                change=(number(r['last'])/number(r['open24h'])-1)*100
+                # OKX ts is the snapshot generation time, not the last fill.
+                out.append(normalized(source,base+'/'+quote,r['last'],r['bidPx'],r['askPx'],
+                    r['volCcy24h'],number(r['ts'])/1000,at,change))
+            else:
+                base,quote=meta[r['currency_pair']]
+                # Gate's bulk ticker lacks a per-instrument event timestamp.
+                out.append(normalized(source,base+'/'+quote,r['last'],r['highest_bid'],r['lowest_ask'],
+                    r['quote_volume'],None,at,r['change_percentage']))
+        except (ValueError,TypeError,KeyError,IndexError,ZeroDivisionError): rejects+=1
+    return out,rejects
+
+
+def get_extra_meta(d,source,at):
+    key=source+'_spot_pairs'
+    m=cache_get(d,key,at)
+    if m is not None: return m,None
+    if cache_get(d,key+'_backoff',at,300):
+        return None,'metadata cooldown'
+    try:
+        m=metadata(source,get(EXTRA_META[source]))
+        if not m: raise ValueError('empty verified metadata')
+        cache_set(d,key,m,time.time())
+        return m,None
+    except (OSError,ValueError,TypeError,KeyError) as exc:
+        cache_set(d,key+'_backoff',True,time.time())
+        return None,type(exc).__name__+': '+str(exc)[:100]
+
+
 def get(url):
     r=relay.fetch(url)
     if r.get('cache_age') is not None and number(r['cache_age'])>60: raise ValueError('cached response')
@@ -152,9 +220,9 @@ def choose_focus(rows, base=('BTC','ETH','SOL'),slot=0):
     ordered=sorted(best,key=lambda a:best[a][0],reverse=True)
     fixed=list(dict.fromkeys(base))
     available=[a for a in ordered if a not in fixed]
-    top=available[:max(0,FOCUS-len(fixed)-3)]
+    top=available[:max(0,FOCUS-len(fixed)-6)]
     rest=available[len(top):]
-    rotating=[rest[(slot//60*3+i)%len(rest)] for i in range(min(3,len(rest)))] if rest else []
+    rotating=[rest[(slot//60*6+i)%len(rest)] for i in range(min(6,len(rest)))] if rest else []
     # Fill remaining slots deterministically if fewer than three rotating names.
     return list(dict.fromkeys(fixed+top+rotating+available))[:FOCUS]
 
@@ -165,13 +233,20 @@ def market_sweep(d):
     meta,meta_error=get_meta(d,at)
     if time.time()>=DEADLINE: return {'status':'deadline'},[]
     rows=[]; sources={}
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         for source,data,err in pool.map(fetch_bulk,BULK.items()):
             if err: sources[source]={'error':err}; continue
             try:
                 now=time.time()
-                found,rejected=(parse_bitstamp(data,now) if source=='bitstamp' else parse_kraken(data,meta or {},now))
-                if source=='kraken' and meta is None: raise ValueError('market metadata unavailable')
+                if source=='bitstamp':
+                    found,rejected=parse_bitstamp(data,now)
+                elif source=='kraken':
+                    if meta is None: raise ValueError('market metadata unavailable')
+                    found,rejected=parse_kraken(data,meta,now)
+                else:
+                    extra,meta_issue=get_extra_meta(d,source,now)
+                    if extra is None: raise ValueError(meta_issue or 'metadata unavailable')
+                    found,rejected=parse_extra(source,data,extra,time.time())
                 sources[source]={'accepted':len(found),'rejected':rejected,
                                  'timing':dict(Counter(r['timing'] for r in found))}
                 rows.extend(found)
@@ -192,9 +267,18 @@ def market_sweep(d):
             if r['event_time'] is None or (old[1] is not None and 0<r['event_time']-old[1]<=90):
                 r['observed_change_pct']=(r['last']/old[0]-1)*100
     rows=list(unique.values())
-    focus=choose_focus(rows,slot=slot)
+    # Minute candles and depth still use the already supported EUR venues.
+    # Wider snapshot universes remain strictly context, not executable.
+    baseline=[r for r in rows if r['source'] in ('bitstamp','kraken')]
+    focus=choose_focus(baseline,slot=slot)
+    base_count=len(baseline)
+    base_unique=len({r['pair'] for r in baseline})
     summary=dict(status='context_only',execution_eligible=False,slot_utc=dt.datetime.fromtimestamp(slot,dt.timezone.utc).isoformat(),
                  venue_pairs=len(rows),unique_pairs=len({r['pair'] for r in rows}),unique_assets=len({r['base'] for r in rows}),
+                 baseline_venue_pairs=base_count,baseline_unique_pairs=base_unique,
+                 breadth_multiple=round(len(rows)/base_count,2) if base_count else None,
+                 unique_label_multiple=round(len({r['pair'] for r in rows})/base_unique,2) if base_unique else None,
+                 focused_target=FOCUS,
                  eur_pairs=sum(r['quote']=='EUR' for r in rows),dated_snapshots=sum(r['timing']=='dated_snapshot' for r in rows),
                  minute_comparisons=sum('observed_change_pct' in r for r in rows),sources=sources,
                  kraken_metadata_age_seconds=cache_age(d,'kraken_pairs',time.time()),metadata_error=meta_error,
@@ -231,7 +315,7 @@ def rotate(watch,slot):
 
 
 def trader_setup(d,at):
-    watch=cache_get(d,'watchlist',at); meta=cache_get(d,'spot_meta',at)
+    watch=cache_get(d,'watchlist_v2',at); meta=cache_get(d,'spot_meta',at)
     errors={}
     if watch is None and not cache_get(d,'watchlist_retry_backoff',at,300):
         try:
@@ -239,7 +323,7 @@ def trader_setup(d,at):
             data=traders.fetch(traders.LEADERBOARD,limit=64_000_000)
             selection,total=ranked_watchlist(data)
             watch={'users':selection,'eligible_count':total,'leaderboard_rows':len(data['leaderboardRows'])}
-            cache_set(d,'watchlist',watch,time.time())
+            cache_set(d,'watchlist_v2',watch,time.time())
         except (OSError,ValueError,TypeError,KeyError) as exc:
             errors['leaderboard']=type(exc).__name__+': '+str(exc)[:110]
             cache_set(d,'watchlist_retry_backoff',True,time.time())

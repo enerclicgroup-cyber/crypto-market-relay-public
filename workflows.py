@@ -54,7 +54,17 @@ jobs:
           fi
 """
     if name=='watchdog':
-        return body+"""      - run: python3 watchdog.py
+        return body+"""      - name: Observe local collector status (read only, engine remains independent)
+        if: steps.window.outputs.ended != 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          if ! timeout 8s gh api repos/enerclicgroup-cyber/crypto-market-relay-public/issues/17 | python3 -c 'import json,sys,time; from collector_presence import classify; print(json.dumps(classify(json.load(sys.stdin),time.time())))'; then
+            echo '{"mode":"cloud_only","reason":"presence_unverified"}'
+          fi
+      - run: python3 watchdog.py
         if: steps.window.outputs.ended != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
