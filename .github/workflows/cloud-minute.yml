@@ -1,0 +1,60 @@
+name: cloud-minute-research
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/cloud-minute.yml'
+      - 'cloud_minute.py'
+      - 'cloud_context.py'
+      - 'test_cloud_minute.py'
+      - 'candle_patterns.py'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cloud-minute.yml']
+  schedule:
+    - cron: '4-59/5 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: cloud-minute-research-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'pull_request' && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest -v test_cloud_minute test_local_minute test_wide_research test_candle_audit
+      - name: Actual market sources, observation only
+        run: python3 -B cloud_minute.py --cycles 1
+  collect:
+    if: github.event_name != 'pull_request' && github.event.repository.visibility == 'public' && github.ref_name == 'main' && vars.RELAY_ENGINE_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Metadata cache time bucket
+        id: bucket
+        run: echo "hour=$(date -u +%Y%m%d%H)" >> "$GITHUB_OUTPUT"
+      - name: Cache public metadata only (no quotes, fills or portfolio)
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/market-meta.json
+          key: cloud-research-meta-v1-${{ steps.bucket.outputs.hour }}
+          restore-keys: cloud-research-meta-v1-
+      - name: Collect a bounded batch, then publish only issue 20
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cycles=5
+          if [ "$GITHUB_EVENT_NAME" = push ]; then cycles=1; fi
+          python3 -B cloud_minute.py --cycles "$cycles" --metadata-cache "$RUNNER_TEMP/market-meta.json" --publish

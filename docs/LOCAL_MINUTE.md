@@ -246,3 +246,52 @@ python3 -B local_service.py uninstall
 Pour une mise à jour ultérieure, désinstaller/arrêter, git pull --ff-only,
 réinstaller. Pas de mise à jour automatique du code. L'exécution sur Linux
 ne valide pas launchd; l'installation doit être confirmée sur le Mac.
+
+## Collecte cloud (transfert du 28/12/2026)
+
+Le workflow [cloud-minute-research](https://github.com/enerclicgroup-cyber/crypto-market-relay-public/actions/workflows/cloud-minute.yml)
+réemploie les fonctions du collecteur local sur les runners standards GitHub.
+Le cron vise une exécution toutes les cinq minutes (UTC minute 4, 9…).
+À chaque reprise : au maximum cinq cycles distincts, un par minute réellement
+observée, durée de démarrage bornée à 260 s et job limité à six minutes.
+En cas de retard, panne ou quota, les créneaux manqués ne sont jamais rejoués.
+Le déclenchement de déploiement exécute un seul cycle réel. Une exécution
+en PR teste les sources sans écrire le rapport partagé.
+
+- Quatre places spot, instantanés larges ; trois références et au plus
+  21 autres actifs EUR examinés par minute. La cible de 100 actifs distincts
+  sur cinq minutes demeure une cible; la couverture est mesurée, non supposée.
+- Chandelles minute closes (60), cassure, volume, momentum, figures
+  objectivement définies dont les trois bougies, sweep, fausse cassure, FVG
+  et doubles sommets/creux. Définitions identiques à celles du module horaire,
+  appliquées à un autre pas, pas une preuve de rentabilité.
+- Si le collecteur local confirme des lectures de traders réussies, le cloud
+  évite de répéter ce sondage. Sinon il prend le relais : liste publique
+  jusqu'à 200 comptes en rotation, au plus huit lectures des fills par
+  minute, seuls agrégats spot et correspondances de ticker signalés.
+  Pas de copie automatique : échantillons partiels, identité des actifs et
+  compétence des opérateurs non vérifiées. Respect du cooldown HTTP 429.
+- Cache horaire borné de métadonnées publiques et de liste de comptes
+  **publics** uniquement; aucun portefeuille, clé, compte personnel,
+  carnet, prix ni historique de fills. La collecte réelle conserve une
+  base SQLite temporaire par run, pas le fichier SQLite du Mac.
+- Le résultat compact, daté, se trouve dans l'[issue n°20](https://github.com/enerclicgroup-cyber/crypto-market-relay-public/issues/20)
+  ; elle ne déclenche aucun nouveau moteur, n'est pas le heartbeat Mac
+  (issue 17) et ne modifie aucun fichier financier. Aucune adresse de trader
+  dans le rapport public. Séries absentes ou périmées explicitement exclues.
+- Le moteur unique lit le rapport en début de reprise. Les observations
+  minute contemporaines (bougie close au plus cinq minutes auparavant) et
+  les agrégats traders (snapshot EUR au plus 90 secondes) sont rapprochés
+  des candidats déjà calculés et des positions existantes, puis inscrits
+  dans le journal sous `cloud_minute`. Aucun changement du classement,
+  des règles d'entrée/sortie, du prix d'exécution ou du risque ; aucun bonus
+  de score. Cela permet de confronter les résultats aux nouvelles figures
+  avant une éventuelle validation statistique hors échantillon.
+- L'accès au rapport, à GitHub ou aux API peut échouer: le moteur conserve
+  son fonctionnement indépendant et ne suppose jamais de signal.
+  Aucun token IA pour les lectures Python. Aucun changement de la tâche
+  ChatGPT horaire. Délai des runs GitHub non garanti.
+
+Le Mac peut rester éteint ; lorsque le service Mac est actif il continue à
+fournir une recherche parallèle indépendante, et le cloud évite le doublon
+de sondage des traders lorsque les compteurs locaux en attestent.

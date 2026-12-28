@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 import scan
 import committee
+import cloud_context
 from common import C, UTC, dump, finite, publish, read, stamp
 
 STATE = 'state/portfolio.json'
@@ -521,10 +522,25 @@ def execute(dry=False,replay=None,scheduled=False):
             return packet
         # GitHub schedules can arrive late; every actual pass may attempt
         # a prospective entry, with all strategy/accounting checks unchanged.
+        minute_context=None
+        if scheduled and not dry and not replay and (END is None or t<END):
+            # Advisory only; transport failure cannot block the engine.
+            try: minute_context=cloud_context.read(t)
+            except Exception: minute_context={'status':'unavailable','execution_eligible':False}
         event = decide(s,t,packet,ctx,get,True,None if replay else refresh)
         if not event:
             print('déjà traité')
             return True
+        if minute_context is not None:
+            try:
+                symbols=[a['symbol'] for a in event.get('committee',{}).get('details',[])]
+                symbols += [p['symbol'] for p in s[OPEN]]
+                if event.get('best'): symbols.append(event['best'][0])
+                observation=cloud_context.compare(minute_context,symbols,stamp(event['date']))
+                dump(observation)
+                event['cloud_minute']=observation
+            except Exception:
+                event['cloud_minute']={'status':'unverified','execution_eligible':False}
         latest = replay.get('latest',{}) if replay else optional('data/latest.json')
         event['latest_fresh'] = fresh(latest,'collected_end',t,C['fresh'])
         if not replay:
