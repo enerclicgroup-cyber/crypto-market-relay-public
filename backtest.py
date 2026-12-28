@@ -57,7 +57,7 @@ def prepare(pool,now):
     return frames
 
 
-def simulate(frames,mode,threshold=0,committee_filter=False):
+def simulate(frames,mode,threshold=0,committee_filter=False,net_breakeven=False):
     s = {e.CASH:C['capital'],e.OPEN:[],e.CLOSED:[],'transactions':[],'frais_cumules_eur':0}
     curve = [C['capital']]
     objections = Counter()
@@ -82,6 +82,12 @@ def simulate(frames,mode,threshold=0,committee_filter=False):
         for p in list(s[e.OPEN]):
             _,h,l,c,half = bars[p['symbol']]
             e.manage(s,p,t,quotes(p),mode,tuple(v*(1-half) for v in (l,h,c)))
+            if net_breakeven and p in s[e.OPEN] and p['stop']>=p['entry']:
+                slip=C['slip'] if mode==e.REAL else 0
+                candidate=-p['flow']/(p['q']*(1-slip)*(1-C['fees'][mode]))
+                # The higher stop is effective only from the next hour.
+                if p['stop']<candidate<c*(1-half):
+                    p['stop']=candidate
         curve.append(s[e.NAV])
     result = stats(s[e.CLOSED],curve,mode,[(frames[0][0],curve[0])]+[(f[0]+timedelta(hours=1),v) for f,v in zip(frames,curve[1:])])
     result.update(BTC_net=C['capital']*(frames[-1][2]['BTC'][3]/frames[0][2]['BTC'][0]-1),

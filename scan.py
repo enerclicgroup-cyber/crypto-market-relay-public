@@ -24,7 +24,7 @@ MIN_CANDLES = 60
 MAX_CANDIDATES = 10
 RISK_FULL_EUR = C["risk"]
 RISK_HALF_EUR = C["small"]
-COST_EXTRA = C["fees"]["optimiste"] * 2             # 0.10 % per side on top of the spread, round trip
+COST_EXTRA = 2 * (C["fees"]["realiste"] + C["slip"])  # real scenario, both fees and adverse execution
 
 STABLES = {'USDT', 'USDC', 'DAI', 'TUSD', 'PYUSD', 'USDG', 'USDD', 'FDUSD', 'EURT', 'EURR',
            'EURC', 'EURCV', 'EURQ', 'USD1', 'RLUSD', 'USDE', 'AUSD', 'EUROP', 'ZUSD', 'ZEUR'}
@@ -188,7 +188,7 @@ def analyse(symbol, candles, spread, btc_change_24h):
         'volume_ratio_1h_vs_20h': round(volume_ratio, 3),
         'excluded_pump': change_24h > MAX_PUMP_24H,
         'suggested_stop_pct': round(stop_pct * 100, 3),
-        'suggested_target_pct': round(stop_pct * 200, 3),
+        'suggested_target_pct': round(stop_pct * C["target"] * 100, 3),
         'roundtrip_cost_pct': round(cost_pct * 100, 3),
         'indicative_position_eur_risk_1_50': round(RISK_FULL_EUR / (stop_pct + cost_pct), 2),
         'indicative_position_eur_risk_0_75': round(RISK_HALF_EUR / (stop_pct + cost_pct), 2),

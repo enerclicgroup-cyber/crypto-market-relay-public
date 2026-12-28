@@ -392,7 +392,7 @@ def poll_one(task):
     except (OSError,ValueError,TypeError,KeyError) as exc: return addr,None,type(exc).__name__+': '+str(exc)[:110]
 
 
-def spot_consensus(d, users, end_ms):
+def spot_consensus(d, users, end_ms, two_sided=False):
     """Recent public spot fill samples, no copy. Match ticker only as a research lead."""
     watch={u['address'] for u in users}
     if not watch: return []
@@ -410,7 +410,7 @@ def spot_consensus(d, users, end_ms):
     for base,balances in by.items():
         buyers=sum(v>0 for v in balances.values())
         sellers=sum(v<0 for v in balances.values())
-        if buyers<2 or sellers: continue
+        if (buyers+sellers<2 if two_sided else buyers<2 or sellers): continue
         # The EUR ticker must have a dated, liquid spot snapshot, not inferred FX.
         for source,pair,last,spread,volume,event_time in d.execute(
                 "SELECT source,pair,last,spread,quote_volume,event_time FROM wide_quotes "
@@ -419,6 +419,7 @@ def spot_consensus(d, users, end_ms):
             if (last>0 and 0<=spread<=C['maxSpread']
                     and volume>=C['capital']*C['volumeFactor']):
                 leads.append(dict(symbol=base,distinct_net_buyers=buyers,distinct_net_sellers=sellers,
+                    direction='buy_bias' if buyers>sellers else 'sell_bias' if sellers>buyers else 'mixed',
                     source=source,eur_pair=pair,quote_timestamp=event_time,
                     status='research_lead_ticker_match_only',execution_eligible=False,
                     caveat='Wallets may be related; sampled spot fills; token identity, live depth, costs and independent signal still required.'))
@@ -472,6 +473,7 @@ def trader_sweep(d):
                      spot_fills_sampled=sum(min(r.get('spot_count',0),r.get('displayed_max',0)) for r in results),
                      observation_end_ms=end,results=results,errors=errors,
                      spot_consensus=spot_consensus(d,watch['users'],int(time.time()*1000)),
+                     spot_flow=spot_consensus(d,watch['users'],int(time.time()*1000),two_sided=True),
                      caveat='Reported account PnL includes derivatives; spot-fill samples only, no copy trading or signal.')
     with d:
         d.execute('UPDATE trader_cycles SET detail=? WHERE slot=?',(js(summary),slot))
