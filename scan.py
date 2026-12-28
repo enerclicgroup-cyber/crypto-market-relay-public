@@ -12,6 +12,7 @@ import urllib.request
 from pathlib import Path
 
 from common import C, finite
+import candle_patterns
 
 UTC = dt.timezone.utc
 KRAKEN = 'https://api.kraken.com/0/public/'
@@ -26,7 +27,7 @@ RISK_HALF_EUR = C["small"]
 COST_EXTRA = C["fees"]["optimiste"] * 2             # 0.10 % per side on top of the spread, round trip
 
 STABLES = {'USDT', 'USDC', 'DAI', 'TUSD', 'PYUSD', 'USDG', 'USDD', 'FDUSD', 'EURT', 'EURR',
-           'EURC', 'EURQ', 'USD1', 'RLUSD', 'USDE', 'AUSD', 'EUROP', 'ZUSD', 'ZEUR'}
+           'EURC', 'EURCV', 'EURQ', 'USD1', 'RLUSD', 'USDE', 'AUSD', 'EUROP', 'ZUSD', 'ZEUR'}
 WRAPPED = {'WBTC', 'WETH', 'STETH', 'WSTETH', 'CBETH', 'RETH', 'CBBTC', 'TBTC', 'WEETH', 'BETH'}
 RENAMES = {'XBT': 'BTC', 'XDG': 'DOGE'}
 
@@ -140,8 +141,13 @@ def analyse(symbol, candles, spread, btc_change_24h):
     }
     stop_pct = min(max(C["atr"] * atr14 / c[-1], C["minStop"]), C["maxStop"])
     cost_pct = spread + COST_EXTRA
+    try:
+        patterns = candle_patterns.describe(candles)
+    except (ValueError, KeyError, TypeError, IndexError, ArithmeticError):
+        patterns = {'version': candle_patterns.VERSION, 'mode': 'observation_only', 'status': 'unavailable'}
     return {
         'symbol': symbol,
+        'patterns': patterns,
         'score_code': sum(points.values()),
         'score_code_max': 9,
         'points': points,
