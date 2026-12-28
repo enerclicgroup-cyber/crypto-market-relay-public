@@ -15,6 +15,7 @@ import subprocess
 import time
 from zoneinfo import ZoneInfo
 import relay
+import collector_presence
 from common import C, stamp
 
 REPO = 'enerclicgroup-cyber/crypto-market-relay-public'
@@ -231,6 +232,7 @@ def main():
     parser.add_argument('--loop',action='store_true',help='observe once per minute until Ctrl-C or existing deadline')
     parser.add_argument('--focus-only',action='store_true',help='legacy 3-market diagnostic, no broad scan or traders')
     parser.add_argument('--publish',action='store_true',help='opt in to public GitHub alert comments, max 3/day')
+    parser.add_argument('--no-presence',action='store_true',help='do not publish the minimal collector heartbeat')
     parser.add_argument('--directory',type=Path,default=DEFAULT_DIR)
     args=parser.parse_args()
     if args.publish:
@@ -247,24 +249,29 @@ def main():
         with db_connect(args.directory/'minute.sqlite3') as d:
             import wide_research
             wide_research.setup(d)
-            while time.time()<DEADLINE:
-                try:
-                    if args.focus_only:
-                        report=cycle(d,args.publish)
-                    else:
-                        market,focus=wide_research.market_sweep(d)
-                        if market.get('status')=='deadline': break
-                        # Focused verification should not wait for leaderboard requests.
-                        report=cycle(d,args.publish,focus or ASSETS)
-                        report['breadth']=market
-                        report['traders']=wide_research.trader_sweep(d)
-                    print(encode(report),flush=True)
-                except KeyboardInterrupt: break
-                if not args.loop: break
-                # Skip missed slots (sleep/network delays); no catch-up/replayed signals.
-                delay=60-time.time()%60+3
-                try: time.sleep(min(delay,max(0,DEADLINE-time.time())))
-                except KeyboardInterrupt: break
+            presence=collector_presence.Publisher(enabled=args.loop and not args.no_presence)
+            try:
+                while time.time()<DEADLINE:
+                    try:
+                        if args.focus_only:
+                            report=cycle(d,args.publish)
+                        else:
+                            market,focus=wide_research.market_sweep(d)
+                            if market.get('status')=='deadline': break
+                            # Focused verification should not wait for leaderboard requests.
+                            report=cycle(d,args.publish,focus or ASSETS)
+                            report['breadth']=market
+                            report['traders']=wide_research.trader_sweep(d)
+                        report['presence']=presence.update(report)
+                        print(encode(report),flush=True)
+                    except KeyboardInterrupt: break
+                    if not args.loop: break
+                    # Skip missed slots (sleep/network delays); no catch-up/replayed signals.
+                    delay=60-time.time()%60+3
+                    try: time.sleep(min(delay,max(0,DEADLINE-time.time())))
+                    except KeyboardInterrupt: break
+            finally:
+                presence.stop()
 
 
 if __name__=='__main__':

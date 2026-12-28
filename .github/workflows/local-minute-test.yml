@@ -4,6 +4,8 @@ on:
     paths:
       - local_minute.py
       - test_local_minute.py
+      - collector_presence.py
+      - test_collector_presence.py
       - wide_research.py
       - test_wide_research.py
       - trader_observer.py
@@ -21,6 +23,6 @@ jobs:
         with:
           persist-credentials: false
       - name: Test alert limits and separation from portfolio
-        run: python3 -B -m unittest -v test_local_minute test_wide_research
+        run: python3 -B -m unittest -v test_local_minute test_wide_research test_collector_presence
       - name: Test actual public data without publishing
         run: python3 -B local_minute.py --directory "$RUNNER_TEMP/local-minute-test"
