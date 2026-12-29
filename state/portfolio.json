@@ -1,62 +1,39 @@
 {
-  "version": "V244",
-  "precedente": "V243",
-  "date": "2026-12-29T14:32:05.494899+00:00",
-  "decision_id": "D-20261229-143203-V244",
-  "evenement": "abstention",
+  "version": "V245",
+  "precedente": "V244",
+  "date": "2026-12-29T16:50:22.576222+00:00",
+  "decision_id": "D-20261229-164942-V245",
+  "evenement": "entree",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 291.54206350962284,
-  "cash_eur": 175.82433452962283,
+  "capital_actuel_eur": 292.85518369423284,
+  "cash_eur": 238.6787296742328,
   "autres_devises": {},
   "positions_ouvertes": [
     {
-      "symbol": "PAXG",
+      "symbol": "TIA",
       "platform": "kraken_public",
-      "key": "PAXGEUR",
-      "q": 0.01827444,
-      "bid": 3337.78,
-      "date": "2026-12-27T23:08:42.493684+00:00",
-      "score": 7,
+      "key": "TIAEUR",
+      "q": 242.94374,
+      "bid": 0.223,
+      "date": "2026-12-29T16:50:22.576222+00:00",
+      "score": 8,
       "type": "standard",
-      "id": "D-20261227-230841-V179-31",
-      "entry": 3376.7759025420096,
-      "stop": 3326.1242640038795,
-      "target": 3478.07917961827,
-      "distance": 50.65163853813014,
-      "risk": 1.4999993046278162,
-      "flow": -61.955523378947596,
+      "id": "D-20261229-164942-V245-40",
+      "entry": 0.2233116,
+      "stop": 0.219347415,
+      "target": 0.23123997,
+      "distance": 0.003964185,
+      "risk": 1.4999999690715038,
+      "flow": -54.46916391054154,
       "costs": {
-        "realiste": 0.28723776034759996,
-        "optimiste": 0.07108903355519768
-      },
-      "observed": "2026-12-29T14:32:05.375558+00:00"
-    },
-    {
-      "symbol": "ZEC",
-      "platform": "kraken_public",
-      "key": "XZECZEUR",
-      "q": 0.0695288,
-      "bid": 787.036,
-      "date": "2026-12-29T08:52:02.578780+00:00",
-      "score": 7,
-      "type": "standard",
-      "id": "D-20261229-085118-V207-37",
-      "entry": 767.229423,
-      "stop": 767.229423,
-      "target": 795.7279977,
-      "distance": 14.249287350000001,
-      "risk": 1.4999997882605722,
-      "flow": -53.55791927030593,
-      "costs": {
-        "realiste": 0.25460338910592456,
-        "optimiste": 0.06788416576479545
+        "realiste": 0.2684155165415308,
+        "optimiste": 0.07851941676799733
       },
       "horizon": "court_terme",
       "horizon_hours": 48.0,
-      "hold_until_utc": "2026-12-31T08:52:02.578780+00:00",
+      "hold_until_utc": "2026-12-31T16:50:22.576222+00:00",
       "horizon_policy": "v1_experimental",
-      "horizon_capped": false,
-      "observed": "2026-12-29T14:32:05.494899+00:00"
+      "horizon_capped": false
     }
   ],
   "positions_fermees": [
@@ -603,6 +580,71 @@
       "results": {
         "realiste": 0.6706832980112409,
         "optimiste": 1.0342115084947792
+      }
+    },
+    {
+      "symbol": "PAXG",
+      "platform": "kraken_public",
+      "key": "PAXGEUR",
+      "q": 0.01827444,
+      "bid": 3322.12,
+      "date": "2026-12-27T23:08:42.493684+00:00",
+      "score": 7,
+      "type": "standard",
+      "id": "D-20261227-230841-V179-31",
+      "entry": 3376.7759025420096,
+      "stop": 3326.1242640038795,
+      "target": 3478.07917961827,
+      "distance": 50.65163853813014,
+      "risk": 1.4999993046278162,
+      "flow": -61.955523378947596,
+      "costs": {
+        "realiste": 0.28723776034759996,
+        "optimiste": 0.07108903355519768
+      },
+      "observed": "2026-12-29T16:49:43.334536+00:00",
+      "exit": "2026-12-29T16:49:43.334536+00:00",
+      "sell": "D-20261229-164942-V245-38",
+      "reason": "stop",
+      "net": -1.5188559204756515,
+      "results": {
+        "realiste": -1.5188559204756515,
+        "optimiste": -1.0902019219679946
+      }
+    },
+    {
+      "symbol": "ZEC",
+      "platform": "kraken_public",
+      "key": "XZECZEUR",
+      "q": 0.0695288,
+      "bid": 821.875,
+      "date": "2026-12-29T08:52:02.578780+00:00",
+      "score": 7,
+      "type": "standard",
+      "id": "D-20261229-085118-V207-37",
+      "entry": 767.229423,
+      "stop": 767.229423,
+      "target": 795.7279977,
+      "distance": 14.249287350000001,
+      "risk": 1.4999997882605722,
+      "flow": -53.55791927030593,
+      "costs": {
+        "realiste": 0.25460338910592456,
+        "optimiste": 0.06788416576479545
+      },
+      "horizon": "court_terme",
+      "horizon_hours": 48.0,
+      "hold_until_utc": "2026-12-31T08:52:02.578780+00:00",
+      "horizon_policy": "v1_experimental",
+      "horizon_capped": false,
+      "observed": "2026-12-29T16:49:43.515682+00:00",
+      "exit": "2026-12-29T16:49:43.515682+00:00",
+      "sell": "D-20261229-164942-V245-39",
+      "reason": "objectif",
+      "net": 3.3289723263736164,
+      "results": {
+        "realiste": 3.3289723263736164,
+        "optimiste": 3.715638470535194
       }
     }
   ],
@@ -1176,14 +1218,59 @@
         "realiste": 0.25460338910592456,
         "optimiste": 0.06788416576479545
       }
+    },
+    {
+      "id": "D-20261229-164942-V245-38",
+      "symbol": "PAXG",
+      "date": "2026-12-29T16:49:43.334536+00:00",
+      "side": "sell",
+      "q": 0.01827444,
+      "price": 3320.451132755138,
+      "rate": 0.004,
+      "fee": 0.24271753999386322,
+      "flow": 60.436667458471945,
+      "costs": {
+        "realiste": 0.27951983612805936,
+        "optimiste": 0.06701456441280465
+      }
+    },
+    {
+      "id": "D-20261229-164942-V245-39",
+      "symbol": "ZEC",
+      "date": "2026-12-29T16:49:43.515682+00:00",
+      "side": "sell",
+      "q": 0.0695288,
+      "price": 821.463235504056,
+      "rate": 0.004,
+      "fee": 0.22846141203485765,
+      "flow": 56.88689159667955,
+      "costs": {
+        "realiste": 0.2940454605204522,
+        "optimiste": 0.09409853970000354
+      }
+    },
+    {
+      "id": "D-20261229-164942-V245-40",
+      "symbol": "TIA",
+      "date": "2026-12-29T16:50:22.576222+00:00",
+      "side": "buy",
+      "q": 242.94374,
+      "price": 0.2233116,
+      "rate": 0.004,
+      "fee": 0.217008621157536,
+      "flow": -54.46916391054154,
+      "costs": {
+        "realiste": 0.2684155165415308,
+        "optimiste": 0.07851941676799733
+      }
     }
   ],
-  "frais_cumules_eur": 6.669285294302371,
-  "pnl_realise_eur": -8.662222821123706,
-  "pnl_latent_eur": 0.204286330746541,
-  "performance_pct": -2.8193121634590534,
-  "risque_engage_eur": 2.9999990928883884,
-  "perte_quotidienne_eur": 0,
+  "frais_cumules_eur": 7.357472867488628,
+  "pnl_realise_eur": -6.852106415225742,
+  "pnl_latent_eur": -0.29270989054142316,
+  "performance_pct": -2.381605435255718,
+  "risque_engage_eur": 1.4999999690715038,
+  "perte_quotidienne_eur": 1.5188559204756515,
   "decisions_en_attente": [],
   "compteur_abstentions": {
     "LIMITE_RISQUE": 168,
@@ -1192,16 +1279,10 @@
   },
   "sources_valorisation": [
     {
-      "symbol": "PAXG",
+      "symbol": "TIA",
       "platform": "kraken_public",
-      "bid": 3337.78,
-      "date": "2026-12-29T14:32:05.375558+00:00"
-    },
-    {
-      "symbol": "ZEC",
-      "platform": "kraken_public",
-      "bid": 787.036,
-      "date": "2026-12-29T14:32:05.494899+00:00"
+      "bid": 0.223,
+      "date": "2026-12-29T16:50:22.576222+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -1210,9 +1291,9 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-29T14:32:00+00:00",
-  "run_id": "52542077131",
-  "last_btc": 45189.2,
-  "last_market_date": "2026-12-29T13:51:23.496708+00:00",
+  "slot": "2026-12-29T16:49:00+00:00",
+  "run_id": "52567816563",
+  "last_btc": 45272.2,
+  "last_market_date": "2026-12-29T16:50:22.395447+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
 }
