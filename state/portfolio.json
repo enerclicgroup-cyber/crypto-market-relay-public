@@ -1,12 +1,12 @@
 {
-  "version": "V206",
-  "precedente": "V205",
-  "date": "2026-12-29T04:49:19.958194+00:00",
-  "decision_id": "D-20261229-044916-V206",
-  "evenement": "abstention",
+  "version": "V207",
+  "precedente": "V206",
+  "date": "2026-12-29T08:52:02.578780+00:00",
+  "decision_id": "D-20261229-085118-V207",
+  "evenement": "entree",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 291.2081054117739,
-  "cash_eur": 177.11644229652393,
+  "capital_actuel_eur": 290.65335729362283,
+  "cash_eur": 175.82433452962283,
   "autres_devises": {},
   "positions_ouvertes": [
     {
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "PAXGEUR",
       "q": 0.01827444,
-      "bid": 3356.41,
+      "bid": 3367.56,
       "date": "2026-12-27T23:08:42.493684+00:00",
       "score": 7,
       "type": "standard",
@@ -29,34 +29,33 @@
         "realiste": 0.28723776034759996,
         "optimiste": 0.07108903355519768
       },
-      "observed": "2026-12-29T04:49:19.741247+00:00"
+      "observed": "2026-12-29T08:51:19.664191+00:00"
     },
     {
-      "symbol": "NEAR",
+      "symbol": "ZEC",
       "platform": "kraken_public",
-      "key": "NEAREUR",
-      "q": 25.0677833,
-      "bid": 2.1045,
-      "date": "2026-12-29T00:57:55.229176+00:00",
+      "key": "XZECZEUR",
+      "q": 0.0695288,
+      "bid": 766.427,
+      "date": "2026-12-29T08:52:02.578780+00:00",
       "score": 7,
       "type": "standard",
-      "id": "D-20261229-005712-V203-35",
-      "entry": 2.0500244999999997,
-      "stop": 2.0500244999999997,
-      "target": 2.1297958799999996,
-      "distance": 0.03988569,
-      "risk": 1.4999999995977922,
-      "flow": -51.5951282053936,
+      "id": "D-20261229-085118-V207-37",
+      "entry": 767.229423,
+      "stop": 752.98013565,
+      "target": 795.7279977,
+      "distance": 14.249287350000001,
+      "risk": 1.4999997882605722,
+      "flow": -53.55791927030593,
       "costs": {
-        "realiste": 0.25004106116860814,
-        "optimiste": 0.07016472545670072
+        "realiste": 0.25460338910592456,
+        "optimiste": 0.06788416576479545
       },
-      "horizon": "tres_court_terme",
-      "horizon_hours": 6,
-      "hold_until_utc": "2026-12-29T06:57:55.229176+00:00",
+      "horizon": "court_terme",
+      "horizon_hours": 48.0,
+      "hold_until_utc": "2026-12-31T08:52:02.578780+00:00",
       "horizon_policy": "v1_experimental",
-      "horizon_capped": false,
-      "observed": "2026-12-29T04:49:19.958194+00:00"
+      "horizon_capped": false
     }
   ],
   "positions_fermees": [
@@ -568,6 +567,41 @@
       "results": {
         "realiste": -1.1232272580507043,
         "optimiste": -0.8607269148614018
+      }
+    },
+    {
+      "symbol": "NEAR",
+      "platform": "kraken_public",
+      "key": "NEAREUR",
+      "q": 25.0677833,
+      "bid": 2.0944,
+      "date": "2026-12-29T00:57:55.229176+00:00",
+      "score": 7,
+      "type": "standard",
+      "id": "D-20261229-005712-V203-35",
+      "entry": 2.0500244999999997,
+      "stop": 2.0500244999999997,
+      "target": 2.1297958799999996,
+      "distance": 0.03988569,
+      "risk": 1.4999999995977922,
+      "flow": -51.5951282053936,
+      "costs": {
+        "realiste": 0.25004106116860814,
+        "optimiste": 0.07016472545670072
+      },
+      "horizon": "tres_court_terme",
+      "horizon_hours": 6,
+      "hold_until_utc": "2026-12-29T06:57:55.229176+00:00",
+      "horizon_policy": "v1_experimental",
+      "horizon_capped": false,
+      "observed": "2026-12-29T08:51:19.841733+00:00",
+      "exit": "2026-12-29T08:51:19.841733+00:00",
+      "sell": "D-20261229-085118-V207-36",
+      "reason": "temps",
+      "net": 0.6706832980112409,
+      "results": {
+        "realiste": 0.6706832980112409,
+        "optimiste": 1.0342115084947792
       }
     }
   ],
@@ -1111,13 +1145,43 @@
         "realiste": 0.25004106116860814,
         "optimiste": 0.07016472545670072
       }
+    },
+    {
+      "id": "D-20261229-085118-V207-36",
+      "symbol": "NEAR",
+      "date": "2026-12-29T08:51:19.841733+00:00",
+      "side": "sell",
+      "q": 25.0677833,
+      "price": 2.0933528,
+      "rate": 0.004,
+      "fee": 0.20990285744339296,
+      "flow": 52.26581150340484,
+      "costs": {
+        "realiste": 0.25119451009514915,
+        "optimiste": 0.06754263532351833
+      }
+    },
+    {
+      "id": "D-20261229-085118-V207-37",
+      "symbol": "ZEC",
+      "date": "2026-12-29T08:52:02.578780+00:00",
+      "side": "buy",
+      "q": 0.0695288,
+      "price": 767.229423,
+      "rate": 0.004,
+      "fee": 0.2133781644235296,
+      "flow": -53.55791927030593,
+      "costs": {
+        "realiste": 0.25460338910592456,
+        "optimiste": 0.06788416576479545
+      }
     }
   ],
-  "frais_cumules_eur": 6.2460042724354485,
-  "pnl_realise_eur": -9.332906119134947,
-  "pnl_latent_eur": 0.5410115309088326,
-  "performance_pct": -2.9306315294087004,
-  "risque_engage_eur": 2.999999304225608,
+  "frais_cumules_eur": 6.669285294302371,
+  "pnl_realise_eur": -8.662222821123706,
+  "pnl_latent_eur": -0.6844198852534618,
+  "performance_pct": -3.1155475687923873,
+  "risque_engage_eur": 2.9999990928883884,
   "perte_quotidienne_eur": 0,
   "decisions_en_attente": [],
   "compteur_abstentions": {
@@ -1129,14 +1193,14 @@
     {
       "symbol": "PAXG",
       "platform": "kraken_public",
-      "bid": 3356.41,
-      "date": "2026-12-29T04:49:19.741247+00:00"
+      "bid": 3367.56,
+      "date": "2026-12-29T08:51:19.664191+00:00"
     },
     {
-      "symbol": "NEAR",
+      "symbol": "ZEC",
       "platform": "kraken_public",
-      "bid": 2.1045,
-      "date": "2026-12-29T04:49:19.958194+00:00"
+      "bid": 766.427,
+      "date": "2026-12-29T08:52:02.578780+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -1145,9 +1209,9 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-29T04:49:00+00:00",
-  "run_id": "52451569298",
-  "last_btc": 46091.6,
-  "last_market_date": "2026-12-29T04:48:57.027858+00:00",
+  "slot": "2026-12-29T08:51:00+00:00",
+  "run_id": "52485328056",
+  "last_btc": 45616.4,
+  "last_market_date": "2026-12-29T08:52:02.393612+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
 }
