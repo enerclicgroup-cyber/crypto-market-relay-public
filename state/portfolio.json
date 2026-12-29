@@ -1,11 +1,11 @@
 {
-  "version": "V221",
-  "precedente": "V220",
-  "date": "2026-12-29T12:22:04.852258+00:00",
-  "decision_id": "D-20261229-122203-V221",
+  "version": "V222",
+  "precedente": "V221",
+  "date": "2026-12-29T12:28:07.954196+00:00",
+  "decision_id": "D-20261229-122804-V222",
   "evenement": "abstention",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 289.9730922620229,
+  "capital_actuel_eur": 289.9911433760228,
   "cash_eur": 175.82433452962283,
   "autres_devises": {},
   "positions_ouvertes": [
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "PAXGEUR",
       "q": 0.01827444,
-      "bid": 3342.59,
+      "bid": 3344.08,
       "date": "2026-12-27T23:08:42.493684+00:00",
       "score": 7,
       "type": "standard",
@@ -29,14 +29,14 @@
         "realiste": 0.28723776034759996,
         "optimiste": 0.07108903355519768
       },
-      "observed": "2026-12-29T12:22:04.652265+00:00"
+      "observed": "2026-12-29T12:28:07.842265+00:00"
     },
     {
       "symbol": "ZEC",
       "platform": "kraken_public",
       "key": "XZECZEUR",
       "q": 0.0695288,
-      "bid": 763.206,
+      "bid": 763.074,
       "date": "2026-12-29T08:52:02.578780+00:00",
       "score": 7,
       "type": "standard",
@@ -56,7 +56,7 @@
       "hold_until_utc": "2026-12-31T08:52:02.578780+00:00",
       "horizon_policy": "v1_experimental",
       "horizon_capped": false,
-      "observed": "2026-12-29T12:22:04.852258+00:00"
+      "observed": "2026-12-29T12:28:07.954196+00:00"
     }
   ],
   "positions_fermees": [
@@ -1180,13 +1180,13 @@
   ],
   "frais_cumules_eur": 6.669285294302371,
   "pnl_realise_eur": -8.662222821123706,
-  "pnl_latent_eur": -1.3646849168534203,
-  "performance_pct": -3.3423025793257066,
+  "pnl_latent_eur": -1.346633802853475,
+  "performance_pct": -3.336285541325723,
   "risque_engage_eur": 2.9999990928883884,
   "perte_quotidienne_eur": 0,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 145,
+    "LIMITE_RISQUE": 146,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
@@ -1194,14 +1194,14 @@
     {
       "symbol": "PAXG",
       "platform": "kraken_public",
-      "bid": 3342.59,
-      "date": "2026-12-29T12:22:04.652265+00:00"
+      "bid": 3344.08,
+      "date": "2026-12-29T12:28:07.842265+00:00"
     },
     {
       "symbol": "ZEC",
       "platform": "kraken_public",
-      "bid": 763.206,
-      "date": "2026-12-29T12:22:04.852258+00:00"
+      "bid": 763.074,
+      "date": "2026-12-29T12:28:07.954196+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -1210,8 +1210,8 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-29T12:22:00+00:00",
-  "run_id": "52519529881",
+  "slot": "2026-12-29T12:28:00+00:00",
+  "run_id": "52520491196",
   "last_btc": 45178.3,
   "last_market_date": "2026-12-29T11:42:28.843909+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
