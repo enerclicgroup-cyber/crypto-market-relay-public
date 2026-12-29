@@ -1,11 +1,11 @@
 {
-  "version": "V278",
-  "precedente": "V277",
-  "date": "2026-12-29T22:19:36.037044+00:00",
-  "decision_id": "D-20261229-221933-V278",
+  "version": "V279",
+  "precedente": "V278",
+  "date": "2026-12-29T22:24:59.822724+00:00",
+  "decision_id": "D-20261229-222458-V279",
   "evenement": "abstention",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 292.7094174502328,
+  "capital_actuel_eur": 292.97665556423283,
   "cash_eur": 238.6787296742328,
   "autres_devises": {},
   "positions_ouvertes": [
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "TIAEUR",
       "q": 242.94374,
-      "bid": 0.2224,
+      "bid": 0.2235,
       "date": "2026-12-29T16:50:22.576222+00:00",
       "score": 8,
       "type": "standard",
@@ -34,7 +34,7 @@
       "hold_until_utc": "2026-12-31T16:50:22.576222+00:00",
       "horizon_policy": "v1_experimental",
       "horizon_capped": false,
-      "observed": "2026-12-29T22:19:36.037044+00:00"
+      "observed": "2026-12-29T22:24:59.822724+00:00"
     }
   ],
   "positions_fermees": [
@@ -1268,13 +1268,13 @@
   ],
   "frais_cumules_eur": 7.357472867488628,
   "pnl_realise_eur": -6.852106415225742,
-  "pnl_latent_eur": -0.4384761345414381,
-  "performance_pct": -2.4301941832557294,
+  "pnl_latent_eur": -0.17123802054142967,
+  "performance_pct": -2.3411148119223957,
   "risque_engage_eur": 1.4999999690715038,
   "perte_quotidienne_eur": 1.5188559204756515,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 201,
+    "LIMITE_RISQUE": 202,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
@@ -1282,8 +1282,8 @@
     {
       "symbol": "TIA",
       "platform": "kraken_public",
-      "bid": 0.2224,
-      "date": "2026-12-29T22:19:36.037044+00:00"
+      "bid": 0.2235,
+      "date": "2026-12-29T22:24:59.822724+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -1292,8 +1292,8 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-29T22:19:00+00:00",
-  "run_id": "52626051045",
+  "slot": "2026-12-29T22:24:00+00:00",
+  "run_id": "52626995830",
   "last_btc": 45142.1,
   "last_market_date": "2026-12-29T21:27:09.467805+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
