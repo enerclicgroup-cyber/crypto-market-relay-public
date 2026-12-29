@@ -1,12 +1,12 @@
 {
-  "version": "V202",
-  "precedente": "V201",
-  "date": "2026-12-28T22:53:25.280269+00:00",
-  "decision_id": "D-20261228-225322-V202",
-  "evenement": "abstention",
+  "version": "V203",
+  "precedente": "V202",
+  "date": "2026-12-29T00:57:55.229176+00:00",
+  "decision_id": "D-20261229-005712-V203",
+  "evenement": "entree",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 289.87082159431753,
-  "cash_eur": 228.71157050191752,
+  "capital_actuel_eur": 289.72240825527393,
+  "cash_eur": 177.11644229652393,
   "autres_devises": {},
   "positions_ouvertes": [
     {
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "PAXGEUR",
       "q": 0.01827444,
-      "bid": 3346.71,
+      "bid": 3353.3,
       "date": "2026-12-27T23:08:42.493684+00:00",
       "score": 7,
       "type": "standard",
@@ -29,7 +29,33 @@
         "realiste": 0.28723776034759996,
         "optimiste": 0.07108903355519768
       },
-      "observed": "2026-12-28T22:53:22.675482+00:00"
+      "observed": "2026-12-29T00:57:13.248070+00:00"
+    },
+    {
+      "symbol": "NEAR",
+      "platform": "kraken_public",
+      "key": "NEAREUR",
+      "q": 25.0677833,
+      "bid": 2.0475,
+      "date": "2026-12-29T00:57:55.229176+00:00",
+      "score": 7,
+      "type": "standard",
+      "id": "D-20261229-005712-V203-35",
+      "entry": 2.0500244999999997,
+      "stop": 2.0101388099999995,
+      "target": 2.1297958799999996,
+      "distance": 0.03988569,
+      "risk": 1.4999999995977922,
+      "flow": -51.5951282053936,
+      "costs": {
+        "realiste": 0.25004106116860814,
+        "optimiste": 0.07016472545670072
+      },
+      "horizon": "tres_court_terme",
+      "horizon_hours": 6,
+      "hold_until_utc": "2026-12-29T06:57:55.229176+00:00",
+      "horizon_policy": "v1_experimental",
+      "horizon_capped": false
     }
   ],
   "positions_fermees": [
@@ -1069,14 +1095,29 @@
         "realiste": 0.19189435327563426,
         "optimiste": 0.06823597265750436
       }
+    },
+    {
+      "id": "D-20261229-005712-V203-35",
+      "symbol": "NEAR",
+      "date": "2026-12-29T00:57:55.229176+00:00",
+      "side": "buy",
+      "q": 25.0677833,
+      "price": 2.0500244999999997,
+      "rate": 0.004,
+      "fee": 0.20555827970276336,
+      "flow": -51.5951282053936,
+      "costs": {
+        "realiste": 0.25004106116860814,
+        "optimiste": 0.07016472545670072
+      }
     }
   ],
-  "frais_cumules_eur": 6.0404459927326855,
+  "frais_cumules_eur": 6.2460042724354485,
   "pnl_realise_eur": -9.332906119134947,
-  "pnl_latent_eur": -0.79627228654752,
-  "performance_pct": -3.376392801894157,
-  "risque_engage_eur": 1.4999993046278162,
-  "perte_quotidienne_eur": 4.709889383302041,
+  "pnl_latent_eur": -0.94468562559112,
+  "performance_pct": -3.425863914908689,
+  "risque_engage_eur": 2.999999304225608,
+  "perte_quotidienne_eur": 0,
   "decisions_en_attente": [],
   "compteur_abstentions": {
     "LIMITE_RISQUE": 128,
@@ -1087,8 +1128,14 @@
     {
       "symbol": "PAXG",
       "platform": "kraken_public",
-      "bid": 3346.71,
-      "date": "2026-12-28T22:53:22.675482+00:00"
+      "bid": 3353.3,
+      "date": "2026-12-29T00:57:13.248070+00:00"
+    },
+    {
+      "symbol": "NEAR",
+      "platform": "kraken_public",
+      "bid": 2.0475,
+      "date": "2026-12-29T00:57:55.229176+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -1097,9 +1144,9 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-28T22:53:00+00:00",
-  "run_id": "52403079278",
-  "last_btc": 45637.3,
-  "last_market_date": "2026-12-28T22:53:03.689846+00:00",
+  "slot": "2026-12-29T00:57:00+00:00",
+  "run_id": "52419470577",
+  "last_btc": 45818.1,
+  "last_market_date": "2026-12-29T00:57:55.047400+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
 }
