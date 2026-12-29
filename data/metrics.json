@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-29T19:35:28.918918+00:00",
+  "date": "2026-12-29T19:41:30.332619+00:00",
   "event": "abstention",
   "capital": 292.1263524742328,
   "cash": 238.6787296742328,
   "open": 1,
-  "heures_investies": 197.09332071805557,
+  "heures_investies": 197.19371341277778,
   "frais": 7.357472867488628,
   "abstentions": {
-    "LIMITE_RISQUE": 172,
+    "LIMITE_RISQUE": 173,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
