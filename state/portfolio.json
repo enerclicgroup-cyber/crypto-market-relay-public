@@ -1,11 +1,11 @@
 {
-  "version": "V291",
-  "precedente": "V290",
-  "date": "2026-12-29T23:32:12.282533+00:00",
-  "decision_id": "D-20261229-233211-V291",
+  "version": "V292",
+  "precedente": "V291",
+  "date": "2026-12-29T23:38:01.119217+00:00",
+  "decision_id": "D-20261229-233759-V292",
   "evenement": "abstention",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 292.72164201380724,
+  "capital_actuel_eur": 292.4902320298072,
   "cash_eur": 208.88244245280723,
   "autres_devises": {},
   "positions_ouvertes": [
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "TIAEUR",
       "q": 242.94374,
-      "bid": 0.223,
+      "bid": 0.2228,
       "date": "2026-12-29T16:50:22.576222+00:00",
       "score": 8,
       "type": "standard",
@@ -34,14 +34,14 @@
       "hold_until_utc": "2026-12-31T16:50:22.576222+00:00",
       "horizon_policy": "v1_experimental",
       "horizon_capped": false,
-      "observed": "2026-12-29T23:32:12.092138+00:00"
+      "observed": "2026-12-29T23:38:00.991044+00:00"
     },
     {
       "symbol": "GENIUS",
       "platform": "kraken_public",
       "key": "GENIUSEUR",
       "q": 152.35103,
-      "bid": 0.1947,
+      "bid": 0.1935,
       "date": "2026-12-29T23:03:17.914136+00:00",
       "score": 7,
       "type": "standard",
@@ -61,7 +61,7 @@
       "hold_until_utc": "2026-12-31T23:03:17.914136+00:00",
       "horizon_policy": "v1_experimental",
       "horizon_capped": false,
-      "observed": "2026-12-29T23:32:12.282533+00:00"
+      "observed": "2026-12-29T23:38:01.119217+00:00"
     }
   ],
   "positions_fermees": [
@@ -1310,13 +1310,13 @@
   ],
   "frais_cumules_eur": 7.47618317514371,
   "pnl_realise_eur": -6.852106415225742,
-  "pnl_latent_eur": -0.4262515709670174,
-  "performance_pct": -2.4261193287309246,
+  "pnl_latent_eur": -0.6576615549670555,
+  "performance_pct": -2.503255990064268,
   "risque_engage_eur": 2.9999999676514637,
   "perte_quotidienne_eur": 0,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 213,
+    "LIMITE_RISQUE": 214,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
@@ -1324,14 +1324,14 @@
     {
       "symbol": "TIA",
       "platform": "kraken_public",
-      "bid": 0.223,
-      "date": "2026-12-29T23:32:12.092138+00:00"
+      "bid": 0.2228,
+      "date": "2026-12-29T23:38:00.991044+00:00"
     },
     {
       "symbol": "GENIUS",
       "platform": "kraken_public",
-      "bid": 0.1947,
-      "date": "2026-12-29T23:32:12.282533+00:00"
+      "bid": 0.1935,
+      "date": "2026-12-29T23:38:01.119217+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -1340,8 +1340,8 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-29T23:32:00+00:00",
-  "run_id": "52637487154",
+  "slot": "2026-12-29T23:37:00+00:00",
+  "run_id": "52638384497",
   "last_btc": 45250.6,
   "last_market_date": "2026-12-29T23:32:56.145522+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
