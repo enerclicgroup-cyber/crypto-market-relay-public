@@ -1,11 +1,11 @@
 {
-  "version": "V204",
-  "precedente": "V203",
-  "date": "2026-12-29T01:46:22.125396+00:00",
-  "decision_id": "D-20261229-014619-V204",
+  "version": "V205",
+  "precedente": "V204",
+  "date": "2026-12-29T02:07:21.472598+00:00",
+  "decision_id": "D-20261229-020720-V205",
   "evenement": "abstention",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 290.36616955301395,
+  "capital_actuel_eur": 289.99155921631393,
   "cash_eur": 177.11644229652393,
   "autres_devises": {},
   "positions_ouvertes": [
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "PAXGEUR",
       "q": 0.01827444,
-      "bid": 3355.88,
+      "bid": 3350.47,
       "date": "2026-12-27T23:08:42.493684+00:00",
       "score": 7,
       "type": "standard",
@@ -29,14 +29,14 @@
         "realiste": 0.28723776034759996,
         "optimiste": 0.07108903355519768
       },
-      "observed": "2026-12-29T01:46:21.929448+00:00"
+      "observed": "2026-12-29T02:07:21.349272+00:00"
     },
     {
       "symbol": "NEAR",
       "platform": "kraken_public",
       "key": "NEAREUR",
       "q": 25.0677833,
-      "bid": 2.0713,
+      "bid": 2.0603,
       "date": "2026-12-29T00:57:55.229176+00:00",
       "score": 7,
       "type": "standard",
@@ -56,7 +56,7 @@
       "hold_until_utc": "2026-12-29T06:57:55.229176+00:00",
       "horizon_policy": "v1_experimental",
       "horizon_capped": false,
-      "observed": "2026-12-29T01:46:22.125396+00:00"
+      "observed": "2026-12-29T02:07:21.472598+00:00"
     }
   ],
   "positions_fermees": [
@@ -1115,13 +1115,13 @@
   ],
   "frais_cumules_eur": 6.2460042724354485,
   "pnl_realise_eur": -9.332906119134947,
-  "pnl_latent_eur": -0.30092432785110645,
-  "performance_pct": -3.211276815662023,
+  "pnl_latent_eur": -0.6755346645511224,
+  "performance_pct": -3.336146927895356,
   "risque_engage_eur": 2.999999304225608,
   "perte_quotidienne_eur": 0,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 129,
+    "LIMITE_RISQUE": 130,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
@@ -1129,14 +1129,14 @@
     {
       "symbol": "PAXG",
       "platform": "kraken_public",
-      "bid": 3355.88,
-      "date": "2026-12-29T01:46:21.929448+00:00"
+      "bid": 3350.47,
+      "date": "2026-12-29T02:07:21.349272+00:00"
     },
     {
       "symbol": "NEAR",
       "platform": "kraken_public",
-      "bid": 2.0713,
-      "date": "2026-12-29T01:46:22.125396+00:00"
+      "bid": 2.0603,
+      "date": "2026-12-29T02:07:21.472598+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -1145,9 +1145,9 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-29T01:46:00+00:00",
-  "run_id": "52427719028",
-  "last_btc": 45818.1,
-  "last_market_date": "2026-12-29T00:57:55.047400+00:00",
+  "slot": "2026-12-29T02:07:00+00:00",
+  "run_id": "52430525889",
+  "last_btc": 45738.0,
+  "last_market_date": "2026-12-29T02:07:03.099511+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
 }
