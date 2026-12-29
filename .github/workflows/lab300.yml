@@ -1,6 +1,10 @@
 name: laboratoire-300
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: [relay-engine, cloud-minute-research]
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '7,17,27,37,47,57 * * * *'
 permissions:
@@ -11,12 +15,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   observation:
-    if: github.repository == 'enerclicgroup-cyber/crypto-market-relay-public' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' && vars.RELAY_ENGINE_ENABLED != 'false' && vars.LAB_300_ENABLED != 'false'
+    if: (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request')) && github.repository == 'enerclicgroup-cyber/crypto-market-relay-public' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' && vars.RELAY_ENGINE_ENABLED != 'false' && vars.LAB_300_ENABLED != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          ref: main
           persist-credentials: false
       - run: python3 -B -m unittest -q test_lab300
       - run: python3 -B lab300.py --publish
