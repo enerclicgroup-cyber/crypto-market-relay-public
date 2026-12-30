@@ -1,8 +1,8 @@
 {
-  "version": "V490",
-  "precedente": "V489",
-  "date": "2026-12-30T18:35:43.084261+00:00",
-  "decision_id": "D-20261230-183543-V490",
+  "version": "V491",
+  "precedente": "V490",
+  "date": "2026-12-30T18:41:28.575522+00:00",
+  "decision_id": "D-20261230-184128-V491",
   "evenement": "abstention",
   "capital_initial_eur": 300,
   "capital_actuel_eur": 293.19237390816477,
@@ -1491,7 +1491,7 @@
   "perte_quotidienne_eur": 2.957112819539848,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 410,
+    "LIMITE_RISQUE": 411,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
@@ -1502,8 +1502,8 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-30T18:35:00+00:00",
-  "run_id": "52814435730",
+  "slot": "2026-12-30T18:41:00+00:00",
+  "run_id": "52815457030",
   "last_btc": 45671.6,
   "last_market_date": "2026-12-30T17:54:07.695055+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
