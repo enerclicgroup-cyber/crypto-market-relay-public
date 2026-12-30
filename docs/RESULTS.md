@@ -1,7 +1,7 @@
 # Simulation EUR
 
 {
-  "date": "2026-12-30T08:07:49.860845+00:00",
+  "date": "2026-12-30T08:13:20.506220+00:00",
   "event": "abstention",
   "capital": 293.19237390816477,
   "cash": 293.19237390816477,
@@ -9,12 +9,12 @@
   "heures_investies": 207.0230412988889,
   "frais": 8.727346520090014,
   "abstentions": {
-    "LIMITE_RISQUE": 300,
+    "LIMITE_RISQUE": 301,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
-  "BTC": 312.97467778344134,
-  "ecart": -19.78230387527657
+  "BTC": 311.95546311803685,
+  "ecart": -18.763089209872078
 }
 
 ## realiste
