@@ -1,11 +1,11 @@
 {
-  "version": "V349",
-  "precedente": "V348",
-  "date": "2026-12-30T05:08:05.942643+00:00",
-  "decision_id": "D-20261230-050803-V349",
+  "version": "V350",
+  "precedente": "V349",
+  "date": "2026-12-30T05:13:52.877436+00:00",
+  "decision_id": "D-20261230-051351-V350",
   "evenement": "abstention",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 291.79376773873514,
+  "capital_actuel_eur": 292.5225989587351,
   "cash_eur": 237.10713186473512,
   "autres_devises": {},
   "positions_ouvertes": [
@@ -14,13 +14,13 @@
       "platform": "kraken_public",
       "key": "TIAEUR",
       "q": 242.94374,
-      "bid": 0.2251,
+      "bid": 0.2281,
       "date": "2026-12-29T16:50:22.576222+00:00",
       "score": 8,
       "type": "standard",
       "id": "D-20261229-164942-V245-40",
       "entry": 0.2233116,
-      "stop": 0.219347415,
+      "stop": 0.2233116,
       "target": 0.23123997,
       "distance": 0.003964185,
       "risk": 1.4999999690715038,
@@ -34,7 +34,7 @@
       "hold_until_utc": "2026-12-31T16:50:22.576222+00:00",
       "horizon_policy": "v1_experimental",
       "horizon_capped": false,
-      "observed": "2026-12-30T05:08:05.942643+00:00"
+      "observed": "2026-12-30T05:13:52.877436+00:00"
     }
   ],
   "positions_fermees": [
@@ -1463,13 +1463,13 @@
   ],
   "frais_cumules_eur": 8.502104584172626,
   "pnl_realise_eur": -8.423704224723426,
-  "pnl_latent_eur": 0.21747196345856779,
-  "performance_pct": -2.735410753754952,
+  "pnl_latent_eur": 0.9463031834585287,
+  "performance_pct": -2.492467013754962,
   "risque_engage_eur": 1.4999999690715038,
   "perte_quotidienne_eur": 2.957112819539848,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 269,
+    "LIMITE_RISQUE": 270,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
@@ -1477,8 +1477,8 @@
     {
       "symbol": "TIA",
       "platform": "kraken_public",
-      "bid": 0.2251,
-      "date": "2026-12-30T05:08:05.942643+00:00"
+      "bid": 0.2281,
+      "date": "2026-12-30T05:13:52.877436+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -1487,8 +1487,8 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-30T05:08:00+00:00",
-  "run_id": "52684241947",
+  "slot": "2026-12-30T05:13:00+00:00",
+  "run_id": "52685016657",
   "last_btc": 44913.6,
   "last_market_date": "2026-12-30T04:10:53.336393+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
