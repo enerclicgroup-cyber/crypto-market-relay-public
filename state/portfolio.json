@@ -1,8 +1,8 @@
 {
-  "version": "V480",
-  "precedente": "V479",
-  "date": "2026-12-30T17:39:08.936655+00:00",
-  "decision_id": "D-20261230-173908-V480",
+  "version": "V481",
+  "precedente": "V480",
+  "date": "2026-12-30T17:45:00.758549+00:00",
+  "decision_id": "D-20261230-174500-V481",
   "evenement": "abstention",
   "capital_initial_eur": 300,
   "capital_actuel_eur": 293.19237390816477,
@@ -1491,7 +1491,7 @@
   "perte_quotidienne_eur": 2.957112819539848,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 400,
+    "LIMITE_RISQUE": 401,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
@@ -1502,8 +1502,8 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-30T17:39:00+00:00",
-  "run_id": "52804461864",
+  "slot": "2026-12-30T17:45:00+00:00",
+  "run_id": "52805497821",
   "last_btc": 46080.0,
   "last_market_date": "2026-12-30T15:52:26.937672+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
