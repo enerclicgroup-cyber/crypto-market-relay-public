@@ -1,11 +1,11 @@
 {
-  "version": "V314",
-  "precedente": "V313",
-  "date": "2026-12-30T01:45:19.212181+00:00",
-  "decision_id": "D-20261230-014517-V314",
-  "evenement": "entree",
+  "version": "V315",
+  "precedente": "V314",
+  "date": "2026-12-30T01:51:04.722460+00:00",
+  "decision_id": "D-20261230-015103-V315",
+  "evenement": "abstention",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 292.4309985455815,
+  "capital_actuel_eur": 291.87680102462144,
   "cash_eur": 177.97670572074145,
   "autres_devises": {},
   "positions_ouvertes": [
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "TIAEUR",
       "q": 242.94374,
-      "bid": 0.2231,
+      "bid": 0.2221,
       "date": "2026-12-29T16:50:22.576222+00:00",
       "score": 8,
       "type": "standard",
@@ -34,14 +34,14 @@
       "hold_until_utc": "2026-12-31T16:50:22.576222+00:00",
       "horizon_policy": "v1_experimental",
       "horizon_capped": false,
-      "observed": "2026-12-30T01:45:18.859181+00:00"
+      "observed": "2026-12-30T01:51:04.543543+00:00"
     },
     {
       "symbol": "EGLD",
       "platform": "kraken_public",
       "key": "EGLDEUR",
       "q": 25.93781508,
-      "bid": 2.323,
+      "bid": 2.311,
       "date": "2026-12-30T01:45:19.212181+00:00",
       "score": 8,
       "type": "standard",
@@ -60,7 +60,8 @@
       "horizon_hours": 48.0,
       "hold_until_utc": "2027-01-01T01:45:19.212181+00:00",
       "horizon_policy": "v1_experimental",
-      "horizon_capped": false
+      "horizon_capped": false,
+      "observed": "2026-12-30T01:51:04.722460+00:00"
     }
   ],
   "positions_fermees": [
@@ -1439,13 +1440,13 @@
   ],
   "frais_cumules_eur": 8.264632993232892,
   "pnl_realise_eur": -6.977215306602472,
-  "pnl_latent_eur": -0.5917861478160544,
-  "performance_pct": -2.5230004848061705,
+  "pnl_latent_eur": -1.1459836687760854,
+  "performance_pct": -2.707732991792855,
   "risque_engage_eur": 2.9999999685000684,
   "perte_quotidienne_eur": 1.5106239014188922,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 234,
+    "LIMITE_RISQUE": 235,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
@@ -1453,14 +1454,14 @@
     {
       "symbol": "TIA",
       "platform": "kraken_public",
-      "bid": 0.2231,
-      "date": "2026-12-30T01:45:18.859181+00:00"
+      "bid": 0.2221,
+      "date": "2026-12-30T01:51:04.543543+00:00"
     },
     {
       "symbol": "EGLD",
       "platform": "kraken_public",
-      "bid": 2.323,
-      "date": "2026-12-30T01:45:19.212181+00:00"
+      "bid": 2.311,
+      "date": "2026-12-30T01:51:04.722460+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -1469,8 +1470,8 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-30T01:45:00+00:00",
-  "run_id": "52657096323",
+  "slot": "2026-12-30T01:51:00+00:00",
+  "run_id": "52657892441",
   "last_btc": 45363.1,
   "last_market_date": "2026-12-30T01:34:24.878154+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
