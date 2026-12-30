@@ -1,11 +1,11 @@
 {
-  "version": "V305",
-  "precedente": "V304",
-  "date": "2026-12-30T00:53:11.158828+00:00",
-  "decision_id": "D-20261230-005310-V305",
+  "version": "V306",
+  "precedente": "V305",
+  "date": "2026-12-30T00:58:57.867374+00:00",
+  "decision_id": "D-20261230-005857-V306",
   "evenement": "abstention",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 291.28650398821986,
+  "capital_actuel_eur": 291.29242155711984,
   "cash_eur": 183.67569063391986,
   "autres_devises": {},
   "positions_ouvertes": [
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "TIAEUR",
       "q": 242.94374,
-      "bid": 0.223,
+      "bid": 0.2228,
       "date": "2026-12-29T16:50:22.576222+00:00",
       "score": 8,
       "type": "standard",
@@ -34,14 +34,14 @@
       "hold_until_utc": "2026-12-31T16:50:22.576222+00:00",
       "horizon_policy": "v1_experimental",
       "horizon_capped": false,
-      "observed": "2026-12-30T00:53:10.986046+00:00"
+      "observed": "2026-12-30T00:58:57.714650+00:00"
     },
     {
       "symbol": "ZAMA",
       "platform": "kraken_public",
       "key": "ZAMAEUR",
       "q": 1816.87723,
-      "bid": 0.02941,
+      "bid": 0.02944,
       "date": "2026-12-30T00:41:40.094758+00:00",
       "score": 7,
       "type": "standard",
@@ -61,7 +61,7 @@
       "hold_until_utc": "2026-12-30T06:41:40.094758+00:00",
       "horizon_policy": "v1_experimental",
       "horizon_capped": false,
-      "observed": "2026-12-30T00:53:11.158828+00:00"
+      "observed": "2026-12-30T00:58:57.867374+00:00"
     }
   ],
   "positions_fermees": [
@@ -1375,13 +1375,13 @@
   ],
   "frais_cumules_eur": 7.802897408377943,
   "pnl_realise_eur": -8.362730316644633,
-  "pnl_latent_eur": -0.3507656951355038,
-  "performance_pct": -2.9044986705933806,
+  "pnl_latent_eur": -0.3448481262355294,
+  "performance_pct": -2.902526147626716,
   "risque_engage_eur": 2.999999963002934,
   "perte_quotidienne_eur": 1.5106239014188922,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 226,
+    "LIMITE_RISQUE": 227,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
@@ -1389,14 +1389,14 @@
     {
       "symbol": "TIA",
       "platform": "kraken_public",
-      "bid": 0.223,
-      "date": "2026-12-30T00:53:10.986046+00:00"
+      "bid": 0.2228,
+      "date": "2026-12-30T00:58:57.714650+00:00"
     },
     {
       "symbol": "ZAMA",
       "platform": "kraken_public",
-      "bid": 0.02941,
-      "date": "2026-12-30T00:53:11.158828+00:00"
+      "bid": 0.02944,
+      "date": "2026-12-30T00:58:57.867374+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -1405,8 +1405,8 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-30T00:53:00+00:00",
-  "run_id": "52649667585",
+  "slot": "2026-12-30T00:58:00+00:00",
+  "run_id": "52650495360",
   "last_btc": 45250.6,
   "last_market_date": "2026-12-29T23:32:56.145522+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
