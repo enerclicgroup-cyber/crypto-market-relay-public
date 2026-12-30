@@ -1,8 +1,8 @@
 {
-  "version": "V345",
-  "precedente": "V344",
-  "date": "2026-12-30T04:45:03.721731+00:00",
-  "decision_id": "D-20261230-044500-V345",
+  "version": "V346",
+  "precedente": "V345",
+  "date": "2026-12-30T04:50:43.480819+00:00",
+  "decision_id": "D-20261230-045040-V346",
   "evenement": "abstention",
   "capital_initial_eur": 300,
   "capital_actuel_eur": 291.47794087673515,
@@ -34,7 +34,7 @@
       "hold_until_utc": "2026-12-31T16:50:22.576222+00:00",
       "horizon_policy": "v1_experimental",
       "horizon_capped": false,
-      "observed": "2026-12-30T04:45:03.721731+00:00"
+      "observed": "2026-12-30T04:50:43.480819+00:00"
     }
   ],
   "positions_fermees": [
@@ -1469,7 +1469,7 @@
   "perte_quotidienne_eur": 2.957112819539848,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 265,
+    "LIMITE_RISQUE": 266,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
@@ -1478,7 +1478,7 @@
       "symbol": "TIA",
       "platform": "kraken_public",
       "bid": 0.2238,
-      "date": "2026-12-30T04:45:03.721731+00:00"
+      "date": "2026-12-30T04:50:43.480819+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -1487,8 +1487,8 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-30T04:45:00+00:00",
-  "run_id": "52681281241",
+  "slot": "2026-12-30T04:50:00+00:00",
+  "run_id": "52682028202",
   "last_btc": 44913.6,
   "last_market_date": "2026-12-30T04:10:53.336393+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
