@@ -1,14 +1,41 @@
 {
-  "version": "V535",
-  "precedente": "V534",
-  "date": "2026-12-30T22:57:01.110004+00:00",
-  "decision_id": "D-20261230-225701-V535",
-  "evenement": "abstention",
+  "version": "V536",
+  "precedente": "V535",
+  "date": "2026-12-30T23:03:15.012649+00:00",
+  "decision_id": "D-20261230-230311-V536",
+  "evenement": "entree",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 293.19237390816477,
-  "cash_eur": 293.19237390816477,
+  "capital_actuel_eur": 292.899438480945,
+  "cash_eur": 235.830344457953,
   "autres_devises": {},
-  "positions_ouvertes": [],
+  "positions_ouvertes": [
+    {
+      "symbol": "UNI",
+      "platform": "kraken_public",
+      "key": "UNIEUR",
+      "q": 12.36171512,
+      "bid": 4.6166,
+      "date": "2026-12-30T23:03:15.012649+00:00",
+      "score": 7,
+      "type": "standard",
+      "id": "D-20261230-230311-V536-48",
+      "entry": 4.62180975,
+      "stop": 4.544966925,
+      "target": 4.7754954,
+      "distance": 0.07684282500000002,
+      "risk": 1.4999999996507603,
+      "flow": -57.36202945021177,
+      "costs": {
+        "realiste": 0.27501094029576756,
+        "optimiste": 0.07502942992084215
+      },
+      "horizon": "court_terme",
+      "horizon_hours": 48.0,
+      "hold_until_utc": "2027-01-01T23:03:15.012649+00:00",
+      "horizon_policy": "v1_experimental",
+      "horizon_capped": false
+    }
+  ],
   "positions_fermees": [
     {
       "symbol": "SXT",
@@ -1481,29 +1508,51 @@
         "realiste": 0.2898528235703781,
         "optimiste": 0.09278021430599598
       }
+    },
+    {
+      "id": "D-20261230-230311-V536-48",
+      "symbol": "UNI",
+      "date": "2026-12-30T23:03:15.012649+00:00",
+      "side": "buy",
+      "q": 12.36171512,
+      "price": 4.62180975,
+      "rate": 0.004,
+      "fee": 0.22853398187335366,
+      "flow": -57.36202945021177,
+      "costs": {
+        "realiste": 0.27501094029576756,
+        "optimiste": 0.07502942992084215
+      }
     }
   ],
-  "frais_cumules_eur": 8.727346520090014,
+  "frais_cumules_eur": 8.955880501963367,
   "pnl_realise_eur": -6.80762609183535,
-  "pnl_latent_eur": 1.1812772982011666e-13,
-  "performance_pct": -2.269208697278413,
-  "risque_engage_eur": 0,
-  "perte_quotidienne_eur": 2.957112819539848,
+  "pnl_latent_eur": -0.29293542721967025,
+  "performance_pct": -2.3668538396850014,
+  "risque_engage_eur": 1.4999999996507603,
+  "perte_quotidienne_eur": 0,
   "decisions_en_attente": [],
   "compteur_abstentions": {
     "LIMITE_RISQUE": 455,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
-  "sources_valorisation": [],
+  "sources_valorisation": [
+    {
+      "symbol": "UNI",
+      "platform": "kraken_public",
+      "bid": 4.6166,
+      "date": "2026-12-30T23:03:15.012649+00:00"
+    }
+  ],
   "controle_comptable": "valide",
   "historique_anterieur": "conserve",
   "reinitialisation": false,
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-30T22:57:00+00:00",
-  "run_id": "52857371996",
+  "slot": "2026-12-30T23:03:00+00:00",
+  "run_id": "52858301522",
   "last_btc": 46094.5,
   "last_market_date": "2026-12-30T21:59:22.201955+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
