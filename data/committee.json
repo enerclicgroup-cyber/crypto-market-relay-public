@@ -1,7 +1,7 @@
 {
   "version": "committee-sceptic-v1",
   "mode": "observation_sans_effet_sur_ordres",
-  "date": "2026-12-30T00:35:51.819242+00:00",
+  "date": "2026-12-30T00:41:38.793834+00:00",
   "collecte": "2026-12-29T23:32:56.145522+00:00",
   "candidats": 217,
   "avis_sceptique": {
@@ -14,8 +14,7 @@
     "TENDANCE_ET_MOMENTUM_NEGATIFS": 48
   },
   "tentatives_moteur": {
-    "LIMITE_RISQUE": 38,
-    "SCORE_INSUFFISANT": 1
+    "entree": 1
   },
   "details": [
     {
@@ -87,20 +86,18 @@
         "limites": "hors gap et profondeur reelle; carnet frais et taille requis"
       },
       "risque": {
-        "plafond_risque_indicatif_eur": 3.234853629408008e-08,
-        "risque_engage_eur": 2.9999999676514637,
-        "cash_eur": 208.88244245280723,
-        "nombre_positions": 2,
-        "motifs": [
-          "PLAFOND_POSITIONS"
-        ],
-        "controle_moteur": "LIMITE_RISQUE"
+        "plafond_risque_indicatif_eur": 1.5,
+        "risque_engage_eur": 1.4999999690715038,
+        "cash_eur": 237.16810577281393,
+        "nombre_positions": 1,
+        "motifs": [],
+        "controle_moteur": "entree"
       },
       "sceptique": {
         "avis": "aucune_objection_technique",
         "motifs": []
       },
-      "avis": "passer"
+      "avis": "examiner_carnet"
     },
     {
       "symbol": "WIF",
@@ -171,14 +168,12 @@
         "limites": "hors gap et profondeur reelle; carnet frais et taille requis"
       },
       "risque": {
-        "plafond_risque_indicatif_eur": 3.234853629408008e-08,
-        "risque_engage_eur": 2.9999999676514637,
-        "cash_eur": 208.88244245280723,
-        "nombre_positions": 2,
-        "motifs": [
-          "PLAFOND_POSITIONS"
-        ],
-        "controle_moteur": "LIMITE_RISQUE"
+        "plafond_risque_indicatif_eur": 1.5,
+        "risque_engage_eur": 1.4999999690715038,
+        "cash_eur": 237.16810577281393,
+        "nombre_positions": 1,
+        "motifs": [],
+        "controle_moteur": "non_teste"
       },
       "sceptique": {
         "avis": "passer",
@@ -257,20 +252,18 @@
         "limites": "hors gap et profondeur reelle; carnet frais et taille requis"
       },
       "risque": {
-        "plafond_risque_indicatif_eur": 3.234853629408008e-08,
-        "risque_engage_eur": 2.9999999676514637,
-        "cash_eur": 208.88244245280723,
-        "nombre_positions": 2,
-        "motifs": [
-          "PLAFOND_POSITIONS"
-        ],
-        "controle_moteur": "LIMITE_RISQUE"
+        "plafond_risque_indicatif_eur": 1.5,
+        "risque_engage_eur": 1.4999999690715038,
+        "cash_eur": 237.16810577281393,
+        "nombre_positions": 1,
+        "motifs": [],
+        "controle_moteur": "non_teste"
       },
       "sceptique": {
         "avis": "aucune_objection_technique",
         "motifs": []
       },
-      "avis": "passer"
+      "avis": "examiner_carnet"
     },
     {
       "symbol": "NEAR",
@@ -341,20 +334,18 @@
         "limites": "hors gap et profondeur reelle; carnet frais et taille requis"
       },
       "risque": {
-        "plafond_risque_indicatif_eur": 3.234853629408008e-08,
-        "risque_engage_eur": 2.9999999676514637,
-        "cash_eur": 208.88244245280723,
-        "nombre_positions": 2,
-        "motifs": [
-          "PLAFOND_POSITIONS"
-        ],
-        "controle_moteur": "LIMITE_RISQUE"
+        "plafond_risque_indicatif_eur": 0.75,
+        "risque_engage_eur": 1.4999999690715038,
+        "cash_eur": 237.16810577281393,
+        "nombre_positions": 1,
+        "motifs": [],
+        "controle_moteur": "non_teste"
       },
       "sceptique": {
         "avis": "aucune_objection_technique",
         "motifs": []
       },
-      "avis": "passer"
+      "avis": "examiner_carnet"
     },
     {
       "symbol": "SUI",
@@ -425,21 +416,19 @@
         "limites": "hors gap et profondeur reelle; carnet frais et taille requis"
       },
       "risque": {
-        "plafond_risque_indicatif_eur": 3.234853629408008e-08,
-        "risque_engage_eur": 2.9999999676514637,
-        "cash_eur": 208.88244245280723,
-        "nombre_positions": 2,
-        "motifs": [
-          "PLAFOND_POSITIONS"
-        ],
-        "controle_moteur": "LIMITE_RISQUE"
+        "plafond_risque_indicatif_eur": 0.75,
+        "risque_engage_eur": 1.4999999690715038,
+        "cash_eur": 237.16810577281393,
+        "nombre_positions": 1,
+        "motifs": [],
+        "controle_moteur": "non_teste"
       },
       "sceptique": {
         "avis": "aucune_objection_technique",
         "motifs": []
       },
-      "avis": "passer"
+      "avis": "examiner_carnet"
     }
   ],
-  "decision_id": "D-20261230-003551-V302"
+  "decision_id": "D-20261230-004138-V303"
 }

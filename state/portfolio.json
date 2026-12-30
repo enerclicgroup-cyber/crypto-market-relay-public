@@ -1,12 +1,12 @@
 {
-  "version": "V302",
-  "precedente": "V301",
-  "date": "2026-12-30T00:35:52.593234+00:00",
-  "decision_id": "D-20261230-003551-V302",
-  "evenement": "abstention",
+  "version": "V303",
+  "precedente": "V302",
+  "date": "2026-12-30T00:41:40.094758+00:00",
+  "decision_id": "D-20261230-004138-V303",
+  "evenement": "entree",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 291.8165951048072,
-  "cash_eur": 208.88244245280723,
+  "capital_actuel_eur": 291.03826677771985,
+  "cash_eur": 183.67569063391986,
   "autres_devises": {},
   "positions_ouvertes": [
     {
@@ -34,34 +34,33 @@
       "hold_until_utc": "2026-12-31T16:50:22.576222+00:00",
       "horizon_policy": "v1_experimental",
       "horizon_capped": false,
-      "observed": "2026-12-30T00:35:52.480671+00:00"
+      "observed": "2026-12-30T00:41:39.834042+00:00"
     },
     {
-      "symbol": "GENIUS",
+      "symbol": "ZAMA",
       "platform": "kraken_public",
-      "key": "GENIUSEUR",
-      "q": 152.35103,
-      "bid": 0.1886,
-      "date": "2026-12-29T23:03:17.914136+00:00",
+      "key": "ZAMAEUR",
+      "q": 1816.87723,
+      "bid": 0.02926,
+      "date": "2026-12-30T00:41:40.094758+00:00",
       "score": 7,
       "type": "standard",
-      "id": "D-20261229-230317-V286-41",
-      "entry": 0.19479735,
-      "stop": 0.18700545600000001,
-      "target": 0.21038113800000002,
-      "distance": 0.007791894000000001,
-      "risk": 1.4999999985799597,
-      "flow": -29.796287221425583,
+      "id": "D-20261230-004138-V303-43",
+      "entry": 0.029324654999999998,
+      "stop": 0.028813094999999997,
+      "target": 0.030347774999999997,
+      "distance": 0.00051156,
+      "risk": 1.4999999939314304,
+      "flow": -53.49241513889407,
       "costs": {
-        "realiste": 0.15639433492558313,
-        "optimiste": 0.05251540004100172
+        "realiste": 0.28516545834407175,
+        "optimiste": 0.09867460236130131
       },
-      "horizon": "court_terme",
-      "horizon_hours": 48.0,
-      "hold_until_utc": "2026-12-31T23:03:17.914136+00:00",
+      "horizon": "tres_court_terme",
+      "horizon_hours": 6,
+      "hold_until_utc": "2026-12-30T06:41:40.094758+00:00",
       "horizon_policy": "v1_experimental",
-      "horizon_capped": false,
-      "observed": "2026-12-30T00:35:52.593234+00:00"
+      "horizon_capped": false
     }
   ],
   "positions_fermees": [
@@ -673,6 +672,41 @@
       "results": {
         "realiste": 3.3289723263736164,
         "optimiste": 3.715638470535194
+      }
+    },
+    {
+      "symbol": "GENIUS",
+      "platform": "kraken_public",
+      "key": "GENIUSEUR",
+      "q": 152.35103,
+      "bid": 0.1865,
+      "date": "2026-12-29T23:03:17.914136+00:00",
+      "score": 7,
+      "type": "standard",
+      "id": "D-20261229-230317-V286-41",
+      "entry": 0.19479735,
+      "stop": 0.18700545600000001,
+      "target": 0.21038113800000002,
+      "distance": 0.007791894000000001,
+      "risk": 1.4999999985799597,
+      "flow": -29.796287221425583,
+      "costs": {
+        "realiste": 0.15639433492558313,
+        "optimiste": 0.05251540004100172
+      },
+      "horizon": "court_terme",
+      "horizon_hours": 48.0,
+      "hold_until_utc": "2026-12-31T23:03:17.914136+00:00",
+      "horizon_policy": "v1_experimental",
+      "horizon_capped": false,
+      "observed": "2026-12-30T00:41:39.963642+00:00",
+      "exit": "2026-12-30T00:41:39.963642+00:00",
+      "sell": "D-20261230-004138-V303-42",
+      "reason": "stop",
+      "net": -1.5106239014188922,
+      "results": {
+        "realiste": -1.5106239014188922,
+        "optimiste": -1.3073546586360025
       }
     }
   ],
@@ -1306,14 +1340,44 @@
         "realiste": 0.15639433492558313,
         "optimiste": 0.05251540004100172
       }
+    },
+    {
+      "id": "D-20261230-004138-V303-42",
+      "symbol": "GENIUS",
+      "date": "2026-12-30T00:41:39.963642+00:00",
+      "side": "sell",
+      "q": 152.35103,
+      "price": 0.18640675,
+      "rate": 0.004,
+      "fee": 0.11359704144581001,
+      "flow": 28.28566332000669,
+      "costs": {
+        "realiste": 0.15827398099330922,
+        "optimiste": 0.05888367309500088
+      }
+    },
+    {
+      "id": "D-20261230-004138-V303-43",
+      "symbol": "ZAMA",
+      "date": "2026-12-30T00:41:40.094758+00:00",
+      "side": "buy",
+      "q": 1816.87723,
+      "price": 0.029324654999999998,
+      "rate": 0.004,
+      "fee": 0.2131171917884226,
+      "flow": -53.49241513889407,
+      "costs": {
+        "realiste": 0.28516545834407175,
+        "optimiste": 0.09867460236130131
+      }
     }
   ],
-  "frais_cumules_eur": 7.47618317514371,
-  "pnl_realise_eur": -6.852106415225742,
-  "pnl_latent_eur": -1.331298479967038,
-  "performance_pct": -2.7278016317309306,
-  "risque_engage_eur": 2.9999999676514637,
-  "perte_quotidienne_eur": 0,
+  "frais_cumules_eur": 7.802897408377943,
+  "pnl_realise_eur": -8.362730316644633,
+  "pnl_latent_eur": -0.599002905635512,
+  "performance_pct": -2.9872444074267146,
+  "risque_engage_eur": 2.999999963002934,
+  "perte_quotidienne_eur": 1.5106239014188922,
   "decisions_en_attente": [],
   "compteur_abstentions": {
     "LIMITE_RISQUE": 224,
@@ -1325,13 +1389,13 @@
       "symbol": "TIA",
       "platform": "kraken_public",
       "bid": 0.2231,
-      "date": "2026-12-30T00:35:52.480671+00:00"
+      "date": "2026-12-30T00:41:39.834042+00:00"
     },
     {
-      "symbol": "GENIUS",
+      "symbol": "ZAMA",
       "platform": "kraken_public",
-      "bid": 0.1886,
-      "date": "2026-12-30T00:35:52.593234+00:00"
+      "bid": 0.02926,
+      "date": "2026-12-30T00:41:40.094758+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -1340,8 +1404,8 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-30T00:35:00+00:00",
-  "run_id": "52647110428",
+  "slot": "2026-12-30T00:41:00+00:00",
+  "run_id": "52647948296",
   "last_btc": 45250.6,
   "last_market_date": "2026-12-29T23:32:56.145522+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
