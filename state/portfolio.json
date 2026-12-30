@@ -1,42 +1,14 @@
 {
-  "version": "V352",
-  "precedente": "V351",
-  "date": "2026-12-30T05:25:28.747256+00:00",
-  "decision_id": "D-20261230-052528-V352",
-  "evenement": "abstention",
+  "version": "V353",
+  "precedente": "V352",
+  "date": "2026-12-30T05:31:15.913009+00:00",
+  "decision_id": "D-20261230-053115-V353",
+  "evenement": "sortie",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 293.08136956073514,
-  "cash_eur": 237.10713186473512,
+  "capital_actuel_eur": 293.19237390816477,
+  "cash_eur": 293.19237390816477,
   "autres_devises": {},
-  "positions_ouvertes": [
-    {
-      "symbol": "TIA",
-      "platform": "kraken_public",
-      "key": "TIAEUR",
-      "q": 242.94374,
-      "bid": 0.2304,
-      "date": "2026-12-29T16:50:22.576222+00:00",
-      "score": 8,
-      "type": "standard",
-      "id": "D-20261229-164942-V245-40",
-      "entry": 0.2233116,
-      "stop": 0.2233116,
-      "target": 0.23123997,
-      "distance": 0.003964185,
-      "risk": 1.4999999690715038,
-      "flow": -54.46916391054154,
-      "costs": {
-        "realiste": 0.2684155165415308,
-        "optimiste": 0.07851941676799733
-      },
-      "horizon": "court_terme",
-      "horizon_hours": 48.0,
-      "hold_until_utc": "2026-12-31T16:50:22.576222+00:00",
-      "horizon_policy": "v1_experimental",
-      "horizon_capped": false,
-      "observed": "2026-12-30T05:25:28.747256+00:00"
-    }
-  ],
+  "positions_ouvertes": [],
   "positions_fermees": [
     {
       "symbol": "SXT",
@@ -752,6 +724,41 @@
         "realiste": -1.4464889181209557,
         "optimiste": -1.0275265443942083
       }
+    },
+    {
+      "symbol": "TIA",
+      "platform": "kraken_public",
+      "key": "TIAEUR",
+      "q": 242.94374,
+      "bid": 0.2319,
+      "date": "2026-12-29T16:50:22.576222+00:00",
+      "score": 8,
+      "type": "standard",
+      "id": "D-20261229-164942-V245-40",
+      "entry": 0.2233116,
+      "stop": 0.2233116,
+      "target": 0.23123997,
+      "distance": 0.003964185,
+      "risk": 1.4999999690715038,
+      "flow": -54.46916391054154,
+      "costs": {
+        "realiste": 0.2684155165415308,
+        "optimiste": 0.07851941676799733
+      },
+      "horizon": "court_terme",
+      "horizon_hours": 48.0,
+      "hold_until_utc": "2026-12-31T16:50:22.576222+00:00",
+      "horizon_policy": "v1_experimental",
+      "horizon_capped": false,
+      "observed": "2026-12-30T05:31:15.913009+00:00",
+      "exit": "2026-12-30T05:31:15.913009+00:00",
+      "sell": "D-20261230-053115-V353-47",
+      "reason": "objectif",
+      "net": 1.6160781328880773,
+      "results": {
+        "realiste": 1.6160781328880773,
+        "optimiste": 2.003046841925993
+      }
     }
   ],
   "transactions": [
@@ -1459,36 +1466,44 @@
         "realiste": 0.3709216495263267,
         "optimiste": 0.1631488568532001
       }
+    },
+    {
+      "id": "D-20261230-053115-V353-47",
+      "symbol": "TIA",
+      "date": "2026-12-30T05:31:15.913009+00:00",
+      "side": "sell",
+      "q": 242.94374,
+      "price": 0.23178405000000002,
+      "rate": 0.004,
+      "fee": 0.22524193591738803,
+      "flow": 56.085242043429616,
+      "costs": {
+        "realiste": 0.2898528235703781,
+        "optimiste": 0.09278021430599598
+      }
     }
   ],
-  "frais_cumules_eur": 8.502104584172626,
-  "pnl_realise_eur": -8.423704224723426,
-  "pnl_latent_eur": 1.505073785458567,
-  "performance_pct": -2.3062101464216167,
-  "risque_engage_eur": 1.4999999690715038,
+  "frais_cumules_eur": 8.727346520090014,
+  "pnl_realise_eur": -6.80762609183535,
+  "pnl_latent_eur": 1.1812772982011666e-13,
+  "performance_pct": -2.269208697278413,
+  "risque_engage_eur": 0,
   "perte_quotidienne_eur": 2.957112819539848,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 272,
+    "LIMITE_RISQUE": 273,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
-  "sources_valorisation": [
-    {
-      "symbol": "TIA",
-      "platform": "kraken_public",
-      "bid": 0.2304,
-      "date": "2026-12-30T05:25:28.747256+00:00"
-    }
-  ],
+  "sources_valorisation": [],
   "controle_comptable": "valide",
   "historique_anterieur": "conserve",
   "reinitialisation": false,
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-30T05:25:00+00:00",
-  "run_id": "52686567509",
+  "slot": "2026-12-30T05:31:00+00:00",
+  "run_id": "52687316921",
   "last_btc": 44913.6,
   "last_market_date": "2026-12-30T04:10:53.336393+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"

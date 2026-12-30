@@ -1,27 +1,27 @@
 # Simulation EUR
 
 {
-  "date": "2026-12-30T05:25:28.747256+00:00",
-  "event": "abstention",
-  "capital": 293.08136956073514,
-  "cash": 237.10713186473512,
-  "open": 1,
-  "heures_investies": 206.9266063675,
-  "frais": 8.502104584172626,
+  "date": "2026-12-30T05:31:15.913009+00:00",
+  "event": "sortie",
+  "capital": 293.19237390816477,
+  "cash": 293.19237390816477,
+  "open": 0,
+  "heures_investies": 207.0230412988889,
+  "frais": 8.727346520090014,
   "abstentions": {
-    "LIMITE_RISQUE": 272,
+    "LIMITE_RISQUE": 273,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
   "BTC": 306.60817010121605,
-  "ecart": -13.526800540480906
+  "ecart": -13.415796193051278
 }
 
 ## realiste
 
-trades 23 · win_pct 30.4348 · gain 1.6362 · loss -1.2423 · R -0.3521 · profit_factor 0.5762 · drawdown_pct 3.5538 · net -6.9186 · net_pct -2.3062 · IC95 [-0.7988040122149822, 0.09462527330173898] échantillon insuffisant, aucune conclusion · Sharpe/h -0.0629 · t-HAC -0.4753 · observations 30
+trades 24 · win_pct 33.3333 · gain 1.6337 · loss -1.2423 · R -0.2925 · profit_factor 0.6575 · drawdown_pct 3.5538 · net -6.8076 · net_pct -2.2692 · IC95 [-0.735870681818637, 0.15081484403844503] échantillon insuffisant, aucune conclusion · Sharpe/h -0.0629 · t-HAC -0.4753 · observations 30
 
 ## optimiste
 
-trades 23 · win_pct 30.4348 · gain 2.0147 · loss -0.9379 · R -0.0977 · profit_factor 0.9398 · drawdown_pct 2.4913 · net 0.7918 · net_pct 0.2639 · IC95 [-0.5484804667897224, 0.3531440601107718] échantillon insuffisant, aucune conclusion · Sharpe/h 0.0238 · t-HAC 0.1789 · observations 30
+trades 24 · win_pct 33.3333 · gain 2.0132 · loss -0.9379 · R -0.038 · profit_factor 1.0733 · drawdown_pct 2.4913 · net 1.0999 · net_pct 0.3666 · IC95 [-0.48516313217227, 0.40924612483976514] échantillon insuffisant, aucune conclusion · Sharpe/h 0.0238 · t-HAC 0.1789 · observations 30
 

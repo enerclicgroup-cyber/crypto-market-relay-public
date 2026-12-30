@@ -1,7 +1,7 @@
 {
   "version": "committee-sceptic-v1",
   "mode": "observation_sans_effet_sur_ordres",
-  "date": "2026-12-30T05:25:28.015714+00:00",
+  "date": "2026-12-30T05:31:15.258180+00:00",
   "collecte": "2026-12-30T04:10:53.336393+00:00",
   "candidats": 195,
   "avis_sceptique": {
@@ -88,9 +88,9 @@
       },
       "risque": {
         "plafond_risque_indicatif_eur": 1.5,
-        "risque_engage_eur": 1.4999999690715038,
-        "cash_eur": 237.10713186473512,
-        "nombre_positions": 1,
+        "risque_engage_eur": 0,
+        "cash_eur": 293.19237390816477,
+        "nombre_positions": 0,
         "motifs": [],
         "controle_moteur": "LIMITE_RISQUE"
       },
@@ -170,9 +170,9 @@
       },
       "risque": {
         "plafond_risque_indicatif_eur": 1.5,
-        "risque_engage_eur": 1.4999999690715038,
-        "cash_eur": 237.10713186473512,
-        "nombre_positions": 1,
+        "risque_engage_eur": 0,
+        "cash_eur": 293.19237390816477,
+        "nombre_positions": 0,
         "motifs": [],
         "controle_moteur": "LIMITE_RISQUE"
       },
@@ -252,9 +252,9 @@
       },
       "risque": {
         "plafond_risque_indicatif_eur": 0.75,
-        "risque_engage_eur": 1.4999999690715038,
-        "cash_eur": 237.10713186473512,
-        "nombre_positions": 1,
+        "risque_engage_eur": 0,
+        "cash_eur": 293.19237390816477,
+        "nombre_positions": 0,
         "motifs": [],
         "controle_moteur": "LIMITE_RISQUE"
       },
@@ -334,9 +334,9 @@
       },
       "risque": {
         "plafond_risque_indicatif_eur": 0.75,
-        "risque_engage_eur": 1.4999999690715038,
-        "cash_eur": 237.10713186473512,
-        "nombre_positions": 1,
+        "risque_engage_eur": 0,
+        "cash_eur": 293.19237390816477,
+        "nombre_positions": 0,
         "motifs": [],
         "controle_moteur": "LIMITE_RISQUE"
       },
@@ -416,9 +416,9 @@
       },
       "risque": {
         "plafond_risque_indicatif_eur": 0.75,
-        "risque_engage_eur": 1.4999999690715038,
-        "cash_eur": 237.10713186473512,
-        "nombre_positions": 1,
+        "risque_engage_eur": 0,
+        "cash_eur": 293.19237390816477,
+        "nombre_positions": 0,
         "motifs": [],
         "controle_moteur": "LIMITE_RISQUE"
       },
@@ -429,5 +429,5 @@
       "avis": "examiner_carnet"
     }
   ],
-  "decision_id": "D-20261230-052528-V352"
+  "decision_id": "D-20261230-053115-V353"
 }
