@@ -1,15 +1,15 @@
 # Simulation EUR
 
 {
-  "date": "2026-12-30T05:31:15.913009+00:00",
-  "event": "sortie",
+  "date": "2026-12-30T05:37:03.607530+00:00",
+  "event": "abstention",
   "capital": 293.19237390816477,
   "cash": 293.19237390816477,
   "open": 0,
   "heures_investies": 207.0230412988889,
   "frais": 8.727346520090014,
   "abstentions": {
-    "LIMITE_RISQUE": 273,
+    "LIMITE_RISQUE": 274,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
