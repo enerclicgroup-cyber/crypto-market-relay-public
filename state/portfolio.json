@@ -1,11 +1,11 @@
 {
-  "version": "V538",
-  "precedente": "V537",
-  "date": "2026-12-30T23:14:35.024585+00:00",
-  "decision_id": "D-20261230-231432-V538",
+  "version": "V539",
+  "precedente": "V538",
+  "date": "2026-12-30T23:20:22.527363+00:00",
+  "decision_id": "D-20261230-232021-V539",
   "evenement": "abstention",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 292.48010549003845,
+  "capital_actuel_eur": 292.5773982609905,
   "cash_eur": 175.8697293520545,
   "autres_devises": {},
   "positions_ouvertes": [
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "UNIEUR",
       "q": 12.36171512,
-      "bid": 4.6107,
+      "bid": 4.6078,
       "date": "2026-12-30T23:03:15.012649+00:00",
       "score": 7,
       "type": "standard",
@@ -34,14 +34,14 @@
       "hold_until_utc": "2027-01-01T23:03:15.012649+00:00",
       "horizon_policy": "v1_experimental",
       "horizon_capped": false,
-      "observed": "2026-12-30T23:14:34.884264+00:00"
+      "observed": "2026-12-30T23:20:22.345310+00:00"
     },
     {
       "symbol": "POL",
       "platform": "kraken_public",
       "key": "POLEUR",
       "q": 1109.51454,
-      "bid": 0.05373,
+      "bid": 0.05385,
       "date": "2026-12-30T23:08:46.823443+00:00",
       "score": 7,
       "type": "standard",
@@ -61,7 +61,7 @@
       "hold_until_utc": "2027-01-01T23:08:46.823443+00:00",
       "horizon_policy": "v1_experimental",
       "horizon_capped": false,
-      "observed": "2026-12-30T23:14:35.024585+00:00"
+      "observed": "2026-12-30T23:20:22.527363+00:00"
     }
   ],
   "positions_fermees": [
@@ -1570,13 +1570,13 @@
   ],
   "frais_cumules_eur": 9.194767414735871,
   "pnl_realise_eur": -6.80762609183535,
-  "pnl_latent_eur": -0.7122684181261958,
-  "performance_pct": -2.506631503320511,
+  "pnl_latent_eur": -0.6149756471741581,
+  "performance_pct": -2.4742005796698385,
   "risque_engage_eur": 2.999999996784246,
   "perte_quotidienne_eur": 0,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 456,
+    "LIMITE_RISQUE": 457,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
@@ -1584,14 +1584,14 @@
     {
       "symbol": "UNI",
       "platform": "kraken_public",
-      "bid": 4.6107,
-      "date": "2026-12-30T23:14:34.884264+00:00"
+      "bid": 4.6078,
+      "date": "2026-12-30T23:20:22.345310+00:00"
     },
     {
       "symbol": "POL",
       "platform": "kraken_public",
-      "bid": 0.05373,
-      "date": "2026-12-30T23:14:35.024585+00:00"
+      "bid": 0.05385,
+      "date": "2026-12-30T23:20:22.527363+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -1600,8 +1600,8 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-30T23:14:00+00:00",
-  "run_id": "52860054066",
+  "slot": "2026-12-30T23:20:00+00:00",
+  "run_id": "52860912023",
   "last_btc": 46094.5,
   "last_market_date": "2026-12-30T21:59:22.201955+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
