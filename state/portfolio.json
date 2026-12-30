@@ -1,8 +1,8 @@
 {
-  "version": "V377",
-  "precedente": "V376",
-  "date": "2026-12-30T07:50:07.590743+00:00",
-  "decision_id": "D-20261230-075007-V377",
+  "version": "V378",
+  "precedente": "V377",
+  "date": "2026-12-30T07:56:06.246099+00:00",
+  "decision_id": "D-20261230-075606-V378",
   "evenement": "abstention",
   "capital_initial_eur": 300,
   "capital_actuel_eur": 293.19237390816477,
@@ -1491,7 +1491,7 @@
   "perte_quotidienne_eur": 2.957112819539848,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 297,
+    "LIMITE_RISQUE": 298,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
@@ -1502,8 +1502,8 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-30T07:50:00+00:00",
-  "run_id": "52706265611",
+  "slot": "2026-12-30T07:56:00+00:00",
+  "run_id": "52707094514",
   "last_btc": 45846.2,
   "last_market_date": "2026-12-30T06:12:24.628922+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
