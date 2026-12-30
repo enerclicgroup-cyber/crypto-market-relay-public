@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-30T16:43:45.035244+00:00",
+  "date": "2026-12-30T16:49:38.583293+00:00",
   "event": "abstention",
   "capital": 293.19237390816477,
   "cash": 293.19237390816477,
@@ -7,7 +7,7 @@
   "heures_investies": 207.0230412988889,
   "frais": 8.727346520090014,
   "abstentions": {
-    "LIMITE_RISQUE": 390,
+    "LIMITE_RISQUE": 391,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
@@ -31,13 +31,13 @@
     "risk_adjusted": {
       "period": "heure UTC",
       "risk_free_per_period": 0,
-      "returns": 41,
+      "returns": 42,
       "sample_minute_utc": 48,
-      "sharpe": 0.0271040925999646,
-      "t_stat": 0.17355087226045762,
-      "t_stat_hac": 0.21705038988153452,
-      "skewness": 0.24830702180467812,
-      "kurtosis": 5.693983060708203,
+      "sharpe": 0.026787209750214664,
+      "t_stat": 0.17360096042500403,
+      "t_stat_hac": 0.21703717800347294,
+      "skewness": 0.2532934442086155,
+      "kurtosis": 5.833318921020727,
       "hac_lags": 3,
       "prudence": "Sharpe horaire non annualisé; HAC approximatif; dépendance et faible nombre de trades limitent la conclusion"
     }
@@ -60,13 +60,13 @@
     "risk_adjusted": {
       "period": "heure UTC",
       "risk_free_per_period": 0,
-      "returns": 41,
+      "returns": 42,
       "sample_minute_utc": 48,
-      "sharpe": 0.09454732232720392,
-      "t_stat": 0.6053982511776953,
-      "t_stat_hac": 0.7719367081211592,
-      "skewness": 1.1683576403917084,
-      "kurtosis": 6.128681909023746,
+      "sharpe": 0.09343258513704711,
+      "t_stat": 0.6055123570551185,
+      "t_stat_hac": 0.771271386872709,
+      "skewness": 1.1890309765724942,
+      "kurtosis": 6.286363597503826,
       "hac_lags": 3,
       "prudence": "Sharpe horaire non annualisé; HAC approximatif; dépendance et faible nombre de trades limitent la conclusion"
     }
