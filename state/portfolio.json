@@ -1,8 +1,8 @@
 {
-  "version": "V514",
-  "precedente": "V513",
-  "date": "2026-12-30T20:54:59.095701+00:00",
-  "decision_id": "D-20261230-205459-V514",
+  "version": "V515",
+  "precedente": "V514",
+  "date": "2026-12-30T21:00:49.403763+00:00",
+  "decision_id": "D-20261230-210049-V515",
   "evenement": "abstention",
   "capital_initial_eur": 300,
   "capital_actuel_eur": 293.19237390816477,
@@ -1491,7 +1491,7 @@
   "perte_quotidienne_eur": 2.957112819539848,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 434,
+    "LIMITE_RISQUE": 435,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
@@ -1502,8 +1502,8 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-30T20:54:00+00:00",
-  "run_id": "52838080292",
+  "slot": "2026-12-30T21:00:00+00:00",
+  "run_id": "52838984796",
   "last_btc": 45633.0,
   "last_market_date": "2026-12-30T19:57:33.801257+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
