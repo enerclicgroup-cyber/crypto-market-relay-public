@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-30T13:43:44.989170+00:00",
+  "date": "2026-12-30T13:49:19.110390+00:00",
   "event": "abstention",
   "capital": 293.19237390816477,
   "cash": 293.19237390816477,
@@ -7,12 +7,12 @@
   "heures_investies": 207.0230412988889,
   "frais": 8.727346520090014,
   "abstentions": {
-    "LIMITE_RISQUE": 359,
+    "LIMITE_RISQUE": 360,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
-  "BTC": 313.69147309400716,
-  "ecart": -20.499099185842397,
+  "BTC": 313.20541760722347,
+  "ecart": -20.0130436990587,
   "realiste": {
     "trades": 24,
     "win_pct": 33.333333333333336,
@@ -31,13 +31,13 @@
     "risk_adjusted": {
       "period": "heure UTC",
       "risk_free_per_period": 0,
-      "returns": 38,
+      "returns": 39,
       "sample_minute_utc": 48,
-      "sharpe": 0.028126708227268274,
-      "t_stat": 0.17338467405359526,
-      "t_stat_hac": 0.21709564690790684,
-      "skewness": 0.23281579839771377,
-      "kurtosis": 5.2760092031003065,
+      "sharpe": 0.027773096944195386,
+      "t_stat": 0.17344293482582485,
+      "t_stat_hac": 0.21707953401250682,
+      "skewness": 0.23807255973092603,
+      "kurtosis": 5.415327768884393,
       "hac_lags": 3,
       "prudence": "Sharpe horaire non annualisé; HAC approximatif; dépendance et faible nombre de trades limitent la conclusion"
     }
@@ -60,13 +60,13 @@
     "risk_adjusted": {
       "period": "heure UTC",
       "risk_free_per_period": 0,
-      "returns": 38,
+      "returns": 39,
       "sample_minute_utc": 48,
-      "sharpe": 0.09814710515817332,
-      "t_stat": 0.6050193893879122,
-      "t_stat_hac": 0.7742200962372313,
-      "skewness": 1.104250297541922,
-      "kurtosis": 5.655998532931735,
+      "sharpe": 0.09690191133609184,
+      "t_stat": 0.6051522423348726,
+      "t_stat_hac": 0.7734063070485387,
+      "skewness": 1.125983971506769,
+      "kurtosis": 5.813494673014795,
       "hac_lags": 3,
       "prudence": "Sharpe horaire non annualisé; HAC approximatif; dépendance et faible nombre de trades limitent la conclusion"
     }
