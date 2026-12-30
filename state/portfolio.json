@@ -1,12 +1,12 @@
 {
-  "version": "V313",
-  "precedente": "V312",
-  "date": "2026-12-30T01:39:30.687584+00:00",
-  "decision_id": "D-20261230-013929-V313",
-  "evenement": "abstention",
+  "version": "V314",
+  "precedente": "V313",
+  "date": "2026-12-30T01:45:19.212181+00:00",
+  "decision_id": "D-20261230-014517-V314",
+  "evenement": "entree",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 293.0252046257199,
-  "cash_eur": 183.67569063391986,
+  "capital_actuel_eur": 292.4309985455815,
+  "cash_eur": 177.97670572074145,
   "autres_devises": {},
   "positions_ouvertes": [
     {
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "TIAEUR",
       "q": 242.94374,
-      "bid": 0.2238,
+      "bid": 0.2231,
       "date": "2026-12-29T16:50:22.576222+00:00",
       "score": 8,
       "type": "standard",
@@ -34,34 +34,33 @@
       "hold_until_utc": "2026-12-31T16:50:22.576222+00:00",
       "horizon_policy": "v1_experimental",
       "horizon_capped": false,
-      "observed": "2026-12-30T01:39:30.533430+00:00"
+      "observed": "2026-12-30T01:45:18.859181+00:00"
     },
     {
-      "symbol": "ZAMA",
+      "symbol": "EGLD",
       "platform": "kraken_public",
-      "key": "ZAMAEUR",
-      "q": 1816.87723,
-      "bid": 0.03026,
-      "date": "2026-12-30T00:41:40.094758+00:00",
-      "score": 7,
+      "key": "EGLDEUR",
+      "q": 25.93781508,
+      "bid": 2.323,
+      "date": "2026-12-30T01:45:19.212181+00:00",
+      "score": 8,
       "type": "standard",
-      "id": "D-20261230-004138-V303-43",
-      "entry": 0.029324654999999998,
-      "stop": 0.029324654999999998,
-      "target": 0.030347774999999997,
-      "distance": 0.00051156,
-      "risk": 1.4999999939314304,
-      "flow": -53.49241513889407,
+      "id": "D-20261230-014517-V314-45",
+      "entry": 2.3261625,
+      "stop": 2.2912700625,
+      "target": 2.395947375,
+      "distance": 0.0348924375,
+      "risk": 1.4999999994285644,
+      "flow": -60.57691506211463,
       "costs": {
-        "realiste": 0.28516545834407175,
-        "optimiste": 0.09867460236130131
+        "realiste": 0.2974328161946295,
+        "optimiste": 0.08624323514100866
       },
-      "horizon": "tres_court_terme",
-      "horizon_hours": 6,
-      "hold_until_utc": "2026-12-30T06:41:40.094758+00:00",
+      "horizon": "court_terme",
+      "horizon_hours": 48.0,
+      "hold_until_utc": "2027-01-01T01:45:19.212181+00:00",
       "horizon_policy": "v1_experimental",
-      "horizon_capped": false,
-      "observed": "2026-12-30T01:39:30.687584+00:00"
+      "horizon_capped": false
     }
   ],
   "positions_fermees": [
@@ -708,6 +707,41 @@
       "results": {
         "realiste": -1.5106239014188922,
         "optimiste": -1.3073546586360025
+      }
+    },
+    {
+      "symbol": "ZAMA",
+      "platform": "kraken_public",
+      "key": "ZAMAEUR",
+      "q": 1816.87723,
+      "bid": 0.03038,
+      "date": "2026-12-30T00:41:40.094758+00:00",
+      "score": 7,
+      "type": "standard",
+      "id": "D-20261230-004138-V303-43",
+      "entry": 0.029324654999999998,
+      "stop": 0.029324654999999998,
+      "target": 0.030347774999999997,
+      "distance": 0.00051156,
+      "risk": 1.4999999939314304,
+      "flow": -53.49241513889407,
+      "costs": {
+        "realiste": 0.28516545834407175,
+        "optimiste": 0.09867460236130131
+      },
+      "horizon": "tres_court_terme",
+      "horizon_hours": 6,
+      "hold_until_utc": "2026-12-30T06:41:40.094758+00:00",
+      "horizon_policy": "v1_experimental",
+      "horizon_capped": false,
+      "observed": "2026-12-30T01:45:19.025106+00:00",
+      "exit": "2026-12-30T01:45:19.025106+00:00",
+      "sell": "D-20261230-014517-V314-44",
+      "reason": "objectif",
+      "net": 1.3855150100421625,
+      "results": {
+        "realiste": 1.3855150100421625,
+        "optimiste": 1.835609234241309
       }
     }
   ],
@@ -1371,13 +1405,43 @@
         "realiste": 0.28516545834407175,
         "optimiste": 0.09867460236130131
       }
+    },
+    {
+      "id": "D-20261230-014517-V314-44",
+      "symbol": "ZAMA",
+      "date": "2026-12-30T01:45:19.025106+00:00",
+      "side": "sell",
+      "q": 1816.87723,
+      "price": 0.030325837394476595,
+      "rate": 0.004,
+      "fee": 0.22039329377082822,
+      "flow": 54.87793014893623,
+      "costs": {
+        "realiste": 0.3369688707637755,
+        "optimiste": 0.07336550254739926
+      }
+    },
+    {
+      "id": "D-20261230-014517-V314-45",
+      "symbol": "EGLD",
+      "date": "2026-12-30T01:45:19.212181+00:00",
+      "side": "buy",
+      "q": 25.93781508,
+      "price": 2.3261625,
+      "rate": 0.004,
+      "fee": 0.24134229108412203,
+      "flow": -60.57691506211463,
+      "costs": {
+        "realiste": 0.2974328161946295,
+        "optimiste": 0.08624323514100866
+      }
     }
   ],
-  "frais_cumules_eur": 7.802897408377943,
-  "pnl_realise_eur": -8.362730316644633,
-  "pnl_latent_eur": 1.387934942364513,
-  "performance_pct": -2.32493179142671,
-  "risque_engage_eur": 2.999999963002934,
+  "frais_cumules_eur": 8.264632993232892,
+  "pnl_realise_eur": -6.977215306602472,
+  "pnl_latent_eur": -0.5917861478160544,
+  "performance_pct": -2.5230004848061705,
+  "risque_engage_eur": 2.9999999685000684,
   "perte_quotidienne_eur": 1.5106239014188922,
   "decisions_en_attente": [],
   "compteur_abstentions": {
@@ -1389,14 +1453,14 @@
     {
       "symbol": "TIA",
       "platform": "kraken_public",
-      "bid": 0.2238,
-      "date": "2026-12-30T01:39:30.533430+00:00"
+      "bid": 0.2231,
+      "date": "2026-12-30T01:45:18.859181+00:00"
     },
     {
-      "symbol": "ZAMA",
+      "symbol": "EGLD",
       "platform": "kraken_public",
-      "bid": 0.03026,
-      "date": "2026-12-30T01:39:30.687584+00:00"
+      "bid": 2.323,
+      "date": "2026-12-30T01:45:19.212181+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -1405,8 +1469,8 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-30T01:39:00+00:00",
-  "run_id": "52656294333",
+  "slot": "2026-12-30T01:45:00+00:00",
+  "run_id": "52657096323",
   "last_btc": 45363.1,
   "last_market_date": "2026-12-30T01:34:24.878154+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
