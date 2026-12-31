@@ -1,11 +1,11 @@
 {
-  "version": "V565",
-  "precedente": "V564",
-  "date": "2026-12-31T10:58:52.250276+00:00",
-  "decision_id": "D-20261231-105849-V565",
+  "version": "V566",
+  "precedente": "V565",
+  "date": "2026-12-31T11:22:04.542597+00:00",
+  "decision_id": "D-20261231-112203-V566",
   "evenement": "abstention",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 294.14436609238714,
+  "capital_actuel_eur": 295.16323192530314,
   "cash_eur": 175.74465121035917,
   "autres_devises": {},
   "positions_ouvertes": [
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "UNIEUR",
       "q": 12.36171512,
-      "bid": 4.7119,
+      "bid": 4.7412,
       "date": "2026-12-30T23:03:15.012649+00:00",
       "score": 7,
       "type": "standard",
@@ -34,20 +34,20 @@
       "hold_until_utc": "2027-01-01T23:03:15.012649+00:00",
       "horizon_policy": "v1_experimental",
       "horizon_capped": false,
-      "observed": "2026-12-31T10:58:52.083971+00:00"
+      "observed": "2026-12-31T11:22:04.374623+00:00"
     },
     {
       "symbol": "HYPE",
       "platform": "kraken_public",
       "key": "HYPEEUR",
       "q": 0.89954463,
-      "bid": 66.87,
+      "bid": 67.6,
       "date": "2026-12-31T10:05:49.497371+00:00",
       "score": 7,
       "type": "standard",
       "id": "D-20261231-100546-V564-51",
       "entry": 65.862915,
-      "stop": 64.808186955,
+      "stop": 65.862915,
       "target": 67.97237109,
       "distance": 1.054728045,
       "risk": 1.4999999908352522,
@@ -61,7 +61,7 @@
       "hold_until_utc": "2027-01-02T10:05:49.497371+00:00",
       "horizon_policy": "v1_experimental",
       "horizon_capped": false,
-      "observed": "2026-12-31T10:58:52.250276+00:00"
+      "observed": "2026-12-31T11:22:04.542597+00:00"
     }
   ],
   "positions_fermees": [
@@ -1635,13 +1635,13 @@
   ],
   "frais_cumules_eur": 9.670141651149917,
   "pnl_realise_eur": -7.40970130901511,
-  "pnl_latent_eur": 1.5540674014022544,
-  "performance_pct": -1.9518779692042854,
+  "pnl_latent_eur": 2.5729332343182465,
+  "performance_pct": -1.6122560248989504,
   "risque_engage_eur": 2.999999990486012,
   "perte_quotidienne_eur": 0.6020752171797596,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 482,
+    "LIMITE_RISQUE": 483,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
@@ -1649,14 +1649,14 @@
     {
       "symbol": "UNI",
       "platform": "kraken_public",
-      "bid": 4.7119,
-      "date": "2026-12-31T10:58:52.083971+00:00"
+      "bid": 4.7412,
+      "date": "2026-12-31T11:22:04.374623+00:00"
     },
     {
       "symbol": "HYPE",
       "platform": "kraken_public",
-      "bid": 66.87,
-      "date": "2026-12-31T10:58:52.250276+00:00"
+      "bid": 67.6,
+      "date": "2026-12-31T11:22:04.542597+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -1665,9 +1665,9 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-31T10:58:00+00:00",
-  "run_id": "52952259904",
-  "last_btc": 48116.5,
-  "last_market_date": "2026-12-31T09:05:10.695503+00:00",
+  "slot": "2026-12-31T11:22:00+00:00",
+  "run_id": "52955537553",
+  "last_btc": 48146.3,
+  "last_market_date": "2026-12-31T11:22:43.379052+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
 }
