@@ -1,12 +1,12 @@
 {
-  "version": "V563",
-  "precedente": "V562",
-  "date": "2026-12-31T09:21:27.979713+00:00",
-  "decision_id": "D-20261231-092126-V563",
-  "evenement": "abstention",
+  "version": "V564",
+  "precedente": "V563",
+  "date": "2026-12-31T10:05:49.497371+00:00",
+  "decision_id": "D-20261231-100546-V564",
+  "evenement": "entree",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 293.2889770787825,
-  "cash_eur": 175.8697293520545,
+  "capital_actuel_eur": 292.65682269140314,
+  "cash_eur": 175.74465121035917,
   "autres_devises": {},
   "positions_ouvertes": [
     {
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "UNIEUR",
       "q": 12.36171512,
-      "bid": 4.6519,
+      "bid": 4.6687,
       "date": "2026-12-30T23:03:15.012649+00:00",
       "score": 7,
       "type": "standard",
@@ -34,34 +34,33 @@
       "hold_until_utc": "2027-01-01T23:03:15.012649+00:00",
       "horizon_policy": "v1_experimental",
       "horizon_capped": false,
-      "observed": "2026-12-31T09:21:27.764568+00:00"
+      "observed": "2026-12-31T10:05:49.106439+00:00"
     },
     {
-      "symbol": "POL",
+      "symbol": "HYPE",
       "platform": "kraken_public",
-      "key": "POLEUR",
-      "q": 1109.51454,
-      "bid": 0.054,
-      "date": "2026-12-30T23:08:46.823443+00:00",
+      "key": "HYPEEUR",
+      "q": 0.89954463,
+      "bid": 65.81,
+      "date": "2026-12-31T10:05:49.497371+00:00",
       "score": 7,
       "type": "standard",
-      "id": "D-20261230-230845-V537-49",
-      "entry": 0.0538269,
-      "stop": 0.0538269,
-      "target": 0.055441707,
-      "distance": 0.0008074034999999999,
-      "risk": 1.499999997133486,
-      "flow": -59.9606151058985,
+      "id": "D-20261231-100546-V564-51",
+      "entry": 65.862915,
+      "stop": 64.808186955,
+      "target": 67.97237109,
+      "distance": 1.054728045,
+      "risk": 1.4999999908352522,
+      "flow": -59.483618030414036,
       "costs": {
-        "realiste": 0.3020182900985024,
-        "optimiste": 0.0929773184520025
+        "realiste": 0.27559048381404283,
+        "optimiste": 0.0682124692929046
       },
       "horizon": "court_terme",
       "horizon_hours": 48.0,
-      "hold_until_utc": "2027-01-01T23:08:46.823443+00:00",
+      "hold_until_utc": "2027-01-02T10:05:49.497371+00:00",
       "horizon_policy": "v1_experimental",
-      "horizon_capped": false,
-      "observed": "2026-12-31T09:21:27.979713+00:00"
+      "horizon_capped": false
     }
   ],
   "positions_fermees": [
@@ -813,6 +812,41 @@
       "results": {
         "realiste": 1.6160781328880773,
         "optimiste": 2.003046841925993
+      }
+    },
+    {
+      "symbol": "POL",
+      "platform": "kraken_public",
+      "key": "POLEUR",
+      "q": 1109.51454,
+      "bid": 0.05375,
+      "date": "2026-12-30T23:08:46.823443+00:00",
+      "score": 7,
+      "type": "standard",
+      "id": "D-20261230-230845-V537-49",
+      "entry": 0.0538269,
+      "stop": 0.0538269,
+      "target": 0.055441707,
+      "distance": 0.0008074034999999999,
+      "risk": 1.499999997133486,
+      "flow": -59.9606151058985,
+      "costs": {
+        "realiste": 0.3020182900985024,
+        "optimiste": 0.0929773184520025
+      },
+      "horizon": "court_terme",
+      "horizon_hours": 48.0,
+      "hold_until_utc": "2027-01-01T23:08:46.823443+00:00",
+      "horizon_policy": "v1_experimental",
+      "horizon_capped": false,
+      "observed": "2026-12-31T10:05:49.281072+00:00",
+      "exit": "2026-12-31T10:05:49.281072+00:00",
+      "sell": "D-20261231-100546-V564-50",
+      "reason": "stop",
+      "net": -0.6020752171797596,
+      "results": {
+        "realiste": -0.6020752171797596,
+        "optimiste": -0.17480401577700638
       }
     }
   ],
@@ -1566,14 +1600,44 @@
         "realiste": 0.3020182900985024,
         "optimiste": 0.0929773184520025
       }
+    },
+    {
+      "id": "D-20261231-100546-V564-50",
+      "symbol": "POL",
+      "date": "2026-12-31T10:05:49.281072+00:00",
+      "side": "sell",
+      "q": 1109.51454,
+      "price": 0.05371441783819724,
+      "rate": 0.004,
+      "fee": 0.23838771039646078,
+      "flow": 59.35853988871874,
+      "costs": {
+        "realiste": 0.3000569270812525,
+        "optimiste": 0.0818266973249991
+      }
+    },
+    {
+      "id": "D-20261231-100546-V564-51",
+      "symbol": "HYPE",
+      "date": "2026-12-31T10:05:49.497371+00:00",
+      "side": "buy",
+      "q": 0.89954463,
+      "price": 65.862915,
+      "rate": 0.004,
+      "fee": 0.2369865260175858,
+      "flow": -59.483618030414036,
+      "costs": {
+        "realiste": 0.27559048381404283,
+        "optimiste": 0.0682124692929046
+      }
     }
   ],
-  "frais_cumules_eur": 9.194767414735871,
-  "pnl_realise_eur": -6.80762609183535,
-  "pnl_latent_eur": 0.09660317061787271,
-  "performance_pct": -2.2370076404058303,
-  "risque_engage_eur": 2.999999996784246,
-  "perte_quotidienne_eur": 0,
+  "frais_cumules_eur": 9.670141651149917,
+  "pnl_realise_eur": -7.40970130901511,
+  "pnl_latent_eur": 0.06652400041824524,
+  "performance_pct": -2.447725769532283,
+  "risque_engage_eur": 2.999999990486012,
+  "perte_quotidienne_eur": 0.6020752171797596,
   "decisions_en_attente": [],
   "compteur_abstentions": {
     "LIMITE_RISQUE": 481,
@@ -1584,14 +1648,14 @@
     {
       "symbol": "UNI",
       "platform": "kraken_public",
-      "bid": 4.6519,
-      "date": "2026-12-31T09:21:27.764568+00:00"
+      "bid": 4.6687,
+      "date": "2026-12-31T10:05:49.106439+00:00"
     },
     {
-      "symbol": "POL",
+      "symbol": "HYPE",
       "platform": "kraken_public",
-      "bid": 0.054,
-      "date": "2026-12-31T09:21:27.979713+00:00"
+      "bid": 65.81,
+      "date": "2026-12-31T10:05:49.497371+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -1600,8 +1664,8 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2026-12-31T09:21:00+00:00",
-  "run_id": "52938740382",
+  "slot": "2026-12-31T10:05:00+00:00",
+  "run_id": "52944916393",
   "last_btc": 48116.5,
   "last_market_date": "2026-12-31T09:05:10.695503+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
