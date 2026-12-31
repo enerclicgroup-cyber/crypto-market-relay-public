@@ -1,49 +1,49 @@
 {
   "version": "committee-sceptic-v1",
   "mode": "observation_sans_effet_sur_ordres",
-  "date": "2026-12-31T05:17:39.614802+00:00",
-  "collecte": "2026-12-31T04:22:18.022267+00:00",
+  "date": "2026-12-31T05:48:44.613112+00:00",
+  "collecte": "2026-12-31T05:48:27.011353+00:00",
   "candidats": 216,
   "avis_sceptique": {
-    "aucune_objection_technique": 192,
-    "passer": 24
+    "aucune_objection_technique": 193,
+    "passer": 23
   },
   "objections": {
-    "EXTENSION_RSI_ATR": 15,
-    "VOLUME_SANS_CONFIRMATION": 1,
-    "TENDANCE_ET_MOMENTUM_NEGATIFS": 9
+    "EXTENSION_RSI_ATR": 11,
+    "VOLUME_SANS_CONFIRMATION": 5,
+    "TENDANCE_ET_MOMENTUM_NEGATIFS": 8
   },
   "tentatives_moteur": {
-    "LIMITE_RISQUE": 71,
+    "LIMITE_RISQUE": 59,
     "SCORE_INSUFFISANT": 1
   },
   "details": [
     {
-      "symbol": "ATOM",
-      "score": 7,
+      "symbol": "HYPE",
+      "score": 8,
       "scanner": {
         "volume_ratio": null,
         "volume_eur_24h": null,
         "spread": null,
-        "candle_end": "2026-12-31T04:00:00+00:00"
+        "candle_end": "2026-12-31T05:00:00+00:00"
       },
       "actualite": {
         "statut": "aucun_contexte_date",
         "preuves": []
       },
       "technique": {
-        "close": 0.9043,
-        "ema20": 0.86767989,
-        "ema50": 0.86090957,
-        "rsi14": 77.62,
-        "atr14": 0.00786611,
-        "momentum_4h_pct": 4.58
+        "close": 65.92,
+        "ema20": 62.94691134,
+        "ema50": 62.69100472,
+        "rsi14": 79.63,
+        "atr14": 0.73475105,
+        "momentum_4h_pct": 3.307
       },
       "figures": {
         "version": "three-candles-v1",
-        "candle_end_utc": 1798689600.0,
+        "candle_end_utc": 1798693200.0,
         "flags": {
-          "three_bullish": true,
+          "three_bullish": false,
           "three_bearish": false,
           "morning_star": false,
           "evening_star": false,
@@ -60,91 +60,7 @@
           "double_top": false,
           "doji": false
         },
-        "volume_ratio": 1.9484756105785472,
-        "confirmed_three_bullish": true,
-        "mode": "observation_only"
-      },
-      "horizons": {
-        "mode": "experimental_observation",
-        "hours_history": 719,
-        "trend_14d_aligned": true,
-        "trend_28d_aligned": false,
-        "change_14d_pct": 4.182,
-        "change_28d_pct": -15.573,
-        "change_96h_pct": 3.752,
-        "swing_aligned": false,
-        "short_breakout": true,
-        "weekly_plus": "experimental_only_when_contiguous_history_available"
-      },
-      "trader": {
-        "statut": "scenario_indicatif_non_executable",
-        "entree": 0.89814885,
-        "invalidation_bid": 0.88467661725,
-        "objectif_bid": 0.9250933155,
-        "perte_nette_unitaire": 0.02104410357439046,
-        "gain_net_unitaire": 0.019190800366881033,
-        "ratio_net": 0.9119324232102337,
-        "limites": "hors gap et profondeur reelle; carnet frais et taille requis"
-      },
-      "risque": {
-        "plafond_risque_indicatif_eur": 3.2157538853994083e-09,
-        "risque_engage_eur": 2.999999996784246,
-        "cash_eur": 175.8697293520545,
-        "nombre_positions": 2,
-        "motifs": [
-          "PLAFOND_POSITIONS"
-        ],
-        "controle_moteur": "LIMITE_RISQUE"
-      },
-      "sceptique": {
-        "avis": "aucune_objection_technique",
-        "motifs": []
-      },
-      "avis": "passer"
-    },
-    {
-      "symbol": "PENDLE",
-      "score": 7,
-      "scanner": {
-        "volume_ratio": null,
-        "volume_eur_24h": null,
-        "spread": null,
-        "candle_end": "2026-12-31T04:00:00+00:00"
-      },
-      "actualite": {
-        "statut": "aucun_contexte_date",
-        "preuves": []
-      },
-      "technique": {
-        "close": 0.97,
-        "ema20": 0.93642851,
-        "ema50": 0.92411804,
-        "rsi14": 66.56,
-        "atr14": 0.01059837,
-        "momentum_4h_pct": 4.301
-      },
-      "figures": {
-        "version": "three-candles-v1",
-        "candle_end_utc": 1798689600.0,
-        "flags": {
-          "three_bullish": false,
-          "three_bearish": false,
-          "morning_star": false,
-          "evening_star": false,
-          "bullish_engulfing": false,
-          "bearish_engulfing": false,
-          "bullish_fvg": false,
-          "bearish_fvg": false,
-          "breakout": false,
-          "breakdown": false,
-          "breakout_retest": false,
-          "sweep_reclaim": false,
-          "failed_breakout": false,
-          "double_bottom": true,
-          "double_top": false,
-          "doji": false
-        },
-        "volume_ratio": 2.6245815190642414,
+        "volume_ratio": 1.5154261684185106,
         "confirmed_three_bullish": false,
         "mode": "observation_only"
       },
@@ -152,22 +68,22 @@
         "mode": "experimental_observation",
         "hours_history": 719,
         "trend_14d_aligned": true,
-        "trend_28d_aligned": false,
-        "change_14d_pct": 23.883,
-        "change_28d_pct": -11.009,
-        "change_96h_pct": 8.744,
-        "swing_aligned": true,
-        "short_breakout": false,
+        "trend_28d_aligned": true,
+        "change_14d_pct": 6.84,
+        "change_28d_pct": 11.881,
+        "change_96h_pct": 1.728,
+        "swing_aligned": false,
+        "short_breakout": true,
         "weekly_plus": "experimental_only_when_contiguous_history_available"
       },
       "trader": {
         "statut": "scenario_indicatif_non_executable",
-        "entree": 0.9694845,
-        "invalidation_bid": 0.953586945,
-        "objectif_bid": 1.0012796099999999,
-        "perte_nette_unitaire": 0.02406472707860996,
-        "gain_net_unitaire": 0.023413416314219893,
-        "ratio_net": 0.9729350446293243,
+        "entree": 65.982975,
+        "invalidation_bid": 64.880848425,
+        "objectif_bid": 68.18722815,
+        "perte_nette_unitaire": 1.6578925312156514,
+        "gain_net_unitaire": 1.633615097781302,
+        "ratio_net": 0.9853564492406827,
         "limites": "hors gap et profondeur reelle; carnet frais et taille requis"
       },
       "risque": {
@@ -187,29 +103,29 @@
       "avis": "passer"
     },
     {
-      "symbol": "SPX",
+      "symbol": "RAY",
       "score": 7,
       "scanner": {
         "volume_ratio": null,
         "volume_eur_24h": null,
         "spread": null,
-        "candle_end": "2026-12-31T04:00:00+00:00"
+        "candle_end": "2026-12-31T05:00:00+00:00"
       },
       "actualite": {
         "statut": "aucun_contexte_date",
         "preuves": []
       },
       "technique": {
-        "close": 0.2696,
-        "ema20": 0.25618622,
-        "ema50": 0.25322353,
-        "rsi14": 78.49,
-        "atr14": 0.00281762,
-        "momentum_4h_pct": 3.852
+        "close": 1.298,
+        "ema20": 1.22370773,
+        "ema50": 1.20948234,
+        "rsi14": 79.77,
+        "atr14": 0.01407218,
+        "momentum_4h_pct": 5.443
       },
       "figures": {
         "version": "three-candles-v1",
-        "candle_end_utc": 1798689600.0,
+        "candle_end_utc": 1798693200.0,
         "flags": {
           "three_bullish": false,
           "three_bearish": false,
@@ -228,7 +144,7 @@
           "double_top": false,
           "doji": false
         },
-        "volume_ratio": 4.372016706254259,
+        "volume_ratio": 2.0715428307617625,
         "confirmed_three_bullish": false,
         "mode": "observation_only"
       },
@@ -237,21 +153,105 @@
         "hours_history": 719,
         "trend_14d_aligned": true,
         "trend_28d_aligned": true,
-        "change_14d_pct": 22.769,
-        "change_28d_pct": 4.74,
-        "change_96h_pct": 9.817,
+        "change_14d_pct": 22.222,
+        "change_28d_pct": 5.614,
+        "change_96h_pct": 4.425,
         "swing_aligned": false,
         "short_breakout": true,
         "weekly_plus": "experimental_only_when_contiguous_history_available"
       },
       "trader": {
         "statut": "scenario_indicatif_non_executable",
-        "entree": 0.2697348,
-        "invalidation_bid": 0.26550837,
-        "objectif_bid": 0.27818766,
-        "perte_nette_unitaire": 0.006499625848259971,
-        "gain_net_unitaire": 0.006122632705319986,
-        "ratio_net": 0.9419977162160941,
+        "entree": 1.2726359999999999,
+        "invalidation_bid": 1.2515277299999998,
+        "objectif_bid": 1.31485254,
+        "perte_nette_unitaire": 0.03182818572953994,
+        "gain_net_unitaire": 0.03121178927508028,
+        "ratio_net": 0.9806336289571298,
+        "limites": "hors gap et profondeur reelle; carnet frais et taille requis"
+      },
+      "risque": {
+        "plafond_risque_indicatif_eur": 3.2157538853994083e-09,
+        "risque_engage_eur": 2.999999996784246,
+        "cash_eur": 175.8697293520545,
+        "nombre_positions": 2,
+        "motifs": [
+          "PLAFOND_POSITIONS"
+        ],
+        "controle_moteur": "LIMITE_RISQUE"
+      },
+      "sceptique": {
+        "avis": "aucune_objection_technique",
+        "motifs": []
+      },
+      "avis": "passer"
+    },
+    {
+      "symbol": "AERO",
+      "score": 7,
+      "scanner": {
+        "volume_ratio": null,
+        "volume_eur_24h": null,
+        "spread": null,
+        "candle_end": "2026-12-31T05:00:00+00:00"
+      },
+      "actualite": {
+        "statut": "aucun_contexte_date",
+        "preuves": []
+      },
+      "technique": {
+        "close": 0.4006,
+        "ema20": 0.38238445,
+        "ema50": 0.37475297,
+        "rsi14": 75.05,
+        "atr14": 0.00443065,
+        "momentum_4h_pct": 1.495
+      },
+      "figures": {
+        "version": "three-candles-v1",
+        "candle_end_utc": 1798693200.0,
+        "flags": {
+          "three_bullish": false,
+          "three_bearish": false,
+          "morning_star": false,
+          "evening_star": false,
+          "bullish_engulfing": false,
+          "bearish_engulfing": false,
+          "bullish_fvg": false,
+          "bearish_fvg": false,
+          "breakout": false,
+          "breakdown": false,
+          "breakout_retest": false,
+          "sweep_reclaim": false,
+          "failed_breakout": true,
+          "double_bottom": false,
+          "double_top": false,
+          "doji": false
+        },
+        "volume_ratio": 5.924376222261535,
+        "confirmed_three_bullish": false,
+        "mode": "observation_only"
+      },
+      "horizons": {
+        "mode": "experimental_observation",
+        "hours_history": 719,
+        "trend_14d_aligned": true,
+        "trend_28d_aligned": true,
+        "change_14d_pct": 27.987,
+        "change_28d_pct": 14.457,
+        "change_96h_pct": 4.432,
+        "swing_aligned": false,
+        "short_breakout": false,
+        "weekly_plus": "experimental_only_when_contiguous_history_available"
+      },
+      "trader": {
+        "statut": "scenario_indicatif_non_executable",
+        "entree": 0.40820399999999996,
+        "invalidation_bid": 0.40155802499999993,
+        "objectif_bid": 0.42149594999999995,
+        "perte_nette_unitaire": 0.01008499899644999,
+        "gain_net_unitaire": 0.00976324521690003,
+        "ratio_net": 0.9680958045049661,
         "limites": "hors gap et profondeur reelle; carnet frais et taille requis"
       },
       "risque": {
@@ -277,23 +277,23 @@
         "volume_ratio": null,
         "volume_eur_24h": null,
         "spread": null,
-        "candle_end": "2026-12-31T04:00:00+00:00"
+        "candle_end": "2026-12-31T05:00:00+00:00"
       },
       "actualite": {
         "statut": "aucun_contexte_date",
         "preuves": []
       },
       "technique": {
-        "close": 0.18191,
-        "ema20": 0.17632949,
-        "ema50": 0.17285953,
-        "rsi14": 73.31,
-        "atr14": 0.00186507,
-        "momentum_4h_pct": 0.447
+        "close": 0.18426,
+        "ema20": 0.17708478,
+        "ema50": 0.17330904,
+        "rsi14": 76.96,
+        "atr14": 0.00194543,
+        "momentum_4h_pct": 1.32
       },
       "figures": {
         "version": "three-candles-v1",
-        "candle_end_utc": 1798689600.0,
+        "candle_end_utc": 1798693200.0,
         "flags": {
           "three_bullish": false,
           "three_bearish": false,
@@ -303,7 +303,7 @@
           "bearish_engulfing": false,
           "bullish_fvg": false,
           "bearish_fvg": false,
-          "breakout": false,
+          "breakout": true,
           "breakdown": false,
           "breakout_retest": false,
           "sweep_reclaim": false,
@@ -312,7 +312,7 @@
           "double_top": false,
           "doji": false
         },
-        "volume_ratio": 1.5986743115949855,
+        "volume_ratio": 1.7188150401972078,
         "confirmed_three_bullish": false,
         "mode": "observation_only"
       },
@@ -321,21 +321,21 @@
         "hours_history": 719,
         "trend_14d_aligned": true,
         "trend_28d_aligned": false,
-        "change_14d_pct": 11.917,
-        "change_28d_pct": -12.77,
-        "change_96h_pct": 4.24,
+        "change_14d_pct": 12.402,
+        "change_28d_pct": -12.286,
+        "change_96h_pct": 5.4,
         "swing_aligned": false,
-        "short_breakout": false,
+        "short_breakout": true,
         "weekly_plus": "experimental_only_when_contiguous_history_available"
       },
       "trader": {
         "statut": "scenario_indicatif_non_executable",
-        "entree": 0.183021465,
-        "invalidation_bid": 0.18022385999999999,
-        "objectif_bid": 0.18861667499999998,
-        "perte_nette_unitaire": 0.004340337782280018,
-        "gain_net_unitaire": 0.004014726335849983,
-        "ratio_net": 0.9249801598946088,
+        "entree": 0.18395192999999999,
+        "invalidation_bid": 0.18103378499999997,
+        "objectif_bid": 0.18978821999999998,
+        "perte_nette_unitaire": 0.004468242684930013,
+        "gain_net_unitaire": 0.004246814866439991,
+        "ratio_net": 0.9504440931024564,
         "limites": "hors gap et profondeur reelle; carnet frais et taille requis"
       },
       "risque": {
@@ -355,51 +355,71 @@
       "avis": "passer"
     },
     {
-      "symbol": "NIL",
+      "symbol": "CARV",
       "score": 7,
       "scanner": {
         "volume_ratio": null,
         "volume_eur_24h": null,
         "spread": null,
-        "candle_end": "2026-12-31T04:00:00+00:00"
+        "candle_end": "2026-12-31T05:00:00+00:00"
       },
       "actualite": {
         "statut": "aucun_contexte_date",
         "preuves": []
       },
       "technique": {
-        "close": 0.0339,
-        "ema20": 0.03222574,
-        "ema50": 0.03173514,
-        "rsi14": 82.42,
-        "atr14": 0.00027882,
-        "momentum_4h_pct": 4.954
+        "close": 0.02017,
+        "ema20": 0.0197413,
+        "ema50": 0.01955494,
+        "rsi14": 67.28,
+        "atr14": 0.00014595,
+        "momentum_4h_pct": 1.002
       },
       "figures": {
         "version": "three-candles-v1",
-        "mode": "observation_only",
-        "status": "unavailable"
+        "candle_end_utc": 1798693200.0,
+        "flags": {
+          "three_bullish": false,
+          "three_bearish": false,
+          "morning_star": false,
+          "evening_star": false,
+          "bullish_engulfing": false,
+          "bearish_engulfing": false,
+          "bullish_fvg": false,
+          "bearish_fvg": false,
+          "breakout": true,
+          "breakdown": false,
+          "breakout_retest": false,
+          "sweep_reclaim": false,
+          "failed_breakout": false,
+          "double_bottom": false,
+          "double_top": false,
+          "doji": false
+        },
+        "volume_ratio": 1.525129588053443,
+        "confirmed_three_bullish": false,
+        "mode": "observation_only"
       },
       "horizons": {
         "mode": "experimental_observation",
         "hours_history": 719,
         "trend_14d_aligned": true,
         "trend_28d_aligned": false,
-        "change_14d_pct": 6.604,
-        "change_28d_pct": -11.024,
-        "change_96h_pct": 3.354,
-        "swing_aligned": false,
+        "change_14d_pct": 3.066,
+        "change_28d_pct": -7.647,
+        "change_96h_pct": 1.103,
+        "swing_aligned": true,
         "short_breakout": true,
         "weekly_plus": "experimental_only_when_contiguous_history_available"
       },
       "trader": {
         "statut": "scenario_indicatif_non_executable",
-        "entree": 0.033916949999999994,
-        "invalidation_bid": 0.033408195749999994,
-        "objectif_bid": 0.034934458499999994,
-        "perte_nette_unitaire": 0.0007946921144834987,
-        "gain_net_unitaire": 0.0007247055056669935,
-        "ratio_net": 0.9119324232102237,
+        "entree": 0.020040014999999998,
+        "invalidation_bid": 0.019739414775,
+        "objectif_bid": 0.020641215449999997,
+        "perte_nette_unitaire": 0.00046954817265794715,
+        "gain_net_unitaire": 0.00042819620290589916,
+        "ratio_net": 0.9119324232102342,
         "limites": "hors gap et profondeur reelle; carnet frais et taille requis"
       },
       "risque": {
@@ -413,13 +433,11 @@
         "controle_moteur": "LIMITE_RISQUE"
       },
       "sceptique": {
-        "avis": "passer",
-        "motifs": [
-          "EXTENSION_RSI_ATR"
-        ]
+        "avis": "aucune_objection_technique",
+        "motifs": []
       },
       "avis": "passer"
     }
   ],
-  "decision_id": "D-20261231-051739-V555"
+  "decision_id": "D-20261231-054844-V556"
 }
