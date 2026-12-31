@@ -1,7 +1,7 @@
 {
   "version": "committee-sceptic-v1",
   "mode": "observation_sans_effet_sur_ordres",
-  "date": "2026-12-31T22:03:51.295960+00:00",
+  "date": "2026-12-31T23:56:53.234424+00:00",
   "collecte": "2026-12-31T22:03:38.184885+00:00",
   "candidats": 206,
   "avis_sceptique": {
@@ -14,8 +14,7 @@
     "TENDANCE_ET_MOMENTUM_NEGATIFS": 30
   },
   "tentatives_moteur": {
-    "LIMITE_RISQUE": 27,
-    "SCORE_INSUFFISANT": 1
+    "entree": 1
   },
   "details": [
     {
@@ -92,7 +91,7 @@
         "cash_eur": 231.58732681295498,
         "nombre_positions": 1,
         "motifs": [],
-        "controle_moteur": "LIMITE_RISQUE"
+        "controle_moteur": "entree"
       },
       "sceptique": {
         "avis": "aucune_objection_technique",
@@ -174,7 +173,7 @@
         "cash_eur": 231.58732681295498,
         "nombre_positions": 1,
         "motifs": [],
-        "controle_moteur": "LIMITE_RISQUE"
+        "controle_moteur": "non_teste"
       },
       "sceptique": {
         "avis": "aucune_objection_technique",
@@ -256,7 +255,7 @@
         "cash_eur": 231.58732681295498,
         "nombre_positions": 1,
         "motifs": [],
-        "controle_moteur": "LIMITE_RISQUE"
+        "controle_moteur": "non_teste"
       },
       "sceptique": {
         "avis": "aucune_objection_technique",
@@ -338,7 +337,7 @@
         "cash_eur": 231.58732681295498,
         "nombre_positions": 1,
         "motifs": [],
-        "controle_moteur": "LIMITE_RISQUE"
+        "controle_moteur": "non_teste"
       },
       "sceptique": {
         "avis": "aucune_objection_technique",
@@ -420,7 +419,7 @@
         "cash_eur": 231.58732681295498,
         "nombre_positions": 1,
         "motifs": [],
-        "controle_moteur": "LIMITE_RISQUE"
+        "controle_moteur": "non_teste"
       },
       "sceptique": {
         "avis": "aucune_objection_technique",
@@ -429,5 +428,5 @@
       "avis": "examiner_carnet"
     }
   ],
-  "decision_id": "D-20261231-220351-V573"
+  "decision_id": "D-20261231-235653-V574"
 }
