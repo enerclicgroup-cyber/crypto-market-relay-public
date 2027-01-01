@@ -1,7 +1,7 @@
 {
   "version": "committee-sceptic-v1",
   "mode": "observation_sans_effet_sur_ordres",
-  "date": "2027-01-01T18:57:51.472707+00:00",
+  "date": "2027-01-01T19:35:20.939768+00:00",
   "collecte": "2027-01-01T17:41:03.442155+00:00",
   "candidats": 207,
   "avis_sceptique": {
@@ -419,5 +419,5 @@
       "avis": "passer"
     }
   ],
-  "decision_id": "D-20270101-185751-V585"
+  "decision_id": "D-20270101-193520-V586"
 }
