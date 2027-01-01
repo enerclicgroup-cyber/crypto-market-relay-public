@@ -1,69 +1,14 @@
 {
-  "version": "V588",
-  "precedente": "V587",
-  "date": "2027-01-01T21:01:56.709754+00:00",
-  "decision_id": "D-20270101-210155-V588",
-  "evenement": "abstention",
+  "version": "V589",
+  "precedente": "V588",
+  "date": "2027-01-01T22:55:29.680651+00:00",
+  "decision_id": "D-20270101-225528-V589",
+  "evenement": "sortie",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 290.8336753519083,
-  "cash_eur": 195.5148804379883,
+  "capital_actuel_eur": 288.19295154057204,
+  "cash_eur": 288.19295154057204,
   "autres_devises": {},
-  "positions_ouvertes": [
-    {
-      "symbol": "ZEC",
-      "platform": "kraken_public",
-      "key": "XZECZEUR",
-      "q": 0.03574679,
-      "bid": 967.648,
-      "date": "2026-12-31T23:56:54.306411+00:00",
-      "score": 7,
-      "type": "standard",
-      "id": "D-20261231-235653-V574-53",
-      "entry": 960.193857,
-      "stop": 960.193857,
-      "target": 1024.97925885,
-      "distance": 32.392700925,
-      "risk": 1.4999997748198646,
-      "flow": -34.46114355813091,
-      "costs": {
-        "realiste": 0.1709995038409063,
-        "optimiste": 0.05085745858806283
-      },
-      "horizon": "long_terme_experimental",
-      "horizon_hours": 720,
-      "hold_until_utc": "2027-01-30T23:56:54.306411+00:00",
-      "horizon_policy": "v1_experimental",
-      "horizon_capped": false,
-      "observed": "2027-01-01T21:01:56.592543+00:00"
-    },
-    {
-      "symbol": "SUI",
-      "platform": "kraken_public",
-      "key": "SUIEUR",
-      "q": 114.97252,
-      "bid": 0.5282,
-      "date": "2027-01-01T16:19:06.889646+00:00",
-      "score": 8,
-      "type": "standard",
-      "id": "D-20270101-161828-V581-57",
-      "entry": 0.5352675,
-      "stop": 0.5272384875,
-      "target": 0.551325525,
-      "distance": 0.0080290125,
-      "risk": 1.4999998852209984,
-      "flow": -61.7872175624964,
-      "costs": {
-        "realiste": 0.288416614496396,
-        "optimiste": 0.07300755019999873
-      },
-      "horizon": "swing_experimental",
-      "horizon_hours": 168,
-      "hold_until_utc": "2027-01-08T16:19:06.889646+00:00",
-      "horizon_policy": "v1_experimental",
-      "horizon_capped": false,
-      "observed": "2027-01-01T21:01:56.709754+00:00"
-    }
-  ],
+  "positions_ouvertes": [],
   "positions_fermees": [
     {
       "symbol": "SXT",
@@ -954,6 +899,76 @@
         "realiste": -1.4254255734499353,
         "optimiste": -1.0041332558046467
       }
+    },
+    {
+      "symbol": "ZEC",
+      "platform": "kraken_public",
+      "key": "XZECZEUR",
+      "q": 0.03574679,
+      "bid": 950.984,
+      "date": "2026-12-31T23:56:54.306411+00:00",
+      "score": 7,
+      "type": "standard",
+      "id": "D-20261231-235653-V574-53",
+      "entry": 960.193857,
+      "stop": 960.193857,
+      "target": 1024.97925885,
+      "distance": 32.392700925,
+      "risk": 1.4999997748198646,
+      "flow": -34.46114355813091,
+      "costs": {
+        "realiste": 0.1709995038409063,
+        "optimiste": 0.05085745858806283
+      },
+      "horizon": "long_terme_experimental",
+      "horizon_hours": 720,
+      "hold_until_utc": "2027-01-30T23:56:54.306411+00:00",
+      "horizon_policy": "v1_experimental",
+      "horizon_capped": false,
+      "observed": "2027-01-01T22:55:29.487230+00:00",
+      "exit": "2027-01-01T22:55:29.487230+00:00",
+      "sell": "D-20270101-225528-V589-58",
+      "reason": "stop",
+      "net": -0.6245800258981902,
+      "results": {
+        "realiste": -0.6245800258981902,
+        "optimiste": -0.3803707968594211
+      }
+    },
+    {
+      "symbol": "SUI",
+      "platform": "kraken_public",
+      "key": "SUIEUR",
+      "q": 114.97252,
+      "bid": 0.5141,
+      "date": "2027-01-01T16:19:06.889646+00:00",
+      "score": 8,
+      "type": "standard",
+      "id": "D-20270101-161828-V581-57",
+      "entry": 0.5352675,
+      "stop": 0.5272384875,
+      "target": 0.551325525,
+      "distance": 0.0080290125,
+      "risk": 1.4999998852209984,
+      "flow": -61.7872175624964,
+      "costs": {
+        "realiste": 0.288416614496396,
+        "optimiste": 0.07300755019999873
+      },
+      "horizon": "swing_experimental",
+      "horizon_hours": 168,
+      "hold_until_utc": "2027-01-08T16:19:06.889646+00:00",
+      "horizon_policy": "v1_experimental",
+      "horizon_capped": false,
+      "observed": "2027-01-01T22:55:29.680651+00:00",
+      "exit": "2027-01-01T22:55:29.680651+00:00",
+      "sell": "D-20270101-225528-V589-59",
+      "reason": "stop",
+      "net": -2.945709992145339,
+      "results": {
+        "realiste": -2.945709992145339,
+        "optimiste": -2.523543338732008
+      }
     }
   ],
   "transactions": [
@@ -1826,43 +1841,60 @@
         "realiste": 0.288416614496396,
         "optimiste": 0.07300755019999873
       }
+    },
+    {
+      "id": "D-20270101-225528-V589-58",
+      "symbol": "ZEC",
+      "date": "2027-01-01T22:55:29.487230+00:00",
+      "side": "sell",
+      "q": 0.03574679,
+      "price": 950.3637486223288,
+      "rate": 0.004,
+      "fee": 0.13588981338246073,
+      "flow": 33.83656353223272,
+      "costs": {
+        "realiste": 0.16814240390728705,
+        "optimiste": 0.0440752201213614
+      }
+    },
+    {
+      "id": "D-20270101-225528-V589-59",
+      "symbol": "SUI",
+      "date": "2027-01-01T22:55:29.680651+00:00",
+      "side": "sell",
+      "q": 114.97252,
+      "price": 0.51384295,
+      "rate": 0.004,
+      "fee": 0.236311275382936,
+      "flow": 58.84150757035106,
+      "costs": {
+        "realiste": 0.2831108396489319,
+        "optimiste": 0.0763532505319981
+      }
     }
   ],
-  "frais_cumules_eur": 11.006740653700813,
-  "pnl_realise_eur": -8.23675844138447,
-  "pnl_latent_eur": -0.9295662067072179,
-  "performance_pct": -3.055441549363891,
-  "risque_engage_eur": 2.9999996600408627,
-  "perte_quotidienne_eur": 1.4254255734499353,
+  "frais_cumules_eur": 11.37894174246621,
+  "pnl_realise_eur": -11.807048459428,
+  "pnl_latent_eur": 3.907985046680551e-14,
+  "performance_pct": -3.9356828198093163,
+  "risque_engage_eur": 0,
+  "perte_quotidienne_eur": 4.995715591493465,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 502,
+    "LIMITE_RISQUE": 503,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
-  "sources_valorisation": [
-    {
-      "symbol": "ZEC",
-      "platform": "kraken_public",
-      "bid": 967.648,
-      "date": "2027-01-01T21:01:56.592543+00:00"
-    },
-    {
-      "symbol": "SUI",
-      "platform": "kraken_public",
-      "bid": 0.5282,
-      "date": "2027-01-01T21:01:56.709754+00:00"
-    }
-  ],
+  "sources_valorisation": [],
   "controle_comptable": "valide",
   "historique_anterieur": "conserve",
   "reinitialisation": false,
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2027-01-01T21:01:00+00:00",
-  "run_id": "53199097737",
-  "last_btc": 46529.3,
-  "last_market_date": "2027-01-01T20:16:53.458990+00:00",
+  "slot": "2027-01-01T22:55:00+00:00",
+  "run_id": "53212534804",
+  "last_btc": 45162.4,
+  "last_market_date": "2027-01-01T22:55:15.661940+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
 }
