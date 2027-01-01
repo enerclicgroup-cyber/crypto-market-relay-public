@@ -1,47 +1,20 @@
 {
-  "version": "V579",
-  "precedente": "V578",
-  "date": "2027-01-01T11:40:30.208123+00:00",
-  "decision_id": "D-20270101-114029-V579",
-  "evenement": "abstention",
+  "version": "V580",
+  "precedente": "V579",
+  "date": "2027-01-01T13:45:40.533100+00:00",
+  "decision_id": "D-20270101-134455-V580",
+  "evenement": "entree",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 292.7545128577841,
-  "cash_eur": 197.12618325482407,
+  "capital_actuel_eur": 293.19373850145485,
+  "cash_eur": 197.82833764597484,
   "autres_devises": {},
   "positions_ouvertes": [
-    {
-      "symbol": "HYPE",
-      "platform": "kraken_public",
-      "key": "HYPEEUR",
-      "q": 0.89954463,
-      "bid": 67.75,
-      "date": "2026-12-31T10:05:49.497371+00:00",
-      "score": 7,
-      "type": "standard",
-      "id": "D-20261231-100546-V564-51",
-      "entry": 65.862915,
-      "stop": 65.862915,
-      "target": 67.97237109,
-      "distance": 1.054728045,
-      "risk": 1.4999999908352522,
-      "flow": -59.483618030414036,
-      "costs": {
-        "realiste": 0.27559048381404283,
-        "optimiste": 0.0682124692929046
-      },
-      "horizon": "court_terme",
-      "horizon_hours": 48.0,
-      "hold_until_utc": "2027-01-02T10:05:49.497371+00:00",
-      "horizon_policy": "v1_experimental",
-      "horizon_capped": false,
-      "observed": "2027-01-01T11:40:30.013862+00:00"
-    },
     {
       "symbol": "ZEC",
       "platform": "kraken_public",
       "key": "XZECZEUR",
       "q": 0.03574679,
-      "bid": 970.274,
+      "bid": 973.048,
       "date": "2026-12-31T23:56:54.306411+00:00",
       "score": 7,
       "type": "standard",
@@ -61,7 +34,33 @@
       "hold_until_utc": "2027-01-30T23:56:54.306411+00:00",
       "horizon_policy": "v1_experimental",
       "horizon_capped": false,
-      "observed": "2027-01-01T11:40:30.208123+00:00"
+      "observed": "2027-01-01T13:44:56.103890+00:00"
+    },
+    {
+      "symbol": "ICP",
+      "platform": "kraken_public",
+      "key": "ICPEUR",
+      "q": 44.18822636,
+      "bid": 1.371,
+      "date": "2027-01-01T13:45:40.533100+00:00",
+      "score": 8,
+      "type": "standard",
+      "id": "D-20270101-134455-V580-55",
+      "entry": 1.372686,
+      "stop": 1.3520957100000002,
+      "target": 1.41386658,
+      "distance": 0.02059029,
+      "risk": 1.499999999783182,
+      "flow": -60.89918592795978,
+      "costs": {
+        "realiste": 0.29503347521976786,
+        "optimiste": 0.08272035974591757
+      },
+      "horizon": "court_terme",
+      "horizon_hours": 48.0,
+      "hold_until_utc": "2027-01-03T13:45:40.533100+00:00",
+      "horizon_policy": "v1_experimental",
+      "horizon_capped": false
     }
   ],
   "positions_fermees": [
@@ -884,6 +883,41 @@
         "realiste": -1.519353847615946,
         "optimiste": -1.1231520591723902
       }
+    },
+    {
+      "symbol": "HYPE",
+      "platform": "kraken_public",
+      "key": "HYPEEUR",
+      "q": 0.89954463,
+      "bid": 68.79,
+      "date": "2026-12-31T10:05:49.497371+00:00",
+      "score": 7,
+      "type": "standard",
+      "id": "D-20261231-100546-V564-51",
+      "entry": 65.862915,
+      "stop": 65.862915,
+      "target": 67.97237109,
+      "distance": 1.054728045,
+      "risk": 1.4999999908352522,
+      "flow": -59.483618030414036,
+      "costs": {
+        "realiste": 0.27559048381404283,
+        "optimiste": 0.0682124692929046
+      },
+      "horizon": "court_terme",
+      "horizon_hours": 48.0,
+      "hold_until_utc": "2027-01-02T10:05:49.497371+00:00",
+      "horizon_policy": "v1_experimental",
+      "horizon_capped": false,
+      "observed": "2027-01-01T13:44:55.928291+00:00",
+      "exit": "2027-01-01T13:44:55.928291+00:00",
+      "sell": "D-20270101-134455-V580-54",
+      "reason": "objectif",
+      "net": 2.1177222886965197,
+      "results": {
+        "realiste": 2.1177222886965197,
+        "optimiste": 2.541555406709403
+      }
     }
   ],
   "transactions": [
@@ -1696,13 +1730,43 @@
         "realiste": 0.1709995038409063,
         "optimiste": 0.05085745858806283
       }
+    },
+    {
+      "id": "D-20270101-134455-V580-54",
+      "symbol": "HYPE",
+      "date": "2027-01-01T13:44:55.928291+00:00",
+      "side": "sell",
+      "q": 0.89954463,
+      "price": 68.75560500000002,
+      "rate": 0.004,
+      "fee": 0.24739494104060464,
+      "flow": 61.601340319110555,
+      "costs": {
+        "realiste": 0.28733022488944965,
+        "optimiste": 0.0708751213977046
+      }
+    },
+    {
+      "id": "D-20270101-134455-V580-55",
+      "symbol": "ICP",
+      "date": "2027-01-01T13:45:40.533100+00:00",
+      "side": "buy",
+      "q": 44.18822636,
+      "price": 1.372686,
+      "rate": 0.004,
+      "fee": 0.24262623875681186,
+      "flow": -60.89918592795978,
+      "costs": {
+        "realiste": 0.29503347521976786,
+        "optimiste": 0.08272035974591757
+      }
     }
   ],
-  "frais_cumules_eur": 10.031704817316195,
-  "pnl_realise_eur": -8.929055156631055,
-  "pnl_latent_eur": 1.6835680144151617,
-  "performance_pct": -2.4151623807386335,
-  "risque_engage_eur": 2.999999765655117,
+  "frais_cumules_eur": 10.521725997113611,
+  "pnl_realise_eur": -6.811332867934536,
+  "pnl_latent_eur": 0.005071369389381353,
+  "performance_pct": -2.2687538328483803,
+  "risque_engage_eur": 2.9999997746030465,
   "perte_quotidienne_eur": 0,
   "decisions_en_attente": [],
   "compteur_abstentions": {
@@ -1712,16 +1776,16 @@
   },
   "sources_valorisation": [
     {
-      "symbol": "HYPE",
-      "platform": "kraken_public",
-      "bid": 67.75,
-      "date": "2027-01-01T11:40:30.013862+00:00"
-    },
-    {
       "symbol": "ZEC",
       "platform": "kraken_public",
-      "bid": 970.274,
-      "date": "2027-01-01T11:40:30.208123+00:00"
+      "bid": 973.048,
+      "date": "2027-01-01T13:44:56.103890+00:00"
+    },
+    {
+      "symbol": "ICP",
+      "platform": "kraken_public",
+      "bid": 1.371,
+      "date": "2027-01-01T13:45:40.533100+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -1730,9 +1794,9 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2027-01-01T11:40:00+00:00",
-  "run_id": "53133324316",
-  "last_btc": 46997.2,
-  "last_market_date": "2027-01-01T11:40:17.723608+00:00",
+  "slot": "2027-01-01T13:44:00+00:00",
+  "run_id": "53146918742",
+  "last_btc": 47041.1,
+  "last_market_date": "2027-01-01T13:45:40.357542+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
 }
