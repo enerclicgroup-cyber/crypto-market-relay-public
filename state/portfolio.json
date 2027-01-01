@@ -1,11 +1,11 @@
 {
-  "version": "V577",
-  "precedente": "V576",
-  "date": "2027-01-01T05:16:41.186612+00:00",
-  "decision_id": "D-20270101-051640-V577",
+  "version": "V578",
+  "precedente": "V577",
+  "date": "2027-01-01T09:30:15.788279+00:00",
+  "decision_id": "D-20270101-093014-V578",
   "evenement": "abstention",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 291.27184079271404,
+  "capital_actuel_eur": 292.26918741203406,
   "cash_eur": 197.12618325482407,
   "autres_devises": {},
   "positions_ouvertes": [
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "HYPEEUR",
       "q": 0.89954463,
-      "bid": 66.63,
+      "bid": 67.07,
       "date": "2026-12-31T10:05:49.497371+00:00",
       "score": 7,
       "type": "standard",
@@ -34,14 +34,14 @@
       "hold_until_utc": "2027-01-02T10:05:49.497371+00:00",
       "horizon_policy": "v1_experimental",
       "horizon_capped": false,
-      "observed": "2027-01-01T05:16:41.011455+00:00"
+      "observed": "2027-01-01T09:30:15.605261+00:00"
     },
     {
       "symbol": "ZEC",
       "platform": "kraken_public",
       "key": "XZECZEUR",
       "q": 0.03574679,
-      "bid": 956.981,
+      "bid": 973.809,
       "date": "2026-12-31T23:56:54.306411+00:00",
       "score": 7,
       "type": "standard",
@@ -61,7 +61,7 @@
       "hold_until_utc": "2027-01-30T23:56:54.306411+00:00",
       "horizon_policy": "v1_experimental",
       "horizon_capped": false,
-      "observed": "2027-01-01T05:16:41.186612+00:00"
+      "observed": "2027-01-01T09:30:15.788279+00:00"
     }
   ],
   "positions_fermees": [
@@ -1700,13 +1700,13 @@
   ],
   "frais_cumules_eur": 10.031704817316195,
   "pnl_realise_eur": -8.929055156631055,
-  "pnl_latent_eur": 0.20089594934509947,
-  "performance_pct": -2.9093864024286487,
+  "pnl_latent_eur": 1.198242568665112,
+  "performance_pct": -2.5769375293219765,
   "risque_engage_eur": 2.999999765655117,
   "perte_quotidienne_eur": 0,
   "decisions_en_attente": [],
   "compteur_abstentions": {
-    "LIMITE_RISQUE": 493,
+    "LIMITE_RISQUE": 494,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 3
   },
@@ -1714,14 +1714,14 @@
     {
       "symbol": "HYPE",
       "platform": "kraken_public",
-      "bid": 66.63,
-      "date": "2027-01-01T05:16:41.011455+00:00"
+      "bid": 67.07,
+      "date": "2027-01-01T09:30:15.605261+00:00"
     },
     {
       "symbol": "ZEC",
       "platform": "kraken_public",
-      "bid": 956.981,
-      "date": "2027-01-01T05:16:41.186612+00:00"
+      "bid": 973.809,
+      "date": "2027-01-01T09:30:15.788279+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -1730,9 +1730,9 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2027-01-01T05:16:00+00:00",
-  "run_id": "53093355393",
-  "last_btc": 46674.7,
-  "last_market_date": "2027-01-01T05:17:24.038197+00:00",
+  "slot": "2027-01-01T09:30:00+00:00",
+  "run_id": "53119537641",
+  "last_btc": 46980.8,
+  "last_market_date": "2027-01-01T09:30:01.170203+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
 }
