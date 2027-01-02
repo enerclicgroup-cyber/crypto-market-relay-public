@@ -1,5 +1,5 @@
 {
-  "date": "2027-01-02T03:12:04.195333+00:00",
+  "date": "2027-01-02T08:41:38.894373+00:00",
   "event": "abstention",
   "capital": 288.19295154057204,
   "cash": 288.19295154057204,
@@ -10,10 +10,11 @@
     "LIMITE_RISQUE": 503,
     "SCORE_INSUFFISANT": 3,
     "SPREAD": 5,
-    "LIQUIDITE": 2
+    "LIQUIDITE": 2,
+    "MINIMUM_ORDRE": 1
   },
-  "BTC": 304.7315317119348,
-  "ecart": -16.538580171362753,
+  "BTC": 303.2897491443967,
+  "ecart": -15.096797603824655,
   "realiste": {
     "trades": 30,
     "win_pct": 30.0,
