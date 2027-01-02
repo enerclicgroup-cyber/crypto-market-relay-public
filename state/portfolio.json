@@ -1,12 +1,12 @@
 {
-  "version": "V595",
-  "precedente": "V594",
-  "date": "2027-01-02T09:29:25.344905+00:00",
-  "decision_id": "D-20270102-092922-V595",
+  "version": "V596",
+  "precedente": "V595",
+  "date": "2027-01-02T10:28:19.933157+00:00",
+  "decision_id": "D-20270102-102818-V596",
   "evenement": "entree",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 288.13105920653885,
-  "cash_eur": 277.30434925863887,
+  "capital_actuel_eur": 288.1643592183792,
+  "cash_eur": 263.5588043214792,
   "autres_devises": {},
   "positions_ouvertes": [
     {
@@ -14,7 +14,7 @@
       "platform": "kraken_public",
       "key": "MONEUR",
       "q": 1309.15477,
-      "bid": 0.00827,
+      "bid": 0.00837,
       "date": "2027-01-02T09:29:25.344905+00:00",
       "score": 5,
       "type": "standard",
@@ -32,6 +32,33 @@
       "horizon": "court_terme",
       "horizon_hours": 48.0,
       "hold_until_utc": "2027-01-04T09:29:25.344905+00:00",
+      "horizon_policy": "v1_experimental",
+      "horizon_capped": false,
+      "observed": "2027-01-02T10:28:19.721325+00:00"
+    },
+    {
+      "symbol": "GRASS",
+      "platform": "kraken_public",
+      "key": "GRASSEUR",
+      "q": 40.01152,
+      "bid": 0.3411,
+      "date": "2027-01-02T10:28:19.933157+00:00",
+      "score": 5,
+      "type": "standard",
+      "id": "D-20270102-102818-V596-61",
+      "entry": 0.342171,
+      "stop": 0.336781065,
+      "target": 0.35295087,
+      "distance": 0.005389935000000001,
+      "risk": 0.37499996319514917,
+      "flow": -13.745544937159679,
+      "costs": {
+        "realiste": 0.07961028115967932,
+        "optimiste": 0.031689123840000236
+      },
+      "horizon": "court_terme",
+      "horizon_hours": 48.0,
+      "hold_until_utc": "2027-01-04T10:28:19.933157+00:00",
       "horizon_policy": "v1_experimental",
       "horizon_capped": false
     }
@@ -1913,13 +1940,28 @@
         "realiste": 0.055346560183190535,
         "optimiste": 0.017385575345599733
       }
+    },
+    {
+      "id": "D-20270102-102818-V596-61",
+      "symbol": "GRASS",
+      "date": "2027-01-02T10:28:19.933157+00:00",
+      "side": "buy",
+      "q": 40.01152,
+      "price": 0.342171,
+      "rate": 0.004,
+      "fee": 0.05476312723968,
+      "flow": -13.745544937159679,
+      "costs": {
+        "realiste": 0.07961028115967932,
+        "optimiste": 0.031689123840000236
+      }
     }
   ],
-  "frais_cumules_eur": 11.422322628051601,
+  "frais_cumules_eur": 11.47708575529128,
   "pnl_realise_eur": -11.807048459428,
-  "pnl_latent_eur": -0.061892334033149865,
-  "performance_pct": -3.9563135978203823,
-  "risque_engage_eur": 0.3749999975424684,
+  "pnl_latent_eur": -0.028592322192782404,
+  "performance_pct": -3.9452135938735977,
+  "risque_engage_eur": 0.7499999607376175,
   "perte_quotidienne_eur": 0,
   "decisions_en_attente": [],
   "compteur_abstentions": {
@@ -1933,8 +1975,14 @@
     {
       "symbol": "MON",
       "platform": "kraken_public",
-      "bid": 0.00827,
-      "date": "2027-01-02T09:29:25.344905+00:00"
+      "bid": 0.00837,
+      "date": "2027-01-02T10:28:19.721325+00:00"
+    },
+    {
+      "symbol": "GRASS",
+      "platform": "kraken_public",
+      "bid": 0.3411,
+      "date": "2027-01-02T10:28:19.933157+00:00"
     }
   ],
   "controle_comptable": "valide",
@@ -1943,8 +1991,8 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2027-01-02T09:29:00+00:00",
-  "run_id": "53278550427",
+  "slot": "2027-01-02T10:28:00+00:00",
+  "run_id": "53284668962",
   "last_btc": 44583.1,
   "last_market_date": "2027-01-02T09:29:09.691521+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
