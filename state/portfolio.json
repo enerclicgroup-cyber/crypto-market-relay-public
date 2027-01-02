@@ -1,9 +1,9 @@
 {
-  "version": "V589",
-  "precedente": "V588",
-  "date": "2027-01-01T22:55:29.680651+00:00",
-  "decision_id": "D-20270101-225528-V589",
-  "evenement": "sortie",
+  "version": "V590",
+  "precedente": "V589",
+  "date": "2027-01-02T01:28:27.221387+00:00",
+  "decision_id": "D-20270102-012826-V590",
+  "evenement": "abstention",
   "capital_initial_eur": 300,
   "capital_actuel_eur": 288.19295154057204,
   "cash_eur": 288.19295154057204,
@@ -1878,12 +1878,12 @@
   "pnl_latent_eur": 3.907985046680551e-14,
   "performance_pct": -3.9356828198093163,
   "risque_engage_eur": 0,
-  "perte_quotidienne_eur": 4.995715591493465,
+  "perte_quotidienne_eur": 0,
   "decisions_en_attente": [],
   "compteur_abstentions": {
     "LIMITE_RISQUE": 503,
     "SCORE_INSUFFISANT": 3,
-    "SPREAD": 3
+    "SPREAD": 4
   },
   "sources_valorisation": [],
   "controle_comptable": "valide",
@@ -1892,9 +1892,9 @@
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2027-01-01T22:55:00+00:00",
-  "run_id": "53212534804",
-  "last_btc": 45162.4,
-  "last_market_date": "2027-01-01T22:55:15.661940+00:00",
+  "slot": "2027-01-02T01:28:00+00:00",
+  "run_id": "53229542806",
+  "last_btc": 44638.7,
+  "last_market_date": "2027-01-02T01:28:10.810438+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
 }
