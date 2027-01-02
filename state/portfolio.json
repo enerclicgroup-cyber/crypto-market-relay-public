@@ -1,14 +1,41 @@
 {
-  "version": "V594",
-  "precedente": "V593",
-  "date": "2027-01-02T08:41:38.894373+00:00",
-  "decision_id": "D-20270102-084104-V594",
-  "evenement": "abstention",
+  "version": "V595",
+  "precedente": "V594",
+  "date": "2027-01-02T09:29:25.344905+00:00",
+  "decision_id": "D-20270102-092922-V595",
+  "evenement": "entree",
   "capital_initial_eur": 300,
-  "capital_actuel_eur": 288.19295154057204,
-  "cash_eur": 288.19295154057204,
+  "capital_actuel_eur": 288.13105920653885,
+  "cash_eur": 277.30434925863887,
   "autres_devises": {},
-  "positions_ouvertes": [],
+  "positions_ouvertes": [
+    {
+      "symbol": "MON",
+      "platform": "kraken_public",
+      "key": "MONEUR",
+      "q": 1309.15477,
+      "bid": 0.00827,
+      "date": "2027-01-02T09:29:25.344905+00:00",
+      "score": 5,
+      "type": "standard",
+      "id": "D-20270102-092922-V595-60",
+      "entry": 0.008284139999999999,
+      "stop": 0.008082269999999999,
+      "target": 0.008687879999999999,
+      "distance": 0.00020187,
+      "risk": 0.3749999975424684,
+      "flow": -10.88860228193319,
+      "costs": {
+        "realiste": 0.055346560183190535,
+        "optimiste": 0.017385575345599733
+      },
+      "horizon": "court_terme",
+      "horizon_hours": 48.0,
+      "hold_until_utc": "2027-01-04T09:29:25.344905+00:00",
+      "horizon_policy": "v1_experimental",
+      "horizon_capped": false
+    }
+  ],
   "positions_fermees": [
     {
       "symbol": "SXT",
@@ -1871,13 +1898,28 @@
         "realiste": 0.2831108396489319,
         "optimiste": 0.0763532505319981
       }
+    },
+    {
+      "id": "D-20270102-092922-V595-60",
+      "symbol": "MON",
+      "date": "2027-01-02T09:29:25.344905+00:00",
+      "side": "buy",
+      "q": 1309.15477,
+      "price": 0.008284139999999999,
+      "rate": 0.004,
+      "fee": 0.0433808855853912,
+      "flow": -10.88860228193319,
+      "costs": {
+        "realiste": 0.055346560183190535,
+        "optimiste": 0.017385575345599733
+      }
     }
   ],
-  "frais_cumules_eur": 11.37894174246621,
+  "frais_cumules_eur": 11.422322628051601,
   "pnl_realise_eur": -11.807048459428,
-  "pnl_latent_eur": 3.907985046680551e-14,
-  "performance_pct": -3.9356828198093163,
-  "risque_engage_eur": 0,
+  "pnl_latent_eur": -0.061892334033149865,
+  "performance_pct": -3.9563135978203823,
+  "risque_engage_eur": 0.3749999975424684,
   "perte_quotidienne_eur": 0,
   "decisions_en_attente": [],
   "compteur_abstentions": {
@@ -1887,16 +1929,23 @@
     "LIQUIDITE": 2,
     "MINIMUM_ORDRE": 1
   },
-  "sources_valorisation": [],
+  "sources_valorisation": [
+    {
+      "symbol": "MON",
+      "platform": "kraken_public",
+      "bid": 0.00827,
+      "date": "2027-01-02T09:29:25.344905+00:00"
+    }
+  ],
   "controle_comptable": "valide",
   "historique_anterieur": "conserve",
   "reinitialisation": false,
   "objectif_eur": 350,
   "echeance": null,
   "echeance_precedente": "2026-12-22T15:49:00+01:00",
-  "slot": "2027-01-02T08:41:00+00:00",
-  "run_id": "53273583190",
-  "last_btc": 44427.5,
-  "last_market_date": "2027-01-02T08:41:38.785293+00:00",
+  "slot": "2027-01-02T09:29:00+00:00",
+  "run_id": "53278550427",
+  "last_btc": 44583.1,
+  "last_market_date": "2027-01-02T09:29:09.691521+00:00",
   "date_bilan_intermediaire": "2027-01-05T15:49:00+01:00"
 }
