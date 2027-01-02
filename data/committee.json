@@ -1,7 +1,7 @@
 {
   "version": "committee-sceptic-v1",
   "mode": "observation_sans_effet_sur_ordres",
-  "date": "2027-01-02T01:28:26.509485+00:00",
+  "date": "2027-01-02T01:44:50.186164+00:00",
   "collecte": "2027-01-02T01:28:10.810438+00:00",
   "candidats": 179,
   "avis_sceptique": {
@@ -14,7 +14,7 @@
     "EXTENSION_RSI_ATR": 2
   },
   "tentatives_moteur": {
-    "SPREAD": 1,
+    "LIQUIDITE": 1,
     "SCORE_INSUFFISANT": 1
   },
   "details": [
@@ -72,7 +72,7 @@
         "cash_eur": 288.19295154057204,
         "nombre_positions": 0,
         "motifs": [],
-        "controle_moteur": "SPREAD"
+        "controle_moteur": "LIQUIDITE"
       },
       "sceptique": {
         "avis": "aucune_objection_technique",
@@ -420,5 +420,5 @@
       "avis": "passer"
     }
   ],
-  "decision_id": "D-20270102-012826-V590"
+  "decision_id": "D-20270102-014450-V591"
 }
