@@ -1,7 +1,7 @@
 # Simulation EUR
 
 {
-  "date": "2027-01-02T01:44:50.891607+00:00",
+  "date": "2027-01-02T01:54:51.510198+00:00",
   "event": "abstention",
   "capital": 288.19295154057204,
   "cash": 288.19295154057204,
@@ -11,7 +11,7 @@
   "abstentions": {
     "LIMITE_RISQUE": 503,
     "SCORE_INSUFFISANT": 3,
-    "SPREAD": 4,
+    "SPREAD": 5,
     "LIQUIDITE": 1
   },
   "BTC": 304.7315317119348,
